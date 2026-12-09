@@ -62,7 +62,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
           <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">{t.subtitle}</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+        <div className={t.projects.length === 1 ? "max-w-3xl mx-auto" : "grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8"}>
           {t.projects.map((project, index) => {
             const details = [
               { label: t.challenge, text: project.challenge },
