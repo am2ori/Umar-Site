@@ -42,8 +42,6 @@ const ProjectLogo: React.FC<{ src: string; name: string }> = ({ src, name }) => 
       alt={`${name} logo`}
       loading="lazy"
       decoding="async"
-      width="80"
-      height="80"
       onError={() => setFailed(true)}
       className="w-full h-full object-contain dark:brightness-0 dark:invert"
     />
@@ -84,7 +82,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-blue-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
                 <div className="flex justify-between items-start mb-6">
-                  <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm rounded-2xl p-3 w-16 h-16 md:w-20 md:h-20 flex items-center justify-center">
+                  <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm rounded-2xl px-4 py-3 w-36 h-16 md:w-44 md:h-20 flex items-center justify-center">
                     <ProjectLogo src={project.imageUrl} name={project.title.split(' (')[0]} />
                   </div>
                   <span className="bg-blue-50 dark:bg-blue-900/30 text-primary dark:text-blue-400 text-xs font-bold px-4 py-2 rounded-full border border-blue-100 dark:border-blue-800 mt-1">
