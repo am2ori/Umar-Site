@@ -17,11 +17,8 @@ const tools: Tool[] = [
   { name: 'Google Workspace', iconUrl: 'https://api.iconify.design/logos:google-workspace.svg', hideLabel: true },
   { name: 'Miro', iconUrl: 'https://cdn.simpleicons.org/miro/050038' },
   
-  // Design
+  // Product & design review
   { name: 'Figma', iconUrl: 'https://cdn.simpleicons.org/figma/F24E1E' },
-  { name: 'Photoshop', iconUrl: 'https://api.iconify.design/logos:adobe-photoshop.svg' },
-  { name: 'Illustrator', iconUrl: 'https://api.iconify.design/logos:adobe-illustrator.svg' },
-  { name: 'InDesign', iconUrl: 'https://api.iconify.design/logos:adobe-indesign.svg' },
 
   // AI Platforms (Sequential)
   { name: 'ChatGPT', iconUrl: 'https://api.iconify.design/logos:openai-icon.svg' },
@@ -29,10 +26,8 @@ const tools: Tool[] = [
   { name: 'Perplexity', iconUrl: 'https://cdn.simpleicons.org/perplexity/20B2AA' },
   { name: 'Google AI Studio', iconUrl: 'https://cdn.simpleicons.org/googlegemini' },
   
-  // Automation & Dev
+  // Automation
   { name: 'n8n', iconUrl: 'https://cdn.simpleicons.org/n8n/EA4B71' },
-  { name: 'Firebase', iconUrl: 'https://cdn.simpleicons.org/firebase/FFCA28' },
-  { name: 'GitHub', iconUrl: 'https://cdn.simpleicons.org/github/181717' },
 ];
 
 interface TechStackProps {
@@ -43,9 +38,9 @@ interface TechStackProps {
 
 const TechStack: React.FC<TechStackProps> = ({ t }) => {
   return (
-    <section className="py-12 md:py-16 bg-transparent border-b border-gray-100 relative z-10">
+    <section className="py-12 md:py-16 bg-transparent border-t border-gray-100 dark:border-gray-800 relative z-10">
       <div className="max-w-7xl mx-auto px-4 mb-8 md:mb-10 text-center">
-        <h2 className="text-base md:text-lg text-gray-500 font-medium tracking-wide font-outfit">{t.title}</h2>
+        <h2 className="text-base md:text-lg text-gray-500 dark:text-gray-400 font-medium tracking-wide font-outfit">{t.title}</h2>
       </div>
 
       <div className="max-w-7xl mx-auto px-4">
@@ -61,7 +56,7 @@ const TechStack: React.FC<TechStackProps> = ({ t }) => {
             >
               <img 
                 src={tool.iconUrl} 
-                alt={tool.name} 
+                alt={tool.hideLabel ? tool.name : ""} 
                 width="32"
                 height="32"
                 loading="lazy"
@@ -69,7 +64,7 @@ const TechStack: React.FC<TechStackProps> = ({ t }) => {
                 className="h-6 md:h-8 w-auto object-contain transition-transform group-hover:scale-110" 
               />
               {!tool.hideLabel && (
-                <span className="text-sm md:text-base font-semibold text-gray-700 whitespace-nowrap font-inter">
+                <span className="text-sm md:text-base font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap font-inter">
                   {tool.name}
                 </span>
               )}

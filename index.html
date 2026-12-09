@@ -1,110 +1,111 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#F9FAFB" />
-    
-    <!-- SEO & GEO: Title -->
-    <title>عمر طاهر علي - مدير مشاريع تقنية | Umar Ali - Tech Project Manager</title>
-    
+    <meta name="theme-color" content="#F9FAFB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+
+    <title>عمر طاهر علي | مدير مشاريع تقنية ومُمكِّن للذكاء الاصطناعي</title>
     <meta
       name="description"
-      content="الموقع الرسمي لعمر طاهر علي، مدير مشاريع تقنية ومُمكن للذكاء الإصطناعي. أساعد الشركات في التحول الرقمي وربط أهداف الأعمال بالحلول التقنية."
+      content="عمر طاهر علي، مدير مشاريع تقنية معتمد (PMP) وحاصل على ماجستير إدارة أعمال تنفيذي. أقود المشاريع الرقمية من الفكرة إلى الإطلاق، وأوظّف الذكاء الاصطناعي لتسليم أسرع وجودة أعلى."
     />
+    <meta name="author" content="عمر طاهر علي" />
+    <link rel="canonical" href="https://umarali.cc/" />
 
-    <!-- Resource Hints for Performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.simpleicons.org">
-    <link rel="preconnect" href="https://api.iconify.design">
-    <link rel="dns-prefetch" href="https://images.unsplash.com">
+    <!-- Open Graph: how the link looks when shared on WhatsApp, LinkedIn, X... -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="عمر طاهر علي" />
+    <meta property="og:url" content="https://umarali.cc/" />
+    <meta property="og:title" content="عمر طاهر علي | مدير مشاريع تقنية ومُمكِّن للذكاء الاصطناعي" />
+    <meta property="og:description" content="أقود المشاريع الرقمية من الفكرة إلى الإطلاق، وأوظّف الذكاء الاصطناعي لتسليم أسرع وجودة أعلى. PMP® · EMBA" />
+    <meta property="og:image" content="https://umarali.cc/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="عمر طاهر علي - مدير مشاريع تقنية" />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:locale:alternate" content="en_US" />
 
-    <!-- SEO & GEO: Keywords -->
-    <meta 
-      name="keywords" 
-      content="عمر طاهر علي, Umar Ali, مدير مشاريع, Project Manager, AI Enabler, ذكاء إصطناعي, تحول رقمي, Digital Transformation" 
-    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@UmarHowsawi" />
+    <meta name="twitter:creator" content="@UmarHowsawi" />
+    <meta name="twitter:title" content="عمر طاهر علي | مدير مشاريع تقنية ومُمكِّن للذكاء الاصطناعي" />
+    <meta name="twitter:description" content="أقود المشاريع الرقمية من الفكرة إلى الإطلاق، وأوظّف الذكاء الاصطناعي لتسليم أسرع وجودة أعلى." />
+    <meta name="twitter:image" content="https://umarali.cc/og-image.png" />
 
-    <!-- Custom Geometric Node Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%232563EB' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='12' r='5' fill='%232563EB' /%3E%3Ccircle cx='12' cy='52' r='5' fill='%232563EB' /%3E%3Ccircle cx='52' cy='52' r='5' fill='%232563EB' /%3E%3Cpath d='M32 12 L12 52 L52 52 Z' stroke='%232563EB' stroke-width='4' /%3E%3Ccircle cx='32' cy='36' r='3' fill='white' /%3E%3C/svg%3E">
-
-    <!-- Optimized Google Fonts with swap -->
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS (Keep current method but ensure it's loaded as efficiently as possible) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              primary: '#2563EB',
-              background: '#F9FAFB',
-              surface: '#F3F4F6',
-            },
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-              arabic: ['"IBM Plex Sans Arabic"', 'sans-serif'],
-              outfit: ['Outfit', 'sans-serif'],
-            },
-            animation: {
-              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-              'gradient-x': 'gradient-x 3s ease infinite',
-            },
-            keyframes: {
-              'gradient-x': {
-                '0%, 100%': {
-                  'background-size': '200% 200%',
-                  'background-position': 'left center'
-                },
-                '50%': {
-                  'background-size': '200% 200%',
-                  'background-position': 'right center'
-                }
-              }
-            }
+    <!-- Structured data: tells Google and AI assistants who this site is about -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "عمر طاهر علي",
+        "alternateName": ["Umar Tahir Ali", "Umar Ali"],
+        "url": "https://umarali.cc/",
+        "image": "https://umarali.cc/og-image.png",
+        "jobTitle": "Technical Project Manager & AI Enabler",
+        "email": "mailto:info@umarali.cc",
+        "knowsAbout": [
+          "Project Management",
+          "Digital Transformation",
+          "Product Management",
+          "MVP Development",
+          "Artificial Intelligence"
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Project Management Professional (PMP)",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "Project Management Institute" }
           },
-        },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Executive MBA",
+            "credentialCategory": "degree",
+            "recognizedBy": { "@type": "CollegeOrUniversity", "name": "Quantic School of Business and Technology" }
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/umartahirali/",
+          "https://x.com/UmarHowsawi"
+        ]
       }
     </script>
-  <script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "framer-motion": "https://esm.sh/framer-motion@^12.23.26",
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3",
-    "path": "https://esm.sh/path@^0.12.7",
-    "url": "https://esm.sh/url@^0.11.4",
-    "vite": "https://esm.sh/vite@^7.3.0",
-    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
-    "firebase/": "https://esm.sh/firebase@^12.7.0/"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-<style>
-  html[lang="ar"] body,
-  html[lang="ar"] .font-outfit,
-  html[lang="ar"] .font-inter,
-  html[lang="ar"] .font-sans {
-    font-family: "IBM Plex Sans Arabic", sans-serif !important;
-  }
-  
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-</style>
-</head>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.simpleicons.org" />
+    <link rel="preconnect" href="https://api.iconify.design" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply the saved theme before first paint to avoid a white flash in dark mode -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+        if (localStorage.getItem('lang') === 'en') {
+          document.documentElement.lang = 'en';
+          document.documentElement.dir = 'ltr';
+        }
+      } catch (e) {}
+    </script>
+  </head>
   <body class="bg-[#F9FAFB] dark:bg-gray-900 text-gray-800 dark:text-gray-100 antialiased overflow-x-hidden transition-colors duration-300">
+    <noscript>
+      <div style="padding:2rem;font-family:sans-serif;text-align:center">
+        <h1>عمر طاهر علي</h1>
+        <p>مدير مشاريع تقنية معتمد (PMP) وحاصل على ماجستير إدارة أعمال تنفيذي.</p>
+        <p><a href="mailto:info@umarali.cc">info@umarali.cc</a> · <a href="https://www.linkedin.com/in/umartahirali/">LinkedIn</a></p>
+      </div>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

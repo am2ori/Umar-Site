@@ -5,6 +5,7 @@ import { Language } from '../types';
 
 interface NavbarProps {
   onContactClick: () => void;
+  hasBooking: boolean;
   lang: Language;
   toggleLang: () => void;
   isDarkMode: boolean;
@@ -12,14 +13,19 @@ interface NavbarProps {
   t: {
     items: { label: string; href: string }[];
     cta: string;
+    ctaBooking: string;
     name: string;
+    menu: string;
+    toggleTheme: string;
+    toggleLang: string;
   };
 }
 
-const Navbar: React.FC<NavbarProps> = ({ onContactClick, lang, toggleLang, isDarkMode, toggleTheme, t }) => {
+const Navbar: React.FC<NavbarProps> = ({ onContactClick, hasBooking, lang, toggleLang, isDarkMode, toggleTheme, t }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => setIsOpen(!isOpen);
+  const ctaLabel = hasBooking ? t.ctaBooking : t.cta;
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -36,8 +42,12 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, lang, toggleLang, isDar
         {/* Logo Name & Lang Switcher Wrapper */}
         <div className="flex items-center gap-4 md:gap-6">
           <a 
-            href="#hero" 
-            onClick={(e) => scrollToSection(e, '#hero')}
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              setIsOpen(false);
+            }}
             className="text-xl md:text-2xl font-bold text-gray-800 dark:text-gray-100 hover:text-primary dark:hover:text-primary transition-colors duration-300 tracking-tight font-outfit"
           >
             {t.name}
@@ -48,7 +58,8 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, lang, toggleLang, isDar
             <button
               onClick={toggleTheme}
               className="flex items-center justify-center w-9 h-9 rounded-full border border-gray-200 dark:border-gray-700 hover:border-primary/50 dark:hover:border-primary/50 bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-all duration-300"
-              aria-label="Toggle Dark Mode"
+              aria-label={t.toggleTheme}
+              title={t.toggleTheme}
             >
               {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -56,6 +67,8 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, lang, toggleLang, isDar
             {/* Language Switcher (Desktop/Mobile) */}
             <button
               onClick={toggleLang}
+              aria-label={t.toggleLang}
+              title={t.toggleLang}
               className="flex items-center gap-2 px-3 py-1.5 h-9 rounded-full border border-gray-200 dark:border-gray-700 hover:border-primary/50 dark:hover:border-primary/50 bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-all duration-300 group"
             >
               <Globe className="w-4 h-4 group-hover:rotate-12 transition-transform" />
@@ -68,7 +81,7 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, lang, toggleLang, isDar
         </div>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-x-8">
+        <div className="hidden lg:flex items-center gap-x-7">
           {t.items.map((item) => (
             <a
               key={item.label}
@@ -84,17 +97,18 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, lang, toggleLang, isDar
             onClick={onContactClick}
             className="bg-primary text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-blue-700 transition-all shadow-md shadow-blue-500/20 transform hover:-translate-y-0.5"
           >
-            {t.cta}
+            {ctaLabel}
           </button>
         </div>
 
         {/* Mobile menu button */}
-        <div className="flex md:hidden">
+        <div className="flex lg:hidden">
           <button
             onClick={toggleMenu}
+            aria-expanded={isOpen}
             className="inline-flex items-center justify-center p-2 rounded-full text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none transition-colors"
           >
-            <span className="sr-only">Menu</span>
+            <span className="sr-only">{t.menu}</span>
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
@@ -108,7 +122,7 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, lang, toggleLang, isDar
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden absolute top-full left-4 right-4 mt-2 bg-white/90 dark:bg-gray-900/95 backdrop-blur-lg border border-gray-200/50 dark:border-gray-700/50 rounded-2xl shadow-xl overflow-hidden"
+            className="lg:hidden absolute top-full left-4 right-4 mt-2 bg-white/90 dark:bg-gray-900/95 backdrop-blur-lg border border-gray-200/50 dark:border-gray-700/50 rounded-2xl shadow-xl overflow-hidden"
           >
             <div className="px-4 py-6 space-y-2">
               {t.items.map((item) => (
@@ -129,7 +143,7 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, lang, toggleLang, isDar
                   }}
                   className="block w-full text-center bg-primary text-white px-5 py-3.5 rounded-xl text-base font-medium hover:bg-blue-700 shadow-md transition-colors"
                 >
-                  {t.cta}
+                  {ctaLabel}
                 </button>
               </div>
             </div>

@@ -1,6 +1,8 @@
 import React from 'react';
 import { Linkedin, Mail } from 'lucide-react';
 import { SocialLink } from '../types';
+import { profile } from '../profile';
+import { track } from '../analytics';
 
 // Custom X (Twitter) Icon Component
 const XIcon = ({ className }: { className?: string }) => (
@@ -27,10 +29,10 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 );
 
 const socialLinks: SocialLink[] = [
-  { platform: 'LinkedIn', url: 'https://www.linkedin.com/in/umartahirali/', icon: <Linkedin className="w-6 h-6" /> },
-  { platform: 'Email', url: 'mailto:info@umarali.cc', icon: <Mail className="w-6 h-6" /> },
-  { platform: 'X', url: 'https://x.com/UmarHowsawi', icon: <XIcon className="w-5 h-5" /> },
-  { platform: 'WhatsApp', url: 'https://wa.me/966552038349', icon: <WhatsAppIcon className="w-5 h-5" /> },
+  { platform: 'LinkedIn', url: profile.contact.linkedin, icon: <Linkedin className="w-6 h-6" /> },
+  { platform: 'Email', url: `mailto:${profile.contact.email}`, icon: <Mail className="w-6 h-6" /> },
+  { platform: 'X', url: profile.contact.x, icon: <XIcon className="w-5 h-5" /> },
+  { platform: 'WhatsApp', url: `https://wa.me/${profile.contact.whatsapp}`, icon: <WhatsAppIcon className="w-5 h-5" /> },
 ];
 
 interface FooterProps {
@@ -52,6 +54,7 @@ const Footer: React.FC<FooterProps> = ({ t }) => {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => track('social_click', { platform: link.platform, source: 'footer' })}
                 className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-gray-800 rounded-full"
                 aria-label={link.platform}
               >
@@ -61,7 +64,7 @@ const Footer: React.FC<FooterProps> = ({ t }) => {
           </div>
           
           <div className="text-center md:text-start text-gray-500 text-sm font-inter">
-            <p>{t.rights}</p>
+            <p>© {new Date().getFullYear()} {t.rights}</p>
           </div>
         </div>
       </div>

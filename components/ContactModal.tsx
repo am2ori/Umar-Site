@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Mail, Check, Copy, ExternalLink } from 'lucide-react';
+import { X, Mail, Check, Copy, ExternalLink, CalendarCheck, Linkedin } from 'lucide-react';
+import { profile } from '../profile';
+import { track } from '../analytics';
 
 // Custom WhatsApp Icon
 const WhatsAppIcon = ({ className }: { className?: string }) => (
@@ -16,17 +18,31 @@ interface ContactModalProps {
   t: {
     title: string;
     subtitle: string;
+    available: string;
+    booking: string;
+    bookingDesc: string;
+    copy: string;
+    send: string;
+    close: string;
+    tagline: string;
   };
 }
 
 const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customMessage }) => {
   const [copied, setCopied] = useState(false);
-  const phoneNumber = '966552038349';
-  const email = 'info@umarali.cc';
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(customMessage || '')}`;
+  const { email, whatsapp, whatsappDisplay, linkedin } = profile.contact;
+  const whatsappUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(customMessage || '')}`;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
 
   const copyEmail = () => {
-    navigator.clipboard.writeText(email);
+    navigator.clipboard?.writeText(email).catch(() => {});
+    track('email_copy');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -49,7 +65,10 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="relative bg-white dark:bg-gray-900 w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden border border-white dark:border-gray-800"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="contact-title"
+            className="relative bg-white dark:bg-gray-900 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[2.5rem] shadow-2xl overflow-hidden border border-white dark:border-gray-800"
           >
             {/* Header with Decorative Background */}
             <div className="relative p-8 md:p-10 bg-gradient-to-br from-blue-50 dark:from-blue-900/20 via-white dark:via-gray-900 to-transparent overflow-hidden">
@@ -57,7 +76,8 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
               
               <button
                 onClick={onClose}
-                className="absolute top-6 right-6 p-2 rounded-full bg-white/80 dark:bg-gray-800/80 border border-gray-100 dark:border-gray-700 text-gray-400 hover:text-primary transition-all shadow-sm z-10"
+                aria-label={t.close}
+                className="absolute top-6 end-6 p-2 rounded-full bg-white/80 dark:bg-gray-800/80 border border-gray-100 dark:border-gray-700 text-gray-400 hover:text-primary transition-all shadow-sm z-10"
               >
                 <X size={20} />
               </button>
@@ -72,10 +92,10 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                   </span>
-                  Available Now
+                  {t.available}
                 </motion.div>
                 
-                <h3 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2 leading-tight">
+                <h3 id="contact-title" className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2 leading-tight">
                   {t.title}
                 </h3>
                 <p className="text-gray-500 dark:text-gray-400 text-base md:text-lg max-w-sm mx-auto">
@@ -86,11 +106,33 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
 
             {/* Action Cards */}
             <div className="p-6 md:p-8 space-y-4">
+              {profile.bookingUrl && (
+                <a
+                  href={profile.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track('booking_click', { source: 'contact_modal' })}
+                  className="group flex items-center justify-between p-5 rounded-3xl bg-primary text-white shadow-lg shadow-primary/20 border border-blue-400 hover:-translate-y-0.5 transition-all"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="bg-white/20 p-3 rounded-2xl">
+                      <CalendarCheck className="w-8 h-8" />
+                    </div>
+                    <div className="text-start">
+                      <p className="font-bold text-xl leading-none mb-1">{t.booking}</p>
+                      <p className="text-sm font-medium opacity-80">{t.bookingDesc}</p>
+                    </div>
+                  </div>
+                  <ExternalLink size={18} className="opacity-70" />
+                </a>
+              )}
+
               {/* WhatsApp Card */}
               <motion.a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => track('whatsapp_click', { source: 'contact_modal' })}
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 className="group flex items-center justify-between p-5 rounded-3xl bg-green-500 text-white shadow-lg shadow-green-500/20 transition-all border border-green-400"
@@ -101,7 +143,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
                   </div>
                   <div className="text-start">
                     <p className="font-bold text-xl leading-none mb-1">WhatsApp</p>
-                    <p className="text-sm font-medium opacity-80" dir="ltr">+966 55 203 8349</p>
+                    <p className="text-sm font-medium opacity-80" dir="ltr">{whatsappDisplay}</p>
                   </div>
                 </div>
                 <div className="bg-white/20 p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all">
@@ -117,7 +159,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
                   </div>
                   <div className="text-start">
                     <p className="font-bold text-xl leading-none mb-1 text-gray-800 dark:text-gray-100">Email</p>
-                    <p className="text-sm font-medium text-gray-500 dark:text-gray-400 truncate max-w-[150px] md:max-w-none">info@umarali.cc</p>
+                    <p className="text-sm font-medium text-gray-500 dark:text-gray-400 truncate max-w-[150px] md:max-w-none">{email}</p>
                   </div>
                 </div>
                 
@@ -125,14 +167,17 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
                   <button 
                     onClick={copyEmail}
                     className="p-3 rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary hover:border-primary/50 transition-all shadow-sm"
-                    title="Copy Email"
+                    title={t.copy}
+                    aria-label={t.copy}
                   >
                     {copied ? <Check size={18} className="text-green-500" /> : <Copy size={18} />}
                   </button>
                   <a 
                     href={`mailto:${email}`}
+                    onClick={() => track('email_click', { source: 'contact_modal' })}
                     className="p-3 rounded-xl bg-primary text-white hover:bg-blue-700 transition-all shadow-md shadow-blue-500/10"
-                    title="Send Email"
+                    title={t.send}
+                    aria-label={t.send}
                   >
                     <ExternalLink size={18} />
                   </a>
@@ -140,11 +185,21 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
               </div>
             </div>
 
-            {/* Footer Text */}
+            <div className="px-6 md:px-8 -mt-2 mb-4">
+              <a
+                href={linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track('linkedin_click', { source: 'contact_modal' })}
+                className="flex items-center justify-center gap-2 p-3 rounded-2xl text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#0A66C2] border border-gray-100 dark:border-gray-700 transition-colors"
+              >
+                <Linkedin className="w-4 h-4" />
+                LinkedIn
+              </a>
+            </div>
+
             <div className="px-8 pb-8 text-center">
-              <p className="text-xs text-gray-400 font-medium tracking-wide">
-                LET'S TURN YOUR VISION INTO REALITY
-              </p>
+              <p className="text-xs text-gray-400 font-medium tracking-wide">{t.tagline}</p>
             </div>
           </motion.div>
         </div>

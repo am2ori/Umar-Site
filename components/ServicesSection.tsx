@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, Code, Lightbulb, ArrowUpLeft, ArrowUpRight } from 'lucide-react';
+import { Briefcase, Lightbulb, Sparkles, ArrowUpLeft, ArrowUpRight, Check, Users } from 'lucide-react';
 import { Language } from '../types';
 
 interface ServicesSectionProps {
@@ -10,16 +10,18 @@ interface ServicesSectionProps {
   t: {
     title: string;
     subtitle: string;
+    forLabel: string;
+    deliverablesLabel: string;
     ctaLabel: string;
-    items: { title: string; desc: string; whatsappMessage?: string; }[];
+    items: { title: string; desc: string; audience: string; deliverables: string[]; whatsappMessage?: string }[];
   };
 }
 
 const ServicesSection: React.FC<ServicesSectionProps> = ({ t, lang, onContactClick }) => {
   const icons = [
     <Briefcase className="w-8 h-8" />,
-    <Code className="w-8 h-8" />,
-    <Lightbulb className="w-8 h-8" />
+    <Lightbulb className="w-8 h-8" />,
+    <Sparkles className="w-8 h-8" />
   ];
 
   const containerVariants = {
@@ -42,7 +44,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({ t, lang, onContactCli
   };
 
   return (
-    <section id="services" className="py-20 md:py-28 bg-white dark:bg-gray-900 border-y border-gray-50 dark:border-gray-800 overflow-hidden transition-colors duration-300">
+    <section id="services" className="scroll-mt-24 py-20 md:py-28 bg-white dark:bg-gray-900 border-y border-gray-50 dark:border-gray-800 overflow-hidden transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -57,7 +59,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({ t, lang, onContactCli
               {t.title}
             </h2>
             <div className="w-20 h-1.5 bg-primary mx-auto rounded-full mb-6"></div>
-            <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed font-medium">
+            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed font-medium">
               {t.subtitle}
             </p>
           </motion.div>
@@ -89,9 +91,27 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({ t, lang, onContactCli
               <h3 className="text-xl md:text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4 group-hover:text-primary dark:group-hover:text-primary transition-colors leading-tight font-outfit">
                 {service.title}
               </h3>
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-base md:text-lg mb-8 font-inter">
+              <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-base mb-6 font-inter">
                 {service.desc}
               </p>
+
+              <div className="mb-6 p-4 rounded-2xl bg-gray-50 dark:bg-gray-700/40">
+                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-1.5">
+                  <Users className="w-4 h-4" />
+                  {t.forLabel}
+                </p>
+                <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{service.audience}</p>
+              </div>
+
+              <p className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">{t.deliverablesLabel}</p>
+              <ul className="space-y-2 mb-8">
+                {service.deliverables.map((d) => (
+                  <li key={d} className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
+                    <Check className="w-4 h-4 text-primary dark:text-blue-400 mt-0.5 flex-shrink-0" />
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
               
               {/* CTA Button */}
               <div className="mt-auto flex flex-col gap-6">

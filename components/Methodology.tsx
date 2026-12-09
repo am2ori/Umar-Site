@@ -22,7 +22,7 @@ const Methodology: React.FC<MethodologyProps> = ({ t, lang }) => {
   ];
 
   return (
-    <section id="methodology" className="py-16 md:py-24 bg-transparent relative overflow-hidden">
+    <section id="methodology" className="scroll-mt-24 py-16 md:py-24 bg-transparent relative overflow-hidden">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-10 md:mb-16">
@@ -76,7 +76,7 @@ const Methodology: React.FC<MethodologyProps> = ({ t, lang }) => {
                       </div>
                       
                       {/* Mobile Step Indicator */}
-                      <span className="lg:hidden text-2xl font-bold text-gray-100 dark:text-gray-700 mr-auto">
+                      <span className="lg:hidden text-2xl font-bold text-gray-300 dark:text-gray-600 ms-auto">
                         {step.step}
                       </span>
                    </div>
