@@ -10,24 +10,24 @@ interface Tool {
 
 const tools: Tool[] = [
   // Productivity & PM
-  { name: 'Jira', iconUrl: 'https://cdn.simpleicons.org/jira/0052CC' },
-  { name: 'Trello', iconUrl: 'https://cdn.simpleicons.org/trello/0079BF' },
-  { name: 'Slack', iconUrl: 'https://api.iconify.design/logos:slack-icon.svg' },
-  { name: 'Microsoft 365', iconUrl: 'https://api.iconify.design/logos:microsoft-icon.svg' },
-  { name: 'Google Workspace', iconUrl: 'https://api.iconify.design/logos:google-workspace.svg', hideLabel: true },
-  { name: 'Miro', iconUrl: 'https://cdn.simpleicons.org/miro/050038' },
+  { name: 'Jira', iconUrl: '/images/tools/jira.svg' },
+  { name: 'Trello', iconUrl: '/images/tools/trello.svg' },
+  { name: 'Slack', iconUrl: '/images/tools/slack-icon.svg' },
+  { name: 'Microsoft 365', iconUrl: '/images/tools/microsoft-icon.svg' },
+  { name: 'Google Workspace', iconUrl: '/images/tools/google-workspace.svg', hideLabel: true },
+  { name: 'Miro', iconUrl: '/images/tools/miro.svg' },
   
   // Product & design review
-  { name: 'Figma', iconUrl: 'https://cdn.simpleicons.org/figma/F24E1E' },
+  { name: 'Figma', iconUrl: '/images/tools/figma.svg' },
 
   // AI Platforms (Sequential)
-  { name: 'ChatGPT', iconUrl: 'https://api.iconify.design/logos:openai-icon.svg' },
-  { name: 'Claude', iconUrl: 'https://cdn.simpleicons.org/claude/D97757' },
-  { name: 'Perplexity', iconUrl: 'https://cdn.simpleicons.org/perplexity/20B2AA' },
-  { name: 'Google AI Studio', iconUrl: 'https://cdn.simpleicons.org/googlegemini' },
+  { name: 'ChatGPT', iconUrl: '/images/tools/openai-icon.svg' },
+  { name: 'Claude', iconUrl: '/images/tools/claude.svg' },
+  { name: 'Perplexity', iconUrl: '/images/tools/perplexity.svg' },
+  { name: 'Google AI Studio', iconUrl: '/images/tools/googlegemini.svg' },
   
   // Automation
-  { name: 'n8n', iconUrl: 'https://cdn.simpleicons.org/n8n/EA4B71' },
+  { name: 'n8n', iconUrl: '/images/tools/n8n.svg' },
 ];
 
 interface TechStackProps {

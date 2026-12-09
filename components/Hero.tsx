@@ -151,7 +151,7 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 bg-white dark:bg-gray-800 rounded shadow-sm border border-gray-100 dark:border-gray-700 p-1">
                   <img
-                    src="https://drive.google.com/thumbnail?id=1bYOAafE1XRAvx93La2Xg-OFcqHkDAII0&sz=w100"
+                    src="/images/logos/emba.png"
                     alt=""
                     width="32"
                     height="32"
@@ -163,7 +163,7 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 bg-white dark:bg-gray-800 rounded shadow-sm border border-gray-100 dark:border-gray-700 p-1">
                   <img
-                    src="https://drive.google.com/thumbnail?id=1joa-u67FNTN_vgIjcCsbTvo48-LnKvRy&sz=w100"
+                    src="/images/logos/pmp.png"
                     alt=""
                     width="32"
                     height="32"

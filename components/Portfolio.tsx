@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { Language } from '../types';
@@ -29,6 +29,26 @@ interface PortfolioProps {
     projects: CaseStudy[];
   };
 }
+
+/** Logo with a text fallback, for logos hosted on sites that block hotlinking. */
+const ProjectLogo: React.FC<{ src: string; name: string }> = ({ src, name }) => {
+  const [failed, setFailed] = useState(false);
+  if (failed || !src) {
+    return <span className="text-xs md:text-sm font-bold text-primary dark:text-blue-300 text-center leading-tight">{name}</span>;
+  }
+  return (
+    <img
+      src={src}
+      alt={`${name} logo`}
+      loading="lazy"
+      decoding="async"
+      width="80"
+      height="80"
+      onError={() => setFailed(true)}
+      className="w-full h-full object-contain dark:brightness-0 dark:invert"
+    />
+  );
+};
 
 /**
  * "Selected work" as case studies. Challenge / approach / result are shown
@@ -65,15 +85,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
 
                 <div className="flex justify-between items-start mb-6">
                   <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm rounded-2xl p-3 w-16 h-16 md:w-20 md:h-20 flex items-center justify-center">
-                    <img
-                      src={project.imageUrl}
-                      alt={`${project.title} logo`}
-                      loading="lazy"
-                      decoding="async"
-                      width="80"
-                      height="80"
-                      className="w-full h-full object-contain dark:brightness-0 dark:invert"
-                    />
+                    <ProjectLogo src={project.imageUrl} name={project.title.split(' (')[0]} />
                   </div>
                   <span className="bg-blue-50 dark:bg-blue-900/30 text-primary dark:text-blue-400 text-xs font-bold px-4 py-2 rounded-full border border-blue-100 dark:border-blue-800 mt-1">
                     {project.role}
