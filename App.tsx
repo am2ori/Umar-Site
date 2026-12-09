@@ -8,7 +8,6 @@ import Portfolio from './components/Portfolio';
 import ServicesSection from './components/ServicesSection';
 import Methodology from './components/Methodology';
 import Testimonials from './components/Testimonials';
-import ProductsSection from './components/ProductsSection';
 import Articles from './components/Articles';
 import FinalCta from './components/FinalCta';
 import TechStack from './components/TechStack';
@@ -135,7 +134,6 @@ function App() {
             />
             <Methodology t={t.methodology} lang={lang} />
             <Testimonials t={t.testimonials} />
-            <ProductsSection t={t.products} lang={lang} />
             <Articles t={t.articles} lang={lang} />
             <FinalCta
               t={t.finalCta}

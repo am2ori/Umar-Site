@@ -30,7 +30,7 @@ site never shows placeholder text.
 
 Conversion clicks are sent to Firebase / Google Analytics as events:
 `contact_open`, `booking_click`, `whatsapp_click`, `email_click`, `email_copy`,
-`linkedin_click`, `cv_download`, `product_click`, `project_visit`,
+`linkedin_click`, `cv_download`, `project_visit`,
 `article_click`, `see_work_click`, `social_click`, `language_switch`.
 
 ## Deploy

@@ -12,6 +12,7 @@ interface CaseStudy {
   tags: string[];
   imageUrl: string;
   link: string;
+  stat: string;
   challenge: string;
   approach: string;
   result: string;
@@ -62,7 +63,15 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
           <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">{t.subtitle}</p>
         </div>
 
-        <div className={t.projects.length === 1 ? "max-w-3xl mx-auto" : "grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8"}>
+        <div
+          className={
+            t.projects.length === 1
+              ? 'max-w-3xl mx-auto'
+              : t.projects.length === 2
+                ? 'grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8'
+                : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8'
+          }
+        >
           {t.projects.map((project, index) => {
             const details = [
               { label: t.challenge, text: project.challenge },
@@ -81,17 +90,21 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
               >
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-blue-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-                <div className="flex justify-between items-start mb-6">
+                <div className="flex flex-col items-start gap-4 mb-6">
                   <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm rounded-2xl px-4 py-3 w-36 h-16 md:w-44 md:h-20 flex items-center justify-center">
                     <ProjectLogo src={project.imageUrl} name={project.title.split(' (')[0]} />
                   </div>
-                  <span className="bg-blue-50 dark:bg-blue-900/30 text-primary dark:text-blue-400 text-xs font-bold px-4 py-2 rounded-full border border-blue-100 dark:border-blue-800 mt-1">
+                  <span className="bg-blue-50 dark:bg-blue-900/30 text-primary dark:text-blue-400 text-xs font-bold px-4 py-2 rounded-full border border-blue-100 dark:border-blue-800 whitespace-nowrap">
                     {project.role}
                   </span>
                 </div>
 
                 <h3 className="text-xl md:text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3">{project.title}</h3>
                 <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-6 text-sm md:text-base">{project.description}</p>
+
+                {project.stat && (
+                  <p className="self-start mb-6 px-4 py-2 rounded-full bg-primary/10 text-primary dark:text-blue-300 text-sm font-bold">{project.stat}</p>
+                )}
 
                 {details.length > 0 && (
                   <dl className="space-y-4 mb-6">
