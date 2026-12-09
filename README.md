@@ -17,12 +17,12 @@ npm run preview    # serve the production build
 
 | What | File |
 |---|---|
-| Contact details, booking link, photo, CV, client logos, articles | `profile.ts` |
+| Contact details, booking link, photo, CV, client logos | `profile.ts` |
 | All page text in Arabic and English (services, case studies, testimonials...) | `translations.ts` |
 | Share preview (title, description, image) and structured data | `index.html` |
 | Share image (1200×630) | `public/og-image.png` |
 
-Optional sections (client logos, testimonials, articles, case-study details,
+Optional sections (client logos, testimonials, case-study details,
 booking button, CV download) stay hidden until their data is filled in, so the
 site never shows placeholder text.
 
@@ -31,7 +31,7 @@ site never shows placeholder text.
 Conversion clicks are sent to Firebase / Google Analytics as events:
 `contact_open`, `booking_click`, `whatsapp_click`, `email_click`, `email_copy`,
 `linkedin_click`, `cv_download`, `project_visit`,
-`article_click`, `see_work_click`, `social_click`, `language_switch`.
+`see_work_click`, `social_click`, `language_switch`.
 
 ## Deploy
 

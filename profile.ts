@@ -35,8 +35,3 @@ export const profile = {
   clientLogos: [] as { name: string; logoUrl: string }[],
 };
 
-/** Your blog home page (e.g. your Medad profile). Shown as "All articles". */
-export const blogUrl = '';
-
-/** Latest 3 articles. The "Articles" section appears once this has entries. */
-export const articles: { title: string; url: string; date?: string; excerpt?: string }[] = [];

@@ -149,12 +149,6 @@ export const translations = {
       title: 'ماذا يقولون عن العمل معي',
       items: [] as { quote: string; name: string; role: string; photoUrl?: string }[],
     },
-    articles: {
-      title: 'مقالات',
-      subtitle: 'أكتب عن إدارة المشاريع والذكاء الاصطناعي وبناء المنتجات.',
-      readMore: 'اقرأ المقال',
-      all: 'كل المقالات',
-    },
     finalCta: {
       title: 'لديك مشروع تقني يحتاج قيادة واضحة؟',
       sub: 'سواء كانت فكرة تريد إطلاقها أو مشروعاً متعثراً تريد إعادته إلى المسار، لنبدأ بمحادثة قصيرة نفهم فيها احتياجك.',
@@ -334,12 +328,6 @@ export const translations = {
     testimonials: {
       title: 'What people say about working with me',
       items: [] as { quote: string; name: string; role: string; photoUrl?: string }[],
-    },
-    articles: {
-      title: 'Writing',
-      subtitle: 'I write about project management, AI and building products.',
-      readMore: 'Read article',
-      all: 'All articles',
     },
     finalCta: {
       title: 'Have a tech project that needs clear leadership?',
