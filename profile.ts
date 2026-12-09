@@ -23,7 +23,7 @@ export const profile = {
 
   /** Path to a professional portrait inside /public, e.g. '/images/umar.jpg'.
    *  When set, it replaces the animated diagram in the hero. */
-  photoUrl: '',
+  photoUrl: '/images/umar.webp',
 
   /** Path to a CV / company-profile PDF inside /public, e.g. '/umar-ali-cv.pdf'. */
   cvUrl: '',
