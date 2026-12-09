@@ -15,26 +15,41 @@ const FinalCta: React.FC<FinalCtaProps> = ({ t, hasBooking, whatsappMessage, onC
   const whatsappUrl = `https://wa.me/${profile.contact.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
-    <section className="py-12 md:py-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="pb-16 md:pb-20 pt-4">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
         <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-gray-900 dark:bg-gray-800 rounded-[2rem] md:rounded-[2.5rem] p-8 md:p-14 relative overflow-hidden"
+          className="relative overflow-hidden rounded-[28px] bg-primary dark:bg-blue-700 text-white p-8 sm:p-12 lg:p-16"
         >
-          <div className="absolute -top-24 -end-24 w-72 h-72 bg-primary/30 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="text-center lg:text-start max-w-2xl">
-              <h2 className="text-2xl md:text-4xl font-bold text-white mb-3 leading-tight">{t.title}</h2>
-              <p className="text-gray-300 text-base md:text-lg leading-relaxed">{t.sub}</p>
+          <svg
+            aria-hidden="true"
+            width="420"
+            height="420"
+            viewBox="0 0 420 420"
+            fill="none"
+            stroke="#3A58A8"
+            strokeWidth="1.5"
+            className="hidden sm:block absolute -end-28 -top-36 pointer-events-none"
+          >
+            <circle cx="210" cy="210" r="80" />
+            <circle cx="210" cy="210" r="130" />
+            <circle cx="210" cy="210" r="180" />
+          </svg>
+
+          <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="max-w-[620px] flex flex-col gap-3">
+              <h2 className="text-3xl md:text-4xl font-bold leading-[1.35] font-outfit">{t.title}</h2>
+              <p className="text-[17px] leading-[1.8] text-[#DDE3F2]">{t.sub}</p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+
+            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch lg:items-center gap-3">
               <button
                 onClick={onContactClick}
-                className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-blue-600 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-primary px-8 py-4 text-[17px] font-bold hover:bg-primary-soft transition-colors whitespace-nowrap"
               >
-                <CalendarCheck className="w-5 h-5" />
+                <CalendarCheck className="w-5 h-5" aria-hidden="true" />
                 {hasBooking ? t.buttonBooking : t.button}
               </button>
               <a
@@ -42,10 +57,16 @@ const FinalCta: React.FC<FinalCtaProps> = ({ t, hasBooking, whatsappMessage, onC
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => track('whatsapp_click', { source: 'final_cta' })}
-                className="inline-flex items-center justify-center gap-2 border border-gray-600 hover:border-green-500 hover:text-green-400 text-white px-8 py-4 rounded-xl font-bold transition-all whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 text-white px-8 py-4 text-[17px] font-semibold hover:bg-white/10 transition-colors whitespace-nowrap"
               >
-                <MessageCircle className="w-5 h-5" />
+                <MessageCircle className="w-5 h-5" aria-hidden="true" />
                 {t.whatsapp}
+              </a>
+              <a
+                href={`mailto:${profile.contact.email}`}
+                className="hidden lg:block text-sm text-[#DDE3F2] hover:text-white font-outfit transition-colors"
+              >
+                {profile.contact.email}
               </a>
             </div>
           </div>

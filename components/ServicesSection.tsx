@@ -1,14 +1,15 @@
-
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, Lightbulb, Sparkles, ArrowUpLeft, ArrowUpRight, Check, Users } from 'lucide-react';
+import { ClipboardList, Layers, Cpu, ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { Language } from '../types';
+import { eyebrow, sectionTitle } from '../ui';
 
 interface ServicesSectionProps {
   lang: Language;
   onContactClick: (message?: string) => void;
   t: {
     title: string;
+    heading: string;
     subtitle: string;
     forLabel: string;
     deliverablesLabel: string;
@@ -18,117 +19,84 @@ interface ServicesSectionProps {
 }
 
 const ServicesSection: React.FC<ServicesSectionProps> = ({ t, lang, onContactClick }) => {
-  const icons = [
-    <Briefcase className="w-8 h-8" />,
-    <Lightbulb className="w-8 h-8" />,
-    <Sparkles className="w-8 h-8" />
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.6, ease: "easeOut" } 
-    },
-  };
+  const icons = [ClipboardList, Layers, Cpu];
+  // The middle card is the highlighted one.
+  const featuredIndex = 1;
 
   return (
-    <section id="services" className="scroll-mt-24 py-20 md:py-28 bg-white dark:bg-gray-900 border-y border-gray-50 dark:border-gray-800 overflow-hidden transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center mb-16 md:mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-3xl md:text-5xl font-bold text-gray-800 dark:text-gray-100 mb-6 font-outfit tracking-tight">
-              {t.title}
-            </h2>
-            <div className="w-20 h-1.5 bg-primary mx-auto rounded-full mb-6"></div>
-            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed font-medium">
-              {t.subtitle}
-            </p>
-          </motion.div>
+    <section id="services" className="scroll-mt-20 py-20 md:py-28 border-t border-line dark:border-gray-800">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col gap-2.5">
+            <span className={eyebrow}>{t.title}</span>
+            <h2 className={sectionTitle}>{t.heading}</h2>
+          </div>
+          <p className="text-lg text-[#5B5F66] dark:text-gray-400 max-w-[420px]">{t.subtitle}</p>
         </div>
 
-        {/* Services Grid */}
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          {t.items.map((service, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              className="group relative bg-white dark:bg-gray-800 p-8 md:p-10 rounded-[2rem] border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-2xl hover:shadow-blue-500/10 dark:hover:shadow-blue-500/5 hover:border-primary/20 dark:hover:border-primary/30 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full"
-            >
-              {/* Subtle background element */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-[4rem] -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {t.items.map((service, index) => {
+            const Icon = icons[index] ?? ClipboardList;
+            const featured = index === featuredIndex;
+            return (
+              <motion.article
+                key={index}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ delay: index * 0.08, duration: 0.5, ease: 'easeOut' }}
+                className={`rounded-[20px] p-8 flex flex-col gap-4 ${
+                  featured
+                    ? 'bg-primary dark:bg-blue-700 text-white'
+                    : 'bg-white dark:bg-gray-900 border border-[#ECEAE4] dark:border-gray-800'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span
+                    className={`w-12 h-12 rounded-[14px] flex items-center justify-center ${
+                      featured ? 'bg-white/15 text-white' : 'bg-primary-soft dark:bg-blue-900/30 text-primary dark:text-blue-300'
+                    }`}
+                  >
+                    <Icon className="w-6 h-6" strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <span className={`font-outfit text-sm font-semibold ${featured ? 'text-primary-line' : 'text-[#8A8E95]'}`}>
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
 
-              {/* Icon Container */}
-              <div className="mb-8 w-16 h-16 flex items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-primary rounded-2xl group-hover:bg-primary group-hover:text-white group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/30 transition-all duration-300 shadow-sm">
-                {icons[index]}
-              </div>
+                <h3 className={`text-[22px] font-bold leading-snug ${featured ? '' : 'text-ink dark:text-gray-100'}`}>{service.title}</h3>
+                <p className={`text-base leading-[1.85] ${featured ? 'text-[#DDE3F2]' : 'text-[#3A3E45] dark:text-gray-300'}`}>{service.desc}</p>
 
-              {/* Content */}
-              <h3 className="text-xl md:text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4 group-hover:text-primary dark:group-hover:text-primary transition-colors leading-tight font-outfit">
-                {service.title}
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-base mb-6 font-inter">
-                {service.desc}
-              </p>
+                <div className={`rounded-2xl p-4 ${featured ? 'bg-white/10' : 'bg-[#F6F5F1] dark:bg-gray-800/60'}`}>
+                  <p className={`text-xs font-bold mb-1 ${featured ? 'text-primary-line' : 'text-primary dark:text-blue-300'}`}>{t.forLabel}</p>
+                  <p className={`text-sm leading-relaxed ${featured ? 'text-[#DDE3F2]' : 'text-[#3A3E45] dark:text-gray-300'}`}>{service.audience}</p>
+                </div>
 
-              <div className="mb-6 p-4 rounded-2xl bg-gray-50 dark:bg-gray-700/40">
-                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-1.5">
-                  <Users className="w-4 h-4" />
-                  {t.forLabel}
-                </p>
-                <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{service.audience}</p>
-              </div>
+                <div className={`pt-4 border-t ${featured ? 'border-[#3A58A8]' : 'border-[#ECEAE4] dark:border-gray-800'}`}>
+                  <p className={`text-xs font-bold mb-3 ${featured ? 'text-primary-line' : 'text-[#5B5F66] dark:text-gray-400'}`}>{t.deliverablesLabel}</p>
+                  <ul className={`flex flex-col gap-2.5 text-[15px] ${featured ? 'text-[#DDE3F2]' : 'text-[#3A3E45] dark:text-gray-300'}`}>
+                    {service.deliverables.map((d) => (
+                      <li key={d} className="flex items-center gap-2.5">
+                        <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${featured ? 'bg-white' : 'bg-primary dark:bg-blue-300'}`} aria-hidden="true" />
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <p className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">{t.deliverablesLabel}</p>
-              <ul className="space-y-2 mb-8">
-                {service.deliverables.map((d) => (
-                  <li key={d} className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
-                    <Check className="w-4 h-4 text-primary dark:text-blue-400 mt-0.5 flex-shrink-0" />
-                    <span>{d}</span>
-                  </li>
-                ))}
-              </ul>
-              
-              {/* CTA Button */}
-              <div className="mt-auto flex flex-col gap-6">
-                <button 
+                <button
                   onClick={() => onContactClick(service.whatsappMessage)}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gray-50 dark:bg-gray-700/50 text-gray-700 dark:text-gray-200 font-bold border border-gray-100 dark:border-gray-600 group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300 shadow-sm"
+                  className={`mt-auto pt-2 inline-flex items-center gap-1.5 self-start text-[15px] font-semibold hover:underline underline-offset-4 ${
+                    featured ? 'text-white' : 'text-primary dark:text-blue-300'
+                  }`}
                 >
-                  <span>{t.ctaLabel}</span>
+                  {t.ctaLabel}
                   {lang === 'ar' ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
                 </button>
-                
-                {/* Decorative bottom line */}
-                <div className={`h-1 w-12 bg-gray-100 dark:bg-gray-700 group-hover:w-full group-hover:bg-primary/30 transition-all duration-500 rounded-full ${lang === 'ar' ? 'mr-0' : 'ml-0'}`}></div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

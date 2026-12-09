@@ -10,10 +10,10 @@ const ClientLogos: React.FC<ClientLogosProps> = ({ t }) => {
   if (profile.clientLogos.length === 0) return null;
 
   return (
-    <section className="py-10 md:py-14 border-y border-gray-100 dark:border-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-sm md:text-base font-medium text-gray-500 dark:text-gray-400 mb-8">{t.title}</p>
-        <ul className="flex flex-wrap justify-center items-center gap-x-10 gap-y-6 md:gap-x-16">
+    <section className="py-10 md:py-12 border-y border-line dark:border-gray-800">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-wrap items-center justify-between gap-6">
+        <p className="text-sm text-[#5B5F66] dark:text-gray-400">{t.title}</p>
+        <ul className="flex flex-wrap items-center gap-x-12 gap-y-6">
           {profile.clientLogos.map((c) => (
             <li key={c.name}>
               <img
@@ -21,7 +21,7 @@ const ClientLogos: React.FC<ClientLogosProps> = ({ t }) => {
                 alt={c.name}
                 title={c.name}
                 loading="lazy"
-                className="h-8 md:h-10 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition dark:brightness-0 dark:invert"
+                className="h-8 md:h-10 w-auto object-contain grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition dark:brightness-0 dark:invert"
               />
             </li>
           ))}

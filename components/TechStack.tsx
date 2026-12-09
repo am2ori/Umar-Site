@@ -38,13 +38,13 @@ interface TechStackProps {
 
 const TechStack: React.FC<TechStackProps> = ({ t }) => {
   return (
-    <section className="py-12 md:py-16 bg-transparent border-t border-gray-100 dark:border-gray-800 relative z-10">
-      <div className="max-w-7xl mx-auto px-4 mb-8 md:mb-10 text-center">
-        <h2 className="text-base md:text-lg text-gray-500 dark:text-gray-400 font-medium tracking-wide font-outfit">{t.title}</h2>
+    <section className="py-14 md:py-16 border-t border-line dark:border-gray-800">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 mb-8 md:mb-10">
+        <h2 className="text-sm font-semibold text-[#5B5F66] dark:text-gray-400">{t.title}</h2>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-6 md:gap-x-12">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-6 md:gap-x-12">
           {tools.map((tool, idx) => (
             <motion.div 
               key={idx}
@@ -61,10 +61,10 @@ const TechStack: React.FC<TechStackProps> = ({ t }) => {
                 height="32"
                 loading="lazy"
                 decoding="async"
-                className="h-6 md:h-8 w-auto object-contain transition-transform group-hover:scale-110" 
+                className="h-6 md:h-8 w-auto object-contain transition-transform group-hover:scale-110 dark:brightness-0 dark:invert" 
               />
               {!tool.hideLabel && (
-                <span className="text-sm md:text-base font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap font-inter">
+                <span className="text-sm md:text-base font-semibold text-[#3A3E45] dark:text-gray-300 whitespace-nowrap font-inter">
                   {tool.name}
                 </span>
               )}

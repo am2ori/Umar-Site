@@ -15,7 +15,6 @@ export const translations = {
       toggleLang: 'Switch to English',
     },
     hero: {
-      name: 'عمر طاهر علي',
       role: 'مدير مشاريع تقنية · مُمكِّن للذكاء الاصطناعي',
       headlineTop: 'أقود مشاريعك التقنية',
       headlineBottom: 'من الفكرة إلى الإطلاق',
@@ -24,10 +23,15 @@ export const translations = {
       cta: 'تواصل معي',
       ctaBooking: 'احجز مكالمة تعارف',
       ctaSecondary: 'شاهد أعمالي',
-      cert1: 'ماجستير إدارة أعمال تنفيذي (EMBA)',
-      cert2: 'محترف إدارة مشاريع معتمد (PMP®)',
       photoAlt: 'صورة عمر طاهر علي',
-      nodes: ['إدارة المشاريع', 'استشارات الأعمال', 'التحول الرقمي', 'أدوات الذكاء الاصطناعي'],
+      available: 'متاح لمشاريع جديدة',
+      facts: [
+        { label: 'الأعمال أولاً', desc: 'التقنية وسيلة لا غاية' },
+        { label: 'قيادة استباقية', desc: 'أعالج المخاطر مبكراً' },
+        { label: 'ابتكار واقعي', desc: 'حلول قابلة للتطبيق' },
+      ],
+      badgeTitle: 'PMP® · EMBA',
+      badgeSub: 'شهادات معتمدة',
     },
     clients: {
       title: 'جهات عملت معها',
@@ -39,11 +43,6 @@ export const translations = {
       body: [
         'أغلب المشاريع التقنية لا تتعثر بسبب الكود، بل بسبب غياب الفهم التجاري: متطلبات غير واضحة، وأولويات متضاربة، وفريق يبني شيئاً لا يحتاجه السوق.',
         'دوري أن أكون حلقة الوصل: أترجم أهداف الإدارة إلى خطة تنفيذ واضحة، وأقود الفريق حتى التسليم، وأتأكد أن كل ما يُبنى يخدم هدفاً تجارياً محدداً.',
-      ],
-      features: [
-        { label: 'الأعمال أولاً', desc: 'التقنية وسيلة لتحقيق الأهداف، وليست غاية بحد ذاتها.' },
-        { label: 'قيادة استباقية', desc: 'أتوقّع المخاطر وأعالجها قبل أن تتحول إلى مشكلات.' },
-        { label: 'ابتكار واقعي', desc: 'حلول ذكية قابلة للتطبيق، بعيداً عن التعقيد غير الضروري.' },
       ],
       credentialsTitle: 'المؤهلات والخبرة',
       credentials: [
@@ -57,6 +56,7 @@ export const translations = {
     },
     work: {
       title: 'أعمالي',
+      heading: 'مشاريع ومنتجات',
       subtitle: 'مشاريع شاركت في قيادتها، ومنتجات رقمية أسّستها من الفكرة إلى الإطلاق.',
       challenge: 'التحدي',
       approach: 'ما قمت به',
@@ -106,6 +106,7 @@ export const translations = {
     },
     services: {
       title: 'خدماتي',
+      heading: 'كيف أساعدك',
       subtitle: 'ثلاث طرق أساعدك بها، حسب المرحلة التي يمر بها مشروعك.',
       forLabel: 'لمن هذه الخدمة؟',
       deliverablesLabel: 'ماذا تستلم؟',
@@ -136,8 +137,9 @@ export const translations = {
       ],
     },
     methodology: {
-      title: 'منهجيتي في العمل',
-      subtitle: 'أربع مراحل واضحة، وتعرف في كل مرحلة ماذا تستلم.',
+      title: 'منهجيتي',
+      heading: 'أربع مراحل واضحة',
+      subtitle: 'في كل مرحلة تعرف ماذا ستستلم.',
       steps: [
         { title: 'التحليل والوضوح', desc: 'ورشة عمل لفهم الهدف والمتطلبات، تنتهي بوثيقة نطاق واضحة وقائمة بالمخاطر.', step: '01' },
         { title: 'التخطيط المرن', desc: 'خارطة طريق مقسّمة إلى مراحل قصيرة، بتواريخ تسليم ومسؤوليات محددة.', step: '02' },
@@ -189,13 +191,12 @@ export const translations = {
       ],
       cta: "Let's Talk",
       ctaBooking: 'Book a Call',
-      name: 'Umar Tahir Ali',
+      name: 'Umar Ali',
       menu: 'Menu',
       toggleTheme: 'Toggle dark mode',
       toggleLang: 'التبديل إلى العربية',
     },
     hero: {
-      name: 'Umar Tahir Ali',
       role: 'Technical Project Manager · AI Enabler',
       headlineTop: 'I lead your tech projects',
       headlineBottom: 'from idea to launch',
@@ -204,10 +205,15 @@ export const translations = {
       cta: "Let's Talk",
       ctaBooking: 'Book an Intro Call',
       ctaSecondary: 'See My Work',
-      cert1: 'Executive MBA (EMBA)',
-      cert2: 'Project Management Professional (PMP®)',
-      photoAlt: 'Portrait of Umar Tahir Ali',
-      nodes: ['Project Management', 'Business Consulting', 'Digital Transformation', 'AI Tools'],
+      photoAlt: 'Portrait of Umar Ali',
+      available: 'Available for new projects',
+      facts: [
+        { label: 'Business first', desc: 'Technology is a means, not an end' },
+        { label: 'Proactive leadership', desc: 'I address risks early' },
+        { label: 'Pragmatic innovation', desc: 'Solutions that can be applied' },
+      ],
+      badgeTitle: 'PMP® · EMBA',
+      badgeSub: 'Certified credentials',
     },
     clients: {
       title: 'Organisations I have worked with',
@@ -220,11 +226,6 @@ export const translations = {
         "Most tech projects don't fail because of the code. They fail for lack of business context: unclear requirements, competing priorities, and teams building something the market doesn't need.",
         'My role is to be the bridge: I turn leadership goals into a clear delivery plan, lead the team through to launch, and make sure everything we build serves a specific business outcome.',
       ],
-      features: [
-        { label: 'Business First', desc: 'Technology is the vehicle, not the destination.' },
-        { label: 'Proactive Leadership', desc: 'Anticipating risks before they become issues.' },
-        { label: 'Pragmatic Innovation', desc: 'Smart, implementable solutions over needless complexity.' },
-      ],
       credentialsTitle: 'Credentials & Experience',
       credentials: [
         { title: 'Project Management Professional (PMP®)', sub: 'Project Management Institute (PMI)' },
@@ -236,7 +237,8 @@ export const translations = {
       cv: 'Download CV',
     },
     work: {
-      title: 'Selected Work',
+      title: 'Work',
+      heading: 'Projects & products',
       subtitle: 'Projects I helped lead, and digital products I founded from idea to launch.',
       challenge: 'Challenge',
       approach: 'What I did',
@@ -286,6 +288,7 @@ export const translations = {
     },
     services: {
       title: 'Services',
+      heading: 'How I can help',
       subtitle: 'Three ways I can help, depending on where your project is today.',
       forLabel: 'Who is it for?',
       deliverablesLabel: 'What you get',
@@ -316,8 +319,9 @@ export const translations = {
       ],
     },
     methodology: {
-      title: 'How I Work',
-      subtitle: 'Four clear stages, and you know what you receive at each one.',
+      title: 'Approach',
+      heading: 'Four clear stages',
+      subtitle: 'At every stage you know what you will receive.',
       steps: [
         { title: 'Analysis & Clarity', desc: 'A workshop to understand goals and requirements, ending with a clear scope document and risk register.', step: '01' },
         { title: 'Agile Planning', desc: 'A roadmap split into short phases, with delivery dates and clear ownership.', step: '02' },
@@ -340,7 +344,7 @@ export const translations = {
       title: 'Tools I Rely On',
     },
     footer: {
-      rights: 'Umar Tahir Ali. All rights reserved.',
+      rights: 'Umar Ali. All rights reserved.',
     },
     contact: {
       title: "Let's Connect",

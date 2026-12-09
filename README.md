@@ -1,6 +1,6 @@
 # umarali.cc
 
-Personal website of Umar Tahir Ali — Technical Project Manager & AI Enabler.
+Personal website of Umar Ali — Technical Project Manager & AI Enabler.
 Bilingual (Arabic / English), built with React, Vite, Tailwind CSS and Framer Motion,
 hosted on Firebase Hosting.
 

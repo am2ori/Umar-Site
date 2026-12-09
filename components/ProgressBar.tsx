@@ -12,7 +12,7 @@ const ProgressBar: React.FC<{ isRTL: boolean }> = ({ isRTL }) => {
   return (
     <motion.div
       aria-hidden="true"
-      className={`fixed top-0 left-0 right-0 h-[3px] z-[100] bg-gradient-to-r from-blue-300 to-primary ${isRTL ? 'origin-right' : 'origin-left'}`}
+      className={`fixed top-0 left-0 right-0 h-[3px] z-[100] bg-gradient-to-r from-blue-400 to-primary ${isRTL ? 'origin-right' : 'origin-left'}`}
       style={{ scaleX }}
     />
   );

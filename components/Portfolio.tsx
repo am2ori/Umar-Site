@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { Language } from '../types';
 import { track } from '../analytics';
+import { card, eyebrow, sectionTitle } from '../ui';
 
 interface CaseStudy {
   id: string;
@@ -22,6 +23,7 @@ interface PortfolioProps {
   lang: Language;
   t: {
     title: string;
+    heading: string;
     subtitle: string;
     challenge: string;
     approach: string;
@@ -31,11 +33,11 @@ interface PortfolioProps {
   };
 }
 
-/** Logo with a text fallback, for logos hosted on sites that block hotlinking. */
+/** Logo with a text fallback, for logos that fail to load. */
 const ProjectLogo: React.FC<{ src: string; name: string }> = ({ src, name }) => {
   const [failed, setFailed] = useState(false);
   if (failed || !src) {
-    return <span className="text-xs md:text-sm font-bold text-primary dark:text-blue-300 text-center leading-tight">{name}</span>;
+    return <span className="text-lg font-bold text-primary dark:text-blue-300">{name}</span>;
   }
   return (
     <img
@@ -44,32 +46,45 @@ const ProjectLogo: React.FC<{ src: string; name: string }> = ({ src, name }) => 
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
-      className="w-full h-full object-contain dark:brightness-0 dark:invert"
+      className="h-full w-auto max-w-[150px] object-contain object-start dark:brightness-0 dark:invert"
     />
   );
 };
 
+const hostOf = (url: string) => {
+  try {
+    return new URL(url).host.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+};
+
 /**
- * "Selected work" as case studies. Challenge / approach / result are shown
- * only when filled in translations.ts, so a project can start as a short card.
+ * "Selected work". Challenge / approach / result are shown only when filled
+ * in translations.ts, so a project can start as a short card. Add a project
+ * by adding an entry to work.projects in both languages.
  */
 const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
+  const isFounder = (role: string) => role === 'المؤسس' || role === 'Founder';
+
   return (
-    <section id="work" className="py-16 md:py-24 bg-white/60 dark:bg-gray-900/60 transition-colors duration-300 scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10 md:mb-14">
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-800 dark:text-gray-100 mb-4 font-outfit tracking-tight">{t.title}</h2>
-          <div className="w-20 h-1.5 bg-primary mx-auto rounded-full mb-5"></div>
-          <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">{t.subtitle}</p>
+    <section id="work" className="py-20 md:py-28 border-t border-line dark:border-gray-800 scroll-mt-20">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col gap-2.5">
+            <span className={eyebrow}>{t.title}</span>
+            <h2 className={sectionTitle}>{t.heading}</h2>
+          </div>
+          <p className="text-lg text-[#5B5F66] dark:text-gray-400 max-w-[460px]">{t.subtitle}</p>
         </div>
 
         <div
           className={
             t.projects.length === 1
-              ? 'max-w-3xl mx-auto'
+              ? 'max-w-xl'
               : t.projects.length === 2
-                ? 'grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8'
-                : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8'
+                ? 'grid grid-cols-1 md:grid-cols-2 gap-5'
+                : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'
           }
         >
           {t.projects.map((project, index) => {
@@ -78,66 +93,73 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
               { label: t.approach, text: project.approach },
               { label: t.result, text: project.result },
             ].filter((d) => d.text);
+            const host = hostOf(project.link);
 
             return (
               <motion.article
                 key={project.id}
-                className="group bg-white dark:bg-gray-800 rounded-[2rem] border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-xl hover:shadow-blue-900/5 transition-all duration-300 p-6 md:p-8 flex flex-col relative overflow-hidden"
+                className={`${card} p-7 flex flex-col gap-4 hover:shadow-[0_18px_40px_rgba(31,63,143,0.08)] transition-shadow duration-300`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ delay: index * 0.05, duration: 0.4 }}
               >
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-blue-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-                <div className="flex flex-col items-start gap-4 mb-6">
-                  <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm rounded-2xl px-4 py-3 w-36 h-16 md:w-44 md:h-20 flex items-center justify-center">
+                <div className="flex items-center justify-between gap-3 min-h-[52px]">
+                  <div className="h-11 flex items-center">
                     <ProjectLogo src={project.imageUrl} name={project.title.split(' (')[0]} />
                   </div>
-                  <span className="bg-blue-50 dark:bg-blue-900/30 text-primary dark:text-blue-400 text-xs font-bold px-4 py-2 rounded-full border border-blue-100 dark:border-blue-800 whitespace-nowrap">
+                  <span
+                    className={`rounded-full px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap ${
+                      isFounder(project.role)
+                        ? 'bg-primary-soft text-primary dark:bg-blue-900/30 dark:text-blue-300'
+                        : 'bg-[#F2F1EC] text-[#3A3E45] dark:bg-gray-800 dark:text-gray-300'
+                    }`}
+                  >
                     {project.role}
                   </span>
                 </div>
 
-                <h3 className="text-xl md:text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3">{project.title}</h3>
-                <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-6 text-sm md:text-base">{project.description}</p>
+                <h3 className="text-[22px] font-bold text-ink dark:text-gray-100 mt-1">{lang === 'ar' ? project.title.split(' (')[0] : project.title}</h3>
+                <p className="text-[15px] leading-[1.85] text-[#3A3E45] dark:text-gray-300">{project.description}</p>
 
                 {project.stat && (
-                  <p className="self-start mb-6 px-4 py-2 rounded-full bg-primary/10 text-primary dark:text-blue-300 text-sm font-bold">{project.stat}</p>
+                  <p className="self-start px-4 py-1.5 rounded-full bg-primary-soft dark:bg-blue-900/30 text-primary dark:text-blue-300 text-sm font-bold">{project.stat}</p>
                 )}
 
                 {details.length > 0 && (
-                  <dl className="space-y-4 mb-6">
+                  <dl className="space-y-4">
                     {details.map((d) => (
                       <div key={d.label}>
-                        <dt className="text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-1">{d.label}</dt>
-                        <dd className="text-gray-700 dark:text-gray-300 text-sm md:text-base leading-relaxed">{d.text}</dd>
+                        <dt className="text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-300 mb-1">{d.label}</dt>
+                        <dd className="text-[15px] leading-relaxed text-[#3A3E45] dark:text-gray-300">{d.text}</dd>
                       </div>
                     ))}
                   </dl>
                 )}
 
-                <div className="mt-auto pt-6 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between gap-4">
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.slice(0, 3).map((tag) => (
-                      <span key={tag} className="text-xs font-medium text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-700/50 px-2.5 py-1.5 rounded-lg">
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => track('project_visit', { project: project.id })}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-primary transition-colors whitespace-nowrap"
-                    >
-                      <span>{t.visit}</span>
+                <ul className="flex flex-wrap gap-2">
+                  {project.tags.slice(0, 3).map((tag) => (
+                    <li key={tag} className="rounded-full bg-[#F2F1EC] dark:bg-gray-800 px-3 py-1 text-[13px] text-[#3A3E45] dark:text-gray-300">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track('project_visit', { project: project.id })}
+                    className="mt-auto pt-4 border-t border-[#ECEAE4] dark:border-gray-800 flex items-center justify-between gap-3 text-[15px] font-semibold text-primary dark:text-blue-300 hover:underline underline-offset-4"
+                  >
+                    <span>{t.visit}</span>
+                    <span className="inline-flex items-center gap-1 text-sm font-medium text-[#5B5F66] dark:text-gray-400 font-outfit" dir="ltr">
+                      {host}
                       {lang === 'ar' ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-                    </a>
-                  )}
-                </div>
+                    </span>
+                  </a>
+                )}
               </motion.article>
             );
           })}

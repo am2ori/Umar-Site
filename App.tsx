@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, MotionConfig } from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ClientLogos from './components/ClientLogos';
@@ -91,24 +91,10 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className={`min-h-screen bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 relative transition-colors duration-300 ${
+        className={`min-h-screen bg-paper dark:bg-gray-950 text-ink dark:text-gray-100 relative transition-colors duration-300 ${
           lang === 'ar' ? 'font-arabic' : 'font-sans'
         }`}
       >
-        {/* Subtle animated background */}
-        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-          <motion.div
-            animate={{ x: [0, 50, 0], y: [0, 30, 0], scale: [1, 1.1, 1] }}
-            transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
-            className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[120px]"
-          />
-          <motion.div
-            animate={{ x: [0, -50, 0], y: [0, -30, 0], scale: [1, 1.2, 1] }}
-            transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-            className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-400/10 blur-[120px]"
-          />
-        </div>
-
         <ProgressBar isRTL={lang === 'ar'} />
 
         <div className="relative z-10">
@@ -133,13 +119,13 @@ function App() {
             />
             <Methodology t={t.methodology} lang={lang} />
             <Testimonials t={t.testimonials} />
+            <TechStack t={t.techStack} />
             <FinalCta
               t={t.finalCta}
               hasBooking={hasBooking}
               whatsappMessage={t.whatsapp.message}
               onContactClick={() => primaryAction('final_cta')}
             />
-            <TechStack t={t.techStack} />
           </main>
           <Footer t={t.footer} />
           <ContactModal

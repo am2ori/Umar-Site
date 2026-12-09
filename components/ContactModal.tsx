@@ -152,8 +152,8 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
               </motion.a>
 
               {/* Email Card */}
-              <div className="group relative flex items-center justify-between p-5 rounded-3xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-700 hover:border-primary/30 dark:hover:border-primary/30 transition-all hover:shadow-xl hover:shadow-blue-500/5">
-                <div className="flex items-center gap-4">
+              <div className="group relative flex items-center justify-between gap-2 p-4 md:p-5 rounded-3xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-700 hover:border-primary/30 dark:hover:border-primary/30 transition-all hover:shadow-xl hover:shadow-blue-500/5">
+                <div className="flex items-center gap-3 md:gap-4 min-w-0">
                   <div className="bg-blue-50 dark:bg-blue-900/30 p-3 rounded-2xl text-primary dark:text-blue-400 group-hover:bg-primary group-hover:text-white transition-colors">
                     <Mail className="w-8 h-8" />
                   </div>
