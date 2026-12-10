@@ -21,6 +21,16 @@ interface CaseStudy {
   result: string;
 }
 
+/** A stopped project: a compact tile in the "discontinued" group. */
+interface ArchivedProject {
+  id: string;
+  title: string;
+  role: string;
+  description: string;
+  period?: string;
+  imageUrl?: string;
+}
+
 interface PortfolioProps {
   lang: Language;
   t: {
@@ -32,6 +42,9 @@ interface PortfolioProps {
     result: string;
     visit: string;
     soon: string;
+    archivedTitle: string;
+    archivedLabel: string;
+    archived: ArchivedProject[];
     projects: CaseStudy[];
   };
 }
@@ -80,7 +93,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
             <span className={eyebrow}>{t.title}</span>
             <h2 className={sectionTitle}>{t.heading}</h2>
           </div>
-          <p className="text-lg text-[#5B5F66] dark:text-gray-400 max-w-[460px]">{t.subtitle}</p>
+          {t.subtitle && <p className="text-lg text-[#5B5F66] dark:text-gray-400 max-w-[460px]">{t.subtitle}</p>}
         </div>
 
         <div
@@ -176,6 +189,42 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
             );
           })}
         </div>
+
+        {t.archived.length > 0 && (
+          <div className="mt-16">
+            <div className="flex items-center gap-4 mb-5">
+              <h3 className="text-sm font-semibold text-[#5B5F66] dark:text-gray-400 whitespace-nowrap">{t.archivedTitle}</h3>
+              <span className="h-px flex-1 bg-line dark:bg-gray-800" aria-hidden="true" />
+            </div>
+            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {t.archived.map((a) => (
+                <li
+                  key={a.id}
+                  className="rounded-[18px] border border-dashed border-[#D6D3CA] dark:border-gray-700 p-5 flex flex-col gap-3"
+                >
+                  {a.imageUrl && (
+                    <div className="h-8 flex items-center grayscale opacity-70">
+                      <ProjectLogo src={a.imageUrl} name={a.title.split(' (')[0]} />
+                    </div>
+                  )}
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="font-bold text-ink dark:text-gray-100">{lang === 'ar' ? a.title.split(' (')[0] : a.title}</p>
+                      <p className="text-sm text-[#5B5F66] dark:text-gray-400 mt-0.5">
+                        {a.role}
+                        {a.period ? ` · ${a.period}` : ''}
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-[#F2F1EC] dark:bg-gray-800 px-2.5 py-1 text-xs font-semibold text-[#5B5F66] dark:text-gray-400 whitespace-nowrap">
+                      {t.archivedLabel}
+                    </span>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#3A3E45] dark:text-gray-300">{a.description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

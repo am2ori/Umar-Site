@@ -64,7 +64,7 @@ const About: React.FC<AboutProps> = ({ t }) => {
                   </span>
                   <div>
                     <p className="font-bold text-ink dark:text-gray-100">{c.title}</p>
-                    <p className="text-sm text-[#5B5F66] dark:text-gray-400 mt-0.5">{c.sub}</p>
+                    {c.sub && <p className="text-sm text-[#5B5F66] dark:text-gray-400 mt-0.5">{c.sub}</p>}
                   </div>
                 </li>
               ))}

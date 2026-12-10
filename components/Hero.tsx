@@ -91,7 +91,7 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
                 <Check className="w-5 h-5 mt-0.5 flex-shrink-0 text-primary dark:text-blue-300" aria-hidden="true" />
                 <div>
                   <p className="font-semibold text-[15px] text-ink dark:text-gray-100">{f.label}</p>
-                  <p className="text-[13px] text-[#5B5F66] dark:text-gray-400">{f.desc}</p>
+                  {f.desc && <p className="text-[13px] text-[#5B5F66] dark:text-gray-400">{f.desc}</p>}
                 </div>
               </li>
             ))}

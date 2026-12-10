@@ -31,7 +31,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({ t, lang, onContactCli
             <span className={eyebrow}>{t.title}</span>
             <h2 className={sectionTitle}>{t.heading}</h2>
           </div>
-          <p className="text-lg text-[#5B5F66] dark:text-gray-400 max-w-[420px]">{t.subtitle}</p>
+          {t.subtitle && <p className="text-lg text-[#5B5F66] dark:text-gray-400 max-w-[420px]">{t.subtitle}</p>}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -67,10 +67,12 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({ t, lang, onContactCli
                 <h3 className={`text-[22px] font-bold leading-snug ${featured ? '' : 'text-ink dark:text-gray-100'}`}>{service.title}</h3>
                 <p className={`text-base leading-[1.85] ${featured ? 'text-[#DDE3F2]' : 'text-[#3A3E45] dark:text-gray-300'}`}>{service.desc}</p>
 
-                <div className={`rounded-2xl p-4 ${featured ? 'bg-white/10' : 'bg-[#F6F5F1] dark:bg-gray-800/60'}`}>
-                  <p className={`text-xs font-bold mb-1 ${featured ? 'text-primary-line' : 'text-primary dark:text-blue-300'}`}>{t.forLabel}</p>
-                  <p className={`text-sm leading-relaxed ${featured ? 'text-[#DDE3F2]' : 'text-[#3A3E45] dark:text-gray-300'}`}>{service.audience}</p>
-                </div>
+                {service.audience && (
+                  <div className={`rounded-2xl p-4 ${featured ? 'bg-white/10' : 'bg-[#F6F5F1] dark:bg-gray-800/60'}`}>
+                    <p className={`text-xs font-bold mb-1 ${featured ? 'text-primary-line' : 'text-primary dark:text-blue-300'}`}>{t.forLabel}</p>
+                    <p className={`text-sm leading-relaxed ${featured ? 'text-[#DDE3F2]' : 'text-[#3A3E45] dark:text-gray-300'}`}>{service.audience}</p>
+                  </div>
+                )}
 
                 <div className={`pt-4 border-t ${featured ? 'border-[#3A58A8]' : 'border-[#ECEAE4] dark:border-gray-800'}`}>
                   <p className={`text-xs font-bold mb-3 ${featured ? 'text-primary-line' : 'text-[#5B5F66] dark:text-gray-400'}`}>{t.deliverablesLabel}</p>

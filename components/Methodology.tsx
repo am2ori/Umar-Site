@@ -22,7 +22,7 @@ const Methodology: React.FC<MethodologyProps> = ({ t }) => {
             <span className={eyebrow}>{t.title}</span>
             <h2 className={sectionTitle}>{t.heading}</h2>
           </div>
-          <p className="text-lg text-[#5B5F66] dark:text-gray-400 max-w-[440px]">{t.subtitle}</p>
+          {t.subtitle && <p className="text-lg text-[#5B5F66] dark:text-gray-400 max-w-[440px]">{t.subtitle}</p>}
         </div>
 
         <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
