@@ -15,13 +15,13 @@ const FinalCta: React.FC<FinalCtaProps> = ({ t, hasBooking, whatsappMessage, onC
   const whatsappUrl = `https://wa.me/${profile.contact.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
-    <section className="pb-16 md:pb-20 pt-4">
+    <section className="pb-12 md:pb-20 pt-2 md:pt-4">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="relative overflow-hidden rounded-[28px] bg-primary dark:bg-blue-700 text-white p-8 sm:p-12 lg:p-16"
+          className="relative overflow-hidden rounded-[28px] bg-primary dark:bg-blue-700 text-white p-6 sm:p-12 lg:p-16"
         >
           <svg
             aria-hidden="true"
@@ -31,14 +31,14 @@ const FinalCta: React.FC<FinalCtaProps> = ({ t, hasBooking, whatsappMessage, onC
             fill="none"
             stroke="#3A58A8"
             strokeWidth="1.5"
-            className="hidden sm:block absolute -end-28 -top-36 pointer-events-none"
+            className="block absolute w-[300px] h-[300px] sm:w-[420px] sm:h-[420px] -end-24 -top-24 sm:-end-28 sm:-top-36 pointer-events-none"
           >
             <circle cx="210" cy="210" r="80" />
             <circle cx="210" cy="210" r="130" />
             <circle cx="210" cy="210" r="180" />
           </svg>
 
-          <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6 md:gap-8">
             <div className="max-w-[620px] flex flex-col gap-3">
               <h2 className="text-3xl md:text-4xl font-bold leading-[1.35] font-outfit">{t.title}</h2>
               <p className="text-[17px] leading-[1.8] text-[#DDE3F2]">{t.sub}</p>

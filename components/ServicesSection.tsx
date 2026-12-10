@@ -24,9 +24,9 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({ t, lang, onContactCli
   const featuredIndex = 0;
 
   return (
-    <section id="services" className="scroll-mt-20 py-20 md:py-28 border-t border-line dark:border-gray-800">
+    <section id="services" className="scroll-mt-20 py-14 md:py-28 border-t border-line dark:border-gray-800">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-12">
           <div className="flex flex-col gap-2.5">
             <span className={eyebrow}>{t.title}</span>
             <h2 className={sectionTitle}>{t.heading}</h2>
@@ -45,7 +45,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({ t, lang, onContactCli
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ delay: index * 0.08, duration: 0.5, ease: 'easeOut' }}
-                className={`rounded-[20px] p-8 flex flex-col gap-4 ${
+                className={`rounded-[20px] p-6 md:p-8 flex flex-col gap-3 md:gap-4 ${
                   featured
                     ? 'bg-primary dark:bg-blue-700 text-white'
                     : 'bg-white dark:bg-gray-900 border border-[#ECEAE4] dark:border-gray-800'

@@ -37,14 +37,14 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
   };
 
   return (
-    <section id="hero" className="relative pt-[120px] pb-16 md:pb-24 overflow-x-clip">
+    <section id="hero" className="relative pt-[96px] md:pt-[120px] pb-12 md:pb-24 overflow-x-clip">
       <div
-        className={`max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 grid gap-14 lg:gap-[72px] items-center ${
+        className={`max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 grid gap-10 lg:gap-[72px] items-center ${
           hasPhoto ? 'lg:grid-cols-[1.25fr_1fr]' : ''
         }`}
       >
         <motion.div
-          className="flex flex-col gap-7"
+          className="flex flex-col gap-5 md:gap-7"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -65,12 +65,12 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
             <span className="font-semibold text-ink dark:text-gray-100">{t.role}.</span> {t.subtext}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3.5">
-            <button onClick={onContactClick} className={`${btnPrimary} !px-8 !py-4`}>
+          <div className="flex flex-wrap items-center gap-3">
+            <button onClick={onContactClick} className={`${btnPrimary} !px-7 !py-3.5 md:!px-8 md:!py-4`}>
               <span>{hasBooking ? t.ctaBooking : t.cta}</span>
               {isRTL ? <ArrowLeft className="w-5 h-5" /> : <ArrowRight className="w-5 h-5" />}
             </button>
-            <a href="#work" onClick={goToWork} className={`${btnSecondary} !py-4`}>
+            <a href="#work" onClick={goToWork} className={`${btnSecondary} !py-3.5 md:!py-4`}>
               {t.ctaSecondary}
             </a>
             <a
@@ -78,14 +78,14 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track('linkedin_click', { source: 'hero' })}
-              className="flex items-center justify-center w-[54px] h-[54px] rounded-full bg-white dark:bg-gray-900 border border-line dark:border-gray-700 text-[#3A3E45] dark:text-gray-300 hover:text-[#0A66C2] hover:border-[#0A66C2] transition-colors"
+              className="hidden sm:flex items-center justify-center w-[54px] h-[54px] rounded-full bg-white dark:bg-gray-900 border border-line dark:border-gray-700 text-[#3A3E45] dark:text-gray-300 hover:text-[#0A66C2] hover:border-[#0A66C2] transition-colors"
               aria-label="LinkedIn"
             >
               <Linkedin className="w-5 h-5" />
             </a>
           </div>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-6 border-t border-line dark:border-gray-800">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2.5 sm:grid sm:grid-cols-3 sm:gap-5 pt-5 md:pt-6 border-t border-line dark:border-gray-800">
             {t.facts.map((f) => (
               <li key={f.label} className="flex items-start gap-2.5">
                 <Check className="w-5 h-5 mt-0.5 flex-shrink-0 text-primary dark:text-blue-300" aria-hidden="true" />
@@ -100,7 +100,7 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
 
         {hasPhoto && (
           <motion.div
-            className="relative w-full max-w-[420px] lg:max-w-none mx-auto"
+            className="relative w-full max-w-[420px] lg:max-w-none mx-auto mb-8 lg:mb-0"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.9, delay: 0.2 }}
@@ -119,10 +119,10 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
               width={1000}
               height={1250}
               fetchPriority="high"
-              className="relative block w-full aspect-[4/5] object-cover object-top rounded-3xl bg-[#E4E2DC] dark:bg-gray-800"
+              className="relative block w-full aspect-[5/4] lg:aspect-[4/5] object-cover object-top rounded-3xl bg-[#E4E2DC] dark:bg-gray-800"
             />
 
-            <div className="absolute bottom-6 start-3 sm:-start-9 flex items-center gap-4 bg-white dark:bg-gray-900 rounded-[18px] px-5 py-4 shadow-[0_16px_40px_rgba(22,24,29,0.12)] dark:shadow-black/40 border border-transparent dark:border-gray-800">
+            <div className="absolute -bottom-8 lg:bottom-6 start-3 sm:-start-9 flex items-center gap-4 bg-white dark:bg-gray-900 rounded-[18px] px-5 py-4 shadow-[0_16px_40px_rgba(22,24,29,0.12)] dark:shadow-black/40 border border-transparent dark:border-gray-800">
               <img src="/images/logos/pmp.png" alt="" width={44} height={44} className="w-11 h-11 object-contain" />
               <img src="/images/logos/emba.png" alt="" width={64} height={36} className="w-16 h-9 object-contain dark:brightness-0 dark:invert" />
               <div className="text-[13px] leading-relaxed text-[#3A3E45] dark:text-gray-300">

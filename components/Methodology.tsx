@@ -15,9 +15,9 @@ interface MethodologyProps {
 
 const Methodology: React.FC<MethodologyProps> = ({ t }) => {
   return (
-    <section id="methodology" className="scroll-mt-20 py-20 md:py-28 border-t border-line dark:border-gray-800">
+    <section id="methodology" className="scroll-mt-20 py-14 md:py-28 border-t border-line dark:border-gray-800">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-12">
           <div className="flex flex-col gap-2.5">
             <span className={eyebrow}>{t.title}</span>
             <h2 className={sectionTitle}>{t.heading}</h2>
@@ -25,7 +25,7 @@ const Methodology: React.FC<MethodologyProps> = ({ t }) => {
           {t.subtitle && <p className="text-lg text-[#5B5F66] dark:text-gray-400 max-w-[440px]">{t.subtitle}</p>}
         </div>
 
-        <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+        <ol className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 md:gap-x-8 gap-y-8 md:gap-y-10">
           {t.steps.map((step, index) => (
             <motion.li
               key={index}
@@ -52,8 +52,8 @@ const Methodology: React.FC<MethodologyProps> = ({ t }) => {
                   />
                 )}
               </div>
-              <h3 className="text-xl font-bold text-ink dark:text-gray-100 mt-1">{step.title}</h3>
-              <p className="text-[15px] leading-[1.8] text-[#3A3E45] dark:text-gray-300">{step.desc}</p>
+              <h3 className="text-lg md:text-xl font-bold text-ink dark:text-gray-100 mt-1">{step.title}</h3>
+              <p className="text-sm md:text-[15px] leading-[1.8] text-[#3A3E45] dark:text-gray-300">{step.desc}</p>
             </motion.li>
           ))}
         </ol>

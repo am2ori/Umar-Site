@@ -15,9 +15,9 @@ const Testimonials: React.FC<TestimonialsProps> = ({ t }) => {
   if (t.items.length === 0) return null;
 
   return (
-    <section id="testimonials" className="py-20 md:py-28 border-t border-line dark:border-gray-800 scroll-mt-20">
+    <section id="testimonials" className="py-14 md:py-28 border-t border-line dark:border-gray-800 scroll-mt-20">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-        <h2 className={`${sectionTitle} mb-12`}>{t.title}</h2>
+        <h2 className={`${sectionTitle} mb-8 md:mb-12`}>{t.title}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {t.items.map((item, i) => (
             <motion.figure

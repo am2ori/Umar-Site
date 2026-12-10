@@ -23,7 +23,7 @@ const About: React.FC<AboutProps> = ({ t }) => {
   const linkClass = `${btnSecondary} !px-4 !py-2.5 !text-sm`;
 
   return (
-    <section id="about" className="py-20 md:py-28 border-t border-line dark:border-gray-800 scroll-mt-20">
+    <section id="about" className="py-14 md:py-28 border-t border-line dark:border-gray-800 scroll-mt-20">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           <motion.div
@@ -58,7 +58,7 @@ const About: React.FC<AboutProps> = ({ t }) => {
 
             <ul className="divide-y divide-[#ECEAE4] dark:divide-gray-800">
               {t.credentials.map((c, i) => (
-                <li key={i} className="flex items-start gap-3.5 py-5">
+                <li key={i} className="flex items-start gap-3.5 py-4 md:py-5">
                   <span className="mt-0.5 w-9 h-9 flex-shrink-0 rounded-xl bg-primary-soft dark:bg-blue-900/30 flex items-center justify-center">
                     <BadgeCheck className="w-5 h-5 text-primary dark:text-blue-300" />
                   </span>

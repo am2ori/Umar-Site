@@ -86,9 +86,9 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
   const isFounder = (role: string) => ['المؤسس', 'مؤسس مشارك', 'Founder', 'Co-Founder'].includes(role);
 
   return (
-    <section id="work" className="py-20 md:py-28 border-t border-line dark:border-gray-800 scroll-mt-20">
+    <section id="work" className="py-14 md:py-28 border-t border-line dark:border-gray-800 scroll-mt-20">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-12">
           <div className="flex flex-col gap-2.5">
             <span className={eyebrow}>{t.title}</span>
             <h2 className={sectionTitle}>{t.heading}</h2>
@@ -116,7 +116,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
             return (
               <motion.article
                 key={project.id}
-                className={`${card} p-7 flex flex-col gap-4 hover:shadow-[0_18px_40px_rgba(31,63,143,0.08)] transition-shadow duration-300`}
+                className={`${card} p-5 md:p-7 flex flex-col gap-3 md:gap-4 hover:shadow-[0_18px_40px_rgba(31,63,143,0.08)] transition-shadow duration-300`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
@@ -191,7 +191,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
         </div>
 
         {t.archived.length > 0 && (
-          <div className="mt-16">
+          <div className="mt-10 md:mt-16">
             <div className="flex items-center gap-4 mb-5">
               <h3 className="text-sm font-semibold text-[#5B5F66] dark:text-gray-400 whitespace-nowrap">{t.archivedTitle}</h3>
               <span className="h-px flex-1 bg-line dark:bg-gray-800" aria-hidden="true" />
