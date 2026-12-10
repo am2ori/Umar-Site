@@ -21,7 +21,7 @@ interface ServicesSectionProps {
 const ServicesSection: React.FC<ServicesSectionProps> = ({ t, lang, onContactClick }) => {
   const icons = [ClipboardList, Layers, Cpu];
   // The middle card is the highlighted one.
-  const featuredIndex = 1;
+  const featuredIndex = 0;
 
   return (
     <section id="services" className="scroll-mt-20 py-20 md:py-28 border-t border-line dark:border-gray-800">

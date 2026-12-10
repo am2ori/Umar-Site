@@ -9,7 +9,6 @@ import ServicesSection from './components/ServicesSection';
 import Methodology from './components/Methodology';
 import Testimonials from './components/Testimonials';
 import FinalCta from './components/FinalCta';
-import TechStack from './components/TechStack';
 import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -111,15 +110,14 @@ function App() {
             <Hero onContactClick={() => primaryAction('hero')} hasBooking={hasBooking} t={t.hero} lang={lang} />
             <ClientLogos t={t.clients} />
             <About t={t.about} />
-            <Portfolio t={t.work} lang={lang} />
             <ServicesSection
               t={t.services}
               lang={lang}
               onContactClick={(msg) => openContactModal('services', msg)}
             />
+            <Portfolio t={t.work} lang={lang} />
             <Methodology t={t.methodology} lang={lang} />
             <Testimonials t={t.testimonials} />
-            <TechStack t={t.techStack} />
             <FinalCta
               t={t.finalCta}
               hasBooking={hasBooking}
