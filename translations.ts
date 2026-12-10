@@ -1,284 +1,418 @@
-import { Project } from "./types";
-
 export const translations = {
   ar: {
     navbar: {
       items: [
-        { label: 'الرئيسية', href: '#hero' },
-        { label: 'رؤيتي', href: '#about' },
-        { label: 'منهجيتي', href: '#methodology' },
+        { label: 'نبذة', href: '#about' },
         { label: 'خدماتي', href: '#services' },
-        { label: 'منتجاتي', href: '#products' },
+        { label: 'أعمالي', href: '#work' },
+        { label: 'منهجيتي', href: '#methodology' },
       ],
       cta: 'تواصل معي',
+      ctaBooking: 'احجز مكالمة',
       name: 'عمر طاهر علي',
+      menu: 'القائمة',
+      toggleTheme: 'تبديل الوضع الليلي',
+      toggleLang: 'Switch to English',
     },
     hero: {
-      badge: 'إدارة مشاريع • ابتكار • ذكاء إصطناعي',
-      rolePrefix: 'مدير مشاريع تقنية',
-      roleSuffix: 'وممكن للذكاء الإصطناعي',
-      subtext: 'حلقة وصل بين أهداف الأعمال والحلول التقنية. أشرف على تنفيذ المشاريع الرقمية بدقة، وأوظف أدوات الذكاء الإصطناعي لضمان سرعة الإنجاز ورفع الجودة.',
-      cta: 'تواصل معي',
-      cert1: 'ماجستير إدارة أعمال تنفيذي (EMBA)',
-      cert2: 'مُحترف إدارة مشاريع (PMP®)',
-      nodes: [
-        'إدارة المشاريع',
-        'استشارات الأعمال',
-        'التحول الرقمي',
-        'أدوات الذكاء الإصطناعي'
-      ]
+      role: 'مدير منتجات ومشاريع تقنية · تسليم معزّز بالذكاء الاصطناعي',
+      headlineTop: 'أقود مشاريعك التقنية',
+      headlineBottom: 'من الفكرة إلى الإطلاق',
+      subtext:
+        'أربط هدف عملك بالتنفيذ التقني بمنهجية Agile، حتى يصل منتجك إلى السوق في وقته.',
+      cta: 'ناقش مشروعك',
+      ctaBooking: 'احجز مكالمة تعارف',
+      ctaSecondary: 'شاهد أعمالي',
+      photoAlt: 'صورة عمر طاهر علي',
+      available: 'متاح لمشاريع جديدة',
+      facts: [
+        { label: 'مدير منتج · إيزي باي', desc: '' },
+        { label: 'مؤسس منتجات رقمية', desc: '' },
+        { label: 'Agile · Scrum · SAFe', desc: '' },
+      ],
+      badgeTitle: 'PMP® · EMBA',
+      badgeSub: 'شهادة مهنية وأكاديمية',
     },
-    quote: {
-      text: 'أؤمن بأن الذكاء الإصطناعي هو المحرك الجديد لكفاءة المشاريع ونجاحها.'
+    clients: {
+      title: 'جهات عملت معها',
     },
     about: {
-      badge: 'الرؤية والمسار',
-      title: 'سد الفجوة بين',
-      subtitle: 'لغة الأعمال والتقنية',
-      body: 'مشكلة معظم المشاريع التقنية ليست في الكود، بل في غياب الفهم التجاري. دوري هو ضمان أن الحلول التقنية تخدم أهداف المنشأة بوضوح وفعالية.',
-      imgBadgeTitle: 'التركيز على',
-      imgBadgeValue: 'نتائج الأعمال',
-      features: [
-        { label: "فهم احتياجات الأعمال", desc: "التقنية وسيلة لتحقيق الأهداف وليست غاية." },
-        { label: "قيادة استباقية", desc: "توقع المخاطر ومعالجتها مبكراً." },
-        { label: "ابتكار واقعي", desc: "حلول ذكية قابلة للتطبيق بعيداً عن التعقيد." },
-      ]
+      badge: 'نبذة',
+      title: 'أسدّ الفجوة بين',
+      subtitle: 'لغة الأعمال ولغة التقنية',
+      body: [
+        'أغلب المشاريع التقنية لا تتعثر بسبب الكود، بل بسبب غياب الفهم التجاري.',
+        'مساري من الشبكات والتصميم إلى الإدارة والمنتجات يجعلني أتحدث لغة الطرفين.',
+      ],
+      credentialsTitle: 'المؤهلات والخبرة',
+      credentials: [
+        { title: 'محترف إدارة مشاريع (PMP®)', sub: 'معهد إدارة المشاريع (PMI)' },
+        { title: 'ماجستير إدارة أعمال تنفيذي (EMBA)', sub: 'Quantic School of Business & Technology · 2026' },
+        { title: 'مشاريع إدارة الحشود في الحج', sub: 'جدول التفويج لوزارة الحج والعمرة (المدينة الأولى)، المشاعر المقدسة، قطار المشاعر' },
+        { title: 'مؤسس منتجات رقمية', sub: '' },
+      ],
+      verify: 'تحقق من الشهادة',
+      linkedin: 'الملف على LinkedIn',
+      cv: 'تحميل السيرة الذاتية',
     },
-    methodology: {
-      title: 'منهجيتي في العمل',
-      subtitle: 'عملية مدروسة تمزج بين الانضباط والتكنولوجيا',
-      steps: [
-        { title: 'التحليل والوضوح', desc: 'فهم عميق للمتطلبات.', step: '01' },
-        { title: 'التخطيط المرن', desc: 'تجزئة المشروع إلى مهام قابلة للتنفيذ.', step: '02' },
-        { title: 'التنفيذ المعزز بالذكاء الإصطناعي', desc: 'دمج قدرات الذكاء الإصطناعي لاختصار الوقت.', step: '03' },
-        { title: 'التسليم والتحسين', desc: 'إطلاق المنتج ومراقبة الأداء.', step: '04' }
-      ]
-    },
-    services: {
-      title: 'خدماتي',
-      subtitle: 'قيادة تقنية شاملة من التخطيط وحتى التنفيذ الفعلي.',
-      ctaLabel: 'اطلب الخدمة الآن',
-      defaultWhatsappMessage: 'السلام عليكم، أريد الاستفسار عن خدماتك التقنية.',
-      items: [
-        {
-          title: 'قيادة المشاريع التقنية',
-          desc: 'إدارة فرق التطوير وضمان تسليم المشاريع المعقدة في وقتها المحدد وفق معايير PMP.',
-          whatsappMessage: 'السلام عليكم، أريد الاستفسار عن خدمة "قيادة المشاريع التقنية".'
-        },
-        {
-          title: 'تطوير المنصات والهوية الرقمية',
-          desc: 'بناء حلول برمجية متكاملة ومنصات قابلة للتوسع، ويشمل ذلك المدونات الشخصية الاحترافية لتعزيز هويتك الرقمية.',
-          whatsappMessage: 'السلام عليكم، أريد الاستفسار عن خدمة "تطوير المنصات والهوية الرقمية".'
-        },
-        {
-          title: 'استشارات بناء المنتجات',
-          desc: 'تحويل الأفكار إلى منتجات أولية (MVP) جاهزة للسوق بكفاءة عالية وتركيز على القيمة.',
-          whatsappMessage: 'السلام عليكم، أريد الاستفسار عن خدمة "استشارات بناء المنتجات (MVP)".'
-        }
-      ]
-    },
-    techStack: {
-      title: 'أدوات أعتمد عليها'
-    },
-    portfolio: {
-      title: 'أعمالي ومشاريعي',
+    work: {
+      title: 'أعمالي',
+      heading: 'مشاريع ومنتجات',
+      subtitle: '',
+      challenge: 'التحدي',
+      approach: 'ما قمت به',
+      result: 'النتيجة',
+      visit: 'زيارة الموقع',
+      soon: 'قريباً',
+      archivedTitle: 'مشاريع متوقفة',
+      archivedLabel: 'متوقف',
+      // لإضافة مشروع متوقف: انسخ سطراً من هنا، وكرّره في النسخة الإنجليزية. الشعار اختياري (public/images/logos/).
+      archived: [
+        { id: 'webdoor', title: 'ويب دور (Webdoor)', role: 'مؤسس مشارك', description: 'منصة تمكّن أي شخص من إنشاء موقعه الإلكتروني دون خبير تقني.', period: '2021 – 2026', imageUrl: '/images/logos/webdoor.png' },
+      ],
       projects: [
         {
           id: 'easypay',
-          title: 'إيزي باي (Easypay)',
-          role: 'استراتيجية ونمو',
-          description: 'الحل الأمثل لأتمتة أنظمة المبيعات.',
-          tags: ['Fintech', 'استراتيجية', 'تطوير أعمال'],
-          imageUrl: "https://easypay.sa/wp-content/uploads/2024/09/EasyPay-Logo-01.png",
-          link: "https://easypay.sa",
-          highlight: true,
+          title: 'إيزي باي (EasyPay)',
+          role: 'مدير منتج',
+          description: 'نظام كاشير سحابي يربط المبيعات بمزودي المدفوعات، ويؤتمت الطلب الذاتي ومحطات الوقود.',
+          tags: ['نقاط البيع', 'المدفوعات', 'SaaS'],
+          imageUrl: '/images/logos/easypay.webp',
+          link: 'https://easypay.sa',
+          stat: '',
+          challenge: '',
+          approach: 'أولويات المنتج، وتسليم Scrum، وتطوير الأعمال، وتمثيل الشركة في المعارض والمؤتمرات.',
+          result: '',
         },
         {
-          id: 'webdoor',
-          title: 'ويب دور (Webdoor)',
-          role: 'مؤسس مشارك',
-          description: 'منصة تساعدك في إنشاء الموقع الإلكتروني الخاص بك بدون خبير تقني.',
-          tags: ['SaaS', 'إدارة منتجات', 'نمو'],
-          imageUrl: 'https://drive.google.com/thumbnail?id=1E6NAEDvHN67RpHZKMnGDm6eGdU3bZdss&sz=w500',
-          highlight: true,
-        }
-      ],
-      cta: {
-        title: 'هل لديك مشروع طموح؟',
-        sub: 'لا تكتفِ بالتنفيذ التقليدي. دعنا ندمج دقة إدارة المشاريع مع قوة الذكاء الإصطناعي.',
-        button: 'تواصل معي الآن',
-        visit: 'زيارة'
-      }
-    },
-    products: {
-      title: 'تعرف على',
-      items: [
-        {
           id: 'hattlink',
-          badge: 'منتج جديد',
-          title: 'هات لينك',
-          description: 'خدمة مبتكرة طورتها لتسهيل جمع ومشاركة جميع روابطك المهمة في صفحة واحدة أنيقة واحترافية. جربها الآن واصنع هويتك الرقمية المجمعة بسهولة.',
-          cta: 'جرب الخدمة الآن',
+          title: 'هات لينك (Hatt Link)',
+          role: 'المؤسس',
+          description: 'بطاقة عمل رقمية بباركود QR دون تطبيق، وتكتب نبذتك بالذكاء الاصطناعي.',
+          tags: ['بطاقات رقمية', 'ذكاء اصطناعي', 'SaaS'],
+          imageUrl: '/images/logos/hattlink.png',
           link: 'https://hattl.cc',
-          logoUrl: 'https://drive.google.com/thumbnail?id=1JG60mUvG2YyKtSWjiUGQP6IDsljy1vOc&sz=w800'
+          stat: '',
+          challenge: '',
+          approach: 'الرؤية وخارطة الطريق وتجربة المستخدم والتسليم.',
+          result: '',
         },
         {
           id: 'medad',
-          badge: 'منتج جديد',
-          title: 'مِدَاد',
-          description: 'منصة تدوين هادئة وأنيقة، خالية من المشتتات، لتنشر أفكارك بجمال يليق بها. تمنحك مساحتك الخاصة، وهوية بصرية تعبر عنك، وتجربة قراءة تريح العين.',
-          cta: 'جرب الخدمة الآن',
+          title: 'مِداد (Medad)',
+          role: 'المؤسس',
+          description: 'منصة تدوين عربية هادئة بلا إعلانات، لكل كاتب فيها مدونة مستقلة.',
+          tags: ['منصة تدوين', 'محتوى عربي', 'تجربة كتابة'],
+          imageUrl: '/images/logos/medad.png',
           link: 'https://medad.blog/',
-          logoUrl: 'https://www.medad.blog/logo.png'
-        }
-      ]
+          stat: '',
+          challenge: '',
+          approach: 'الرؤية وخارطة الطريق وتجربة الكتابة والتسليم.',
+          result: '',
+        },
+        // ── منتج جديد (يُضاف عند الإطلاق) ──────────────────────────────
+        // الصق القالب هنا، وكرّره في النسخة الإنجليزية. ضع الشعار في public/images/logos/.
+        // قبل الإطلاق يمكن إظهاره بـ status: 'soon' (يعرض "قريباً" بلا رابط)، ثم تُحذف status ويُوضع الرابط.
+        // {
+        //   id: 'new-product',
+        //   title: 'الاسم (English)',
+        //   role: 'المؤسس',
+        //   description: 'سطر واحد.',
+        //   tags: ['وسم 1', 'وسم 2'],
+        //   imageUrl: '/images/logos/new-product.png',
+        //   link: 'https://',
+        //   status: 'soon',
+        //   stat: '',
+        //   challenge: '',
+        //   approach: '',
+        //   result: '',
+        // },
+      ],
+    },
+    services: {
+      title: 'خدماتي',
+      heading: 'كيف أساعدك',
+      subtitle: '',
+      forLabel: 'لمن هذه الخدمة؟',
+      deliverablesLabel: 'ماذا تستلم؟',
+      ctaLabel: 'ناقش احتياجك',
+      defaultWhatsappMessage: 'السلام عليكم، أود الاستفسار عن خدماتك.',
+      items: [
+        {
+          title: 'قيادة المنتجات والمشاريع التقنية',
+          desc: 'أقود منتجك أو مشروعك من الفكرة حتى الإطلاق.',
+          audience: '',
+          deliverables: ['خارطة طريق وأولويات', 'خطة تسليم ونطاق موثّق', 'تقارير تقدّم وإدارة مخاطر'],
+          whatsappMessage: 'السلام عليكم، أود الاستفسار عن خدمة "قيادة المنتجات والمشاريع التقنية".',
+        },
+        {
+          title: 'استشارات بناء المنتجات (MVP)',
+          desc: 'أحوّل فكرتك إلى نسخة أولية قابلة للاختبار.',
+          audience: '',
+          deliverables: ['تحديد المشكلة والعميل', 'أولويات الميزات', 'خارطة طريق للنسخة الأولى'],
+          whatsappMessage: 'السلام عليكم، أود الاستفسار عن خدمة "استشارات بناء المنتجات (MVP)".',
+        },
+        {
+          title: 'تمكين الفرق بالذكاء الاصطناعي',
+          desc: 'أساعد فريقك على توظيف الذكاء الاصطناعي في عمله اليومي.',
+          audience: '',
+          deliverables: ['تقييم سير العمل', 'اختيار الأدوات', 'ورش تطبيقية وأتمتة'],
+          whatsappMessage: 'السلام عليكم، أود الاستفسار عن خدمة "تمكين الفرق بالذكاء الاصطناعي".',
+        },
+      ],
+    },
+    methodology: {
+      title: 'منهجيتي',
+      heading: 'أربع مراحل واضحة',
+      subtitle: '',
+      steps: [
+        { title: 'التحليل والوضوح', desc: 'ورشة تنتهي بوثيقة نطاق وقائمة مخاطر.', step: '01' },
+        { title: 'التخطيط المرن', desc: 'خارطة طريق بمراحل قصيرة وتواريخ تسليم.', step: '02' },
+        { title: 'تنفيذ معزّز بالذكاء الاصطناعي', desc: 'سبرنتات قصيرة وتقارير أسبوعية، مع أدوات ذكاء اصطناعي.', step: '03' },
+        { title: 'الإطلاق والتحسين', desc: 'إطلاق منظّم، وتسليم، ومتابعة بعد الإطلاق.', step: '04' },
+      ],
+    },
+    testimonials: {
+      title: 'ماذا يقولون عن العمل معي',
+      items: [] as { quote: string; name: string; role: string; photoUrl?: string }[],
+    },
+    finalCta: {
+      title: 'لديك منتج أو مشروع تقني يحتاج قيادة واضحة؟',
+      sub: 'فكرة تريد إطلاقها، أو مشروع متعثر تريد إعادته إلى المسار؟ لنبدأ بمحادثة قصيرة.',
+      button: 'ناقش مشروعك',
+      buttonBooking: 'احجز مكالمة تعارف',
+      whatsapp: 'راسلني على واتساب',
+    },
+    techStack: {
+      title: 'أدوات أعتمد عليها',
     },
     footer: {
-      rights: 'جميع الحقوق محفوظة 2026 عمر طاهر علي.'
+      rights: 'عمر طاهر علي. جميع الحقوق محفوظة.',
     },
     contact: {
       title: 'تواصل معي',
-      subtitle: 'اختر الطريقة المناسبة لك'
-    }
+      subtitle: 'اختر الطريقة الأنسب لك',
+      available: 'متاح لمشاريع جديدة',
+      booking: 'احجز موعداً',
+      bookingDesc: 'مكالمة تعارف قصيرة',
+      copy: 'نسخ البريد',
+      send: 'إرسال بريد',
+      close: 'إغلاق',
+      tagline: 'لنحوّل فكرتك إلى واقع',
+    },
+    whatsapp: {
+      tooltip: 'تواصل معي عبر واتساب',
+      message: 'السلام عليكم، لدي استفسار بخصوص خدماتك المعروضة في موقعك.',
+    },
+    backToTop: 'العودة للأعلى',
   },
   en: {
     navbar: {
       items: [
-        { label: 'Home', href: '#hero' },
-        { label: 'My Vision', href: '#about' },
-        { label: 'Methodology', href: '#methodology' },
+        { label: 'About', href: '#about' },
         { label: 'Services', href: '#services' },
-        { label: 'My Products', href: '#products' },
+        { label: 'Work', href: '#work' },
+        { label: 'Approach', href: '#methodology' },
       ],
       cta: "Let's Talk",
+      ctaBooking: 'Book a Call',
       name: 'Umar Ali',
+      menu: 'Menu',
+      toggleTheme: 'Toggle dark mode',
+      toggleLang: 'التبديل إلى العربية',
     },
     hero: {
-      badge: 'Project Management • Innovation • AI',
-      rolePrefix: 'Tech Project Manager',
-      roleSuffix: '& AI Enabler',
-      subtext: 'Bridging the gap between business goals and technical execution. I lead digital projects with precision and leverage AI to ensure speed and quality.',
-      cta: "Let's Talk",
-      cert1: 'Executive MBA - Quantic',
-      cert2: 'Project Management Professional (PMP)®',
-      nodes: [
-        'Project Management',
-        'Business Consulting',
-        'Digital Transformation',
-        'AI Tools'
-      ]
+      role: 'Technical Product & Project Manager · AI-enabled delivery',
+      headlineTop: 'I lead your tech projects',
+      headlineBottom: 'from idea to launch',
+      subtext:
+        'I connect your business goal to technical execution using Agile, Scrum and SAFe, so your product reaches the market on time.',
+      cta: 'Discuss your project',
+      ctaBooking: 'Book an Intro Call',
+      ctaSecondary: 'See My Work',
+      photoAlt: 'Portrait of Umar Ali',
+      available: 'Available for new projects',
+      facts: [
+        { label: 'Product Manager · EasyPay', desc: '' },
+        { label: 'Founder of digital products', desc: '' },
+        { label: 'Agile · Scrum · SAFe', desc: '' },
+      ],
+      badgeTitle: 'PMP® · EMBA',
+      badgeSub: 'Professional & academic',
     },
-    quote: {
-      text: 'I believe AI is the new engine for project efficiency and success.'
+    clients: {
+      title: 'Organisations I have worked with',
     },
     about: {
-      badge: 'Vision & Path',
-      title: 'Bridging Business',
-      subtitle: '& Tech',
-      body: "The issue with most tech projects isn't the code, it's the lack of business context. My role is ensuring every line of code serves a clear ROI and operational goal.",
-      imgBadgeTitle: 'Focus On',
-      imgBadgeValue: 'Business ROI',
-      features: [
-        { label: "Business-First Approach", desc: "Technology is a vehicle, not the destination." },
-        { label: "Proactive Leadership", desc: "Anticipating risks before they become issues." },
-        { label: "Pragmatic Innovation", desc: "Smart, implementable solutions over complexity." },
-      ]
+      badge: 'About',
+      title: 'Bridging the gap between',
+      subtitle: 'business and technology',
+      body: [
+        "Most tech projects don't fail because of the code. They fail for lack of business context.",
+        'My path from networking and design to management and products means I speak the language of both sides.',
+      ],
+      credentialsTitle: 'Credentials & Experience',
+      credentials: [
+        { title: 'Project Management Professional (PMP®)', sub: 'Project Management Institute (PMI)' },
+        { title: 'Executive MBA (EMBA)', sub: 'Quantic School of Business & Technology · 2026' },
+        { title: 'Hajj crowd-management projects', sub: 'Pilgrim-flow scheduling for the Ministry of Hajj and Umrah (First City), Holy Sites, Al Mashaer Train' },
+        { title: 'Founder of digital products', sub: '' },
+      ],
+      verify: 'Verify credential',
+      linkedin: 'LinkedIn profile',
+      cv: 'Download CV',
     },
-    methodology: {
-      title: 'My Workflow',
-      subtitle: 'A process blending discipline with technology',
-      steps: [
-        { title: 'Analysis & Clarity', desc: 'Deep understanding of requirements.', step: '01' },
-        { title: 'Agile Planning', desc: 'Breaking down projects into Sprints.', step: '02' },
-        { title: 'AI-Augmented Execution', desc: 'Leveraging AI to cut time.', step: '03' },
-        { title: 'Delivery & Optimization', desc: 'Launch and performance monitoring.', step: '04' }
-      ]
-    },
-    services: {
-      title: 'Services',
-      subtitle: 'Comprehensive technical leadership from strategy to execution.',
-      ctaLabel: 'Inquire Now',
-      defaultWhatsappMessage: 'Hello, I would like to inquire about your technical services.',
-      items: [
-        {
-          title: 'Technical Project Leadership',
-          desc: 'Leading dev teams and ensuring delivery of complex projects on time using PMP & Agile standards.',
-          whatsappMessage: 'Hello, I would like to inquire about "Technical Project Leadership".'
-        },
-        {
-          title: 'Custom Software & Platforms',
-          desc: 'Engineering robust software solutions and scalable platforms, including professional personal blogs to elevate your digital branding.',
-          whatsappMessage: 'Hello, I would like to inquire about "Custom Software & Platforms".'
-        },
-        {
-          title: 'Product Strategy & MVP',
-          desc: "Taking you from 'Idea' to 'Market-Ready MVP' efficiently, focusing on business value.",
-          whatsappMessage: 'Hello, I would like to inquire about "Product Strategy & MVP Consulting".'
-        }
-      ]
-    },
-    techStack: {
-      title: 'Tools I Rely On'
-    },
-    portfolio: {
-      title: 'My Projects',
+    work: {
+      title: 'Work',
+      heading: 'Projects & products',
+      subtitle: '',
+      challenge: 'Challenge',
+      approach: 'What I did',
+      result: 'Result',
+      visit: 'Visit site',
+      soon: 'Coming soon',
+      archivedTitle: 'Discontinued projects',
+      archivedLabel: 'Discontinued',
+      // To add a discontinued project: copy a line from here and repeat it in the Arabic block. The logo is optional (public/images/logos/).
+      archived: [
+        { id: 'webdoor', title: 'Webdoor', role: 'Co-Founder', description: 'A platform that lets anyone build a website without a technical expert.', period: '2021 – 2026', imageUrl: '/images/logos/webdoor.png' },
+      ],
       projects: [
         {
           id: 'easypay',
-          title: 'Easypay',
-          role: 'Strategy & Growth',
-          description: 'The optimal solution to automate sales systems.',
-          tags: ['Fintech', 'Strategy', 'BizDev'],
-          imageUrl: "https://easypay.sa/wp-content/uploads/2024/09/EasyPay-Logo-01.png",
-          link: "https://easypay.sa",
-          highlight: true,
+          title: 'EasyPay',
+          role: 'Product Manager',
+          description: 'A cloud cashier system that connects sales to payment providers and automates self-ordering and fuel stations.',
+          tags: ['Point of sale', 'Payments', 'SaaS'],
+          imageUrl: '/images/logos/easypay.webp',
+          link: 'https://easypay.sa',
+          stat: '',
+          challenge: '',
+          approach: 'Product priorities, Scrum delivery, business development, and representing the company at exhibitions and conferences.',
+          result: '',
         },
         {
-          id: 'webdoor',
-          title: 'Webdoor',
-          role: 'Co-Founder',
-          description: 'A platform helping you build your own website without tech expertise.',
-          tags: ['SaaS', 'Product Mgmt', 'Growth'],
-          imageUrl: 'https://drive.google.com/thumbnail?id=1E6NAEDvHN67RpHZKMnGDm6eGdU3bZdss&sz=w500',
-          highlight: true,
-        }
-      ],
-      cta: {
-        title: 'Ready to elevate your project?',
-        sub: "Don't settle for traditional execution. Let's merge PM precision with AI power.",
-        button: 'Discuss Your Project',
-        visit: 'Visit'
-      }
-    },
-    products: {
-      title: 'Discover',
-      items: [
-        {
           id: 'hattlink',
-          badge: 'New Product',
           title: 'Hatt Link',
-          description: 'An innovative service I developed to help you collect and share all your important links in one elegant, professional page. Try it now and build your unified digital identity.',
-          cta: 'Try it Now',
+          role: 'Founder',
+          description: 'A digital business card shared by QR code, no app needed, with an AI-written bio.',
+          tags: ['Digital cards', 'AI', 'SaaS'],
+          imageUrl: '/images/logos/hattlink.png',
           link: 'https://hattl.cc',
-          logoUrl: 'https://drive.google.com/thumbnail?id=1JG60mUvG2YyKtSWjiUGQP6IDsljy1vOc&sz=w800'
+          stat: '',
+          challenge: '',
+          approach: 'Vision, roadmap, UX and delivery.',
+          result: '',
         },
         {
           id: 'medad',
-          badge: 'New Product',
           title: 'Medad',
-          description: 'A quiet and elegant blogging platform, free from distractions, to publish your thoughts with the beauty they deserve. It gives you your own space, a visual identity that expresses you, and a reading experience that rests the eye.',
-          cta: 'Try it Now',
+          role: 'Founder',
+          description: 'A calm Arabic blogging platform with no ads, where every writer has an independent blog.',
+          tags: ['Blogging', 'Arabic content', 'Writing UX'],
+          imageUrl: '/images/logos/medad.png',
           link: 'https://medad.blog/',
-          logoUrl: 'https://www.medad.blog/logo.png'
-        }
-      ]
+          stat: '',
+          challenge: '',
+          approach: 'Vision, roadmap, writing experience and delivery.',
+          result: '',
+        },
+        // ── New product (add at launch) ────────────────────────────────
+        // Paste the template here and repeat it in the Arabic block. Put the logo in public/images/logos/.
+        // Before launch it can show with status: 'soon' ("Coming soon", no link); at launch remove status and set the link.
+        // {
+        //   id: 'new-product',
+        //   title: 'Name',
+        //   role: 'Founder',
+        //   description: 'One line.',
+        //   tags: ['Tag 1', 'Tag 2'],
+        //   imageUrl: '/images/logos/new-product.png',
+        //   link: 'https://',
+        //   status: 'soon',
+        //   stat: '',
+        //   challenge: '',
+        //   approach: '',
+        //   result: '',
+        // },
+      ],
+    },
+    services: {
+      title: 'Services',
+      heading: 'How I can help',
+      subtitle: '',
+      forLabel: 'Who is it for?',
+      deliverablesLabel: 'What you get',
+      ctaLabel: 'Discuss your needs',
+      defaultWhatsappMessage: 'Hello, I would like to ask about your services.',
+      items: [
+        {
+          title: 'Product & Technical Project Leadership',
+          desc: 'I lead your product or project from idea to launch.',
+          audience: '',
+          deliverables: ['Roadmap and priorities', 'Delivery plan and scope', 'Progress reports and risk management'],
+          whatsappMessage: 'Hello, I would like to ask about "Product & Technical Project Leadership".',
+        },
+        {
+          title: 'Product Strategy & MVP',
+          desc: 'I turn your idea into a testable first version.',
+          audience: '',
+          deliverables: ['Problem and target customer', 'Feature priorities', 'First-release roadmap'],
+          whatsappMessage: 'Hello, I would like to ask about "Product Strategy & MVP".',
+        },
+        {
+          title: 'AI Enablement for Teams',
+          desc: 'I help your team use AI in daily work.',
+          audience: '',
+          deliverables: ['Workflow assessment', 'Choosing the tools', 'Workshops and automation'],
+          whatsappMessage: 'Hello, I would like to ask about "AI Enablement for Teams".',
+        },
+      ],
+    },
+    methodology: {
+      title: 'Approach',
+      heading: 'Four clear stages',
+      subtitle: '',
+      steps: [
+        { title: 'Analysis & Clarity', desc: 'A workshop ending with a scope document and risk list.', step: '01' },
+        { title: 'Agile Planning', desc: 'A roadmap in short phases with delivery dates.', step: '02' },
+        { title: 'AI-Augmented Execution', desc: 'Short sprints and weekly reports, with AI tools.', step: '03' },
+        { title: 'Launch & Optimisation', desc: 'A structured launch and post-launch tracking.', step: '04' },
+      ],
+    },
+    testimonials: {
+      title: 'What people say about working with me',
+      items: [] as { quote: string; name: string; role: string; photoUrl?: string }[],
+    },
+    finalCta: {
+      title: 'Have a product or tech project that needs clear leadership?',
+      sub: "An idea to launch, or a struggling project to get back on track? Let's start with a short conversation.",
+      button: 'Discuss your project',
+      buttonBooking: 'Book an Intro Call',
+      whatsapp: 'Message me on WhatsApp',
+    },
+    techStack: {
+      title: 'Tools I Rely On',
     },
     footer: {
-      rights: '© 2026 Umar Ali. All Rights Reserved.'
+      rights: 'Umar Ali. All rights reserved.',
     },
     contact: {
       title: "Let's Connect",
-      subtitle: 'Choose your preferred method'
-    }
-  }
+      subtitle: 'Choose whichever suits you best',
+      available: 'Open to new projects',
+      booking: 'Book a meeting',
+      bookingDesc: 'A short intro call',
+      copy: 'Copy email',
+      send: 'Send email',
+      close: 'Close',
+      tagline: "Let's turn your vision into reality",
+    },
+    whatsapp: {
+      tooltip: 'Message me on WhatsApp',
+      message: 'Hello, I have a question about the services on your website.',
+    },
+    backToTop: 'Back to top',
+  },
 };
+
+export type Translations = (typeof translations)['ar'];

@@ -1,58 +1,77 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import ClientLogos from './components/ClientLogos';
 import About from './components/About';
-import QuoteSection from './components/QuoteSection';
-import Methodology from './components/Methodology';
+import Portfolio from './components/Portfolio';
 import ServicesSection from './components/ServicesSection';
-import TechStack from './components/TechStack';
-import ProductsSection from './components/ProductsSection';
+import Methodology from './components/Methodology';
+import Testimonials from './components/Testimonials';
+import FinalCta from './components/FinalCta';
 import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
 import WhatsAppButton from './components/WhatsAppButton';
 import ProgressBar from './components/ProgressBar';
 import BackToTop from './components/BackToTop';
 import { translations } from './translations';
+import { profile } from './profile';
+import { track } from './analytics';
 import { Language } from './types';
 
 function App() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [activeMessage, setActiveMessage] = useState<string>('');
+
+  // Arabic is the default: many visitors in the Gulf use English-language
+  // phones but still expect an Arabic site. English only when chosen.
   const [lang, setLang] = useState<Language>(() => {
-    if (typeof window !== 'undefined') {
-      const savedLang = localStorage.getItem('lang');
-      if (savedLang === 'ar' || savedLang === 'en') return savedLang;
-      if (navigator.language && navigator.language.toLowerCase().startsWith('ar')) {
-        return 'ar';
-      }
-      return 'en';
+    try {
+      return localStorage.getItem('lang') === 'en' ? 'en' : 'ar';
+    } catch {
+      return 'ar';
     }
-    return 'ar';
   });
 
   const [isDarkMode, setIsDarkMode] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('theme') === 'dark' ||
-        (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved) return saved === 'dark';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch {
+      return false;
     }
-    return false;
   });
 
-  const openContactModal = (message?: string) => {
-    setActiveMessage(message || translations[lang].services.defaultWhatsappMessage);
+  const t = translations[lang];
+  const hasBooking = Boolean(profile.bookingUrl);
+
+  const openContactModal = (source: string, message?: string) => {
+    track('contact_open', { source });
+    setActiveMessage(message || t.services.defaultWhatsappMessage);
     setIsContactModalOpen(true);
   };
-  
-  const toggleLang = () => {
-    setLang(prev => {
-      const newLang = prev === 'ar' ? 'en' : 'ar';
-      localStorage.setItem('lang', newLang);
-      return newLang;
-    });
+
+  /** Main call to action: booking page when configured, otherwise the contact modal. */
+  const primaryAction = (source: string) => {
+    if (hasBooking) {
+      track('booking_click', { source });
+      window.open(profile.bookingUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      openContactModal(source);
+    }
   };
 
-  const t = translations[lang];
+  const toggleLang = () => {
+    setLang((prev) => {
+      const next = prev === 'ar' ? 'en' : 'ar';
+      try {
+        localStorage.setItem('lang', next);
+      } catch {}
+      track('language_switch', { to: next });
+      return next;
+    });
+  };
 
   useEffect(() => {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -60,81 +79,64 @@ function App() {
   }, [lang]);
 
   useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
+    document.documentElement.classList.toggle('dark', isDarkMode);
+    try {
+      localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+    } catch {}
   }, [isDarkMode]);
 
-  const toggleTheme = () => setIsDarkMode(!isDarkMode);
+  const toggleTheme = () => setIsDarkMode((d) => !d);
 
   return (
-    <div className={`min-h-screen bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 scroll-smooth relative transition-colors duration-300 ${lang === 'ar' ? 'font-arabic' : 'font-sans'}`}>
-      {/* Subtle Animated Mesh Gradient Background */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <motion.div 
-          animate={{ 
-            x: [0, 50, 0], 
-            y: [0, 30, 0],
-            scale: [1, 1.1, 1]
-          }}
-          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-          className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[120px]" 
-        />
-        <motion.div 
-          animate={{ 
-            x: [0, -50, 0], 
-            y: [0, -30, 0],
-            scale: [1, 1.2, 1]
-          }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-400/10 blur-[120px]" 
-        />
-      </div>
+    <MotionConfig reducedMotion="user">
+      <div
+        className={`min-h-screen bg-paper dark:bg-gray-950 text-ink dark:text-gray-100 relative transition-colors duration-300 ${
+          lang === 'ar' ? 'font-arabic' : 'font-sans'
+        }`}
+      >
+        <ProgressBar isRTL={lang === 'ar'} />
 
-      <ProgressBar />
-      
-      <div className="relative z-10">
-        <Navbar 
-          onContactClick={() => openContactModal()} 
-          lang={lang} 
-          toggleLang={toggleLang}
-          isDarkMode={isDarkMode}
-          toggleTheme={toggleTheme}
-          t={t.navbar}
-        />
-        <main>
-        <Hero 
-          onContactClick={() => openContactModal()} 
-          t={t.hero}
-          lang={lang}
-        />
-        <QuoteSection t={t.quote} />
-        <About t={t.about} />
-        
-        <Methodology t={t.methodology} lang={lang} />
-        <ServicesSection 
-          t={t.services} 
-          lang={lang} 
-          onContactClick={(msg) => openContactModal(msg)} 
-        />
-        <TechStack t={t.techStack} />
-        <ProductsSection t={t.products} lang={lang} />
-      </main>
-      <Footer t={t.footer} />
-      <ContactModal 
-        isOpen={isContactModalOpen} 
-        onClose={() => setIsContactModalOpen(false)}
-        customMessage={activeMessage}
-        t={t.contact}
-      />
-      <WhatsAppButton />
-      <BackToTop />
+        <div className="relative z-10">
+          <Navbar
+            onContactClick={() => primaryAction('navbar')}
+            hasBooking={hasBooking}
+            lang={lang}
+            toggleLang={toggleLang}
+            isDarkMode={isDarkMode}
+            toggleTheme={toggleTheme}
+            t={t.navbar}
+          />
+          <main>
+            <Hero onContactClick={() => primaryAction('hero')} hasBooking={hasBooking} t={t.hero} lang={lang} />
+            <ClientLogos t={t.clients} />
+            <About t={t.about} />
+            <ServicesSection
+              t={t.services}
+              lang={lang}
+              onContactClick={(msg) => openContactModal('services', msg)}
+            />
+            <Portfolio t={t.work} lang={lang} />
+            <Methodology t={t.methodology} lang={lang} />
+            <Testimonials t={t.testimonials} />
+            <FinalCta
+              t={t.finalCta}
+              hasBooking={hasBooking}
+              whatsappMessage={t.whatsapp.message}
+              onContactClick={() => primaryAction('final_cta')}
+            />
+          </main>
+          <Footer t={t.footer} />
+          <ContactModal
+            isOpen={isContactModalOpen}
+            onClose={() => setIsContactModalOpen(false)}
+            customMessage={activeMessage}
+            t={t.contact}
+          />
+          <WhatsAppButton t={t.whatsapp} />
+          <BackToTop label={t.backToTop} />
+        </div>
       </div>
-    </div>
+    </MotionConfig>
   );
 }
 

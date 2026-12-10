@@ -1,6 +1,8 @@
 import React from 'react';
 import { Linkedin, Mail } from 'lucide-react';
 import { SocialLink } from '../types';
+import { profile } from '../profile';
+import { track } from '../analytics';
 
 // Custom X (Twitter) Icon Component
 const XIcon = ({ className }: { className?: string }) => (
@@ -27,10 +29,10 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 );
 
 const socialLinks: SocialLink[] = [
-  { platform: 'LinkedIn', url: 'https://www.linkedin.com/in/umartahirali/', icon: <Linkedin className="w-6 h-6" /> },
-  { platform: 'Email', url: 'mailto:info@umarali.cc', icon: <Mail className="w-6 h-6" /> },
-  { platform: 'X', url: 'https://x.com/UmarHowsawi', icon: <XIcon className="w-5 h-5" /> },
-  { platform: 'WhatsApp', url: 'https://wa.me/966552038349', icon: <WhatsAppIcon className="w-5 h-5" /> },
+  { platform: 'LinkedIn', url: profile.contact.linkedin, icon: <Linkedin className="w-5 h-5" /> },
+  { platform: 'Email', url: `mailto:${profile.contact.email}`, icon: <Mail className="w-5 h-5" /> },
+  { platform: 'X', url: profile.contact.x, icon: <XIcon className="w-[18px] h-[18px]" /> },
+  { platform: 'WhatsApp', url: `https://wa.me/${profile.contact.whatsapp}`, icon: <WhatsAppIcon className="w-[18px] h-[18px]" /> },
 ];
 
 interface FooterProps {
@@ -41,28 +43,26 @@ interface FooterProps {
 
 const Footer: React.FC<FooterProps> = ({ t }) => {
   return (
-    <footer id="contact" className="bg-gray-950 text-white py-12 border-t border-gray-900 relative z-10 rounded-t-[2.5rem] md:rounded-t-[3rem] mt-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          
-          <div className="flex gap-6 items-center">
-            {socialLinks.map((link) => (
-              <a
-                key={link.platform}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-gray-800 rounded-full"
-                aria-label={link.platform}
-              >
-                {link.icon}
-              </a>
-            ))}
-          </div>
-          
-          <div className="text-center md:text-start text-gray-500 text-sm font-inter">
-            <p>{t.rights}</p>
-          </div>
+    <footer id="contact" className="border-t border-line dark:border-gray-800">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 py-8 flex flex-col sm:flex-row justify-between items-center gap-5">
+        <p className="text-sm text-[#5B5F66] dark:text-gray-400">
+          © {new Date().getFullYear()} {t.rights}
+        </p>
+
+        <div className="flex gap-2 items-center">
+          {socialLinks.map((link) => (
+            <a
+              key={link.platform}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('social_click', { platform: link.platform, source: 'footer' })}
+              className="flex items-center justify-center w-10 h-10 rounded-full text-[#3A3E45] dark:text-gray-400 hover:text-primary dark:hover:text-blue-300 hover:bg-primary-soft dark:hover:bg-gray-800 transition-colors"
+              aria-label={link.platform}
+            >
+              {link.icon}
+            </a>
+          ))}
         </div>
       </div>
     </footer>

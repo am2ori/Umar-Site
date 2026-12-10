@@ -1,121 +1,230 @@
-
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpLeft, Mail } from 'lucide-react';
-import { Project } from '../types';
+import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
+import { Language } from '../types';
+import { track } from '../analytics';
+import { card, eyebrow, sectionTitle } from '../ui';
+
+interface CaseStudy {
+  id: string;
+  title: string;
+  role: string;
+  description: string;
+  tags: string[];
+  imageUrl: string;
+  link: string;
+  /** 'soon' shows a "coming soon" label instead of the visit link. Omit once launched. */
+  status?: string;
+  stat: string;
+  challenge: string;
+  approach: string;
+  result: string;
+}
+
+/** A stopped project: a compact tile in the "discontinued" group. */
+interface ArchivedProject {
+  id: string;
+  title: string;
+  role: string;
+  description: string;
+  period?: string;
+  imageUrl?: string;
+}
 
 interface PortfolioProps {
-  onContactClick: () => void;
+  lang: Language;
   t: {
     title: string;
-    projects: Project[];
-    cta: {
-      title: string;
-      sub: string;
-      button: string;
-      visit: string;
-    };
+    heading: string;
+    subtitle: string;
+    challenge: string;
+    approach: string;
+    result: string;
+    visit: string;
+    soon: string;
+    archivedTitle: string;
+    archivedLabel: string;
+    archived: ArchivedProject[];
+    projects: CaseStudy[];
   };
 }
 
-const Portfolio: React.FC<PortfolioProps> = ({ onContactClick, t }) => {
+/** Logo with a text fallback, for logos that fail to load. */
+const ProjectLogo: React.FC<{ src: string; name: string }> = ({ src, name }) => {
+  const [failed, setFailed] = useState(false);
+  if (failed || !src) {
+    return <span className="text-lg font-bold text-primary dark:text-blue-300">{name}</span>;
+  }
   return (
-    <section id="portfolio" className="py-16 md:py-24 bg-white dark:bg-gray-900 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="mb-8 md:mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold text-gray-800 dark:text-gray-100 mb-4">{t.title}</h2>
-        </div>
+    <img
+      src={src}
+      alt={`${name} logo`}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className="h-full w-auto max-w-[150px] object-contain object-start dark:brightness-0 dark:invert"
+    />
+  );
+};
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 mb-16 md:mb-24">
-          {t.projects.map((project, index) => (
-            <motion.div 
-              key={project.id}
-              className="group bg-white dark:bg-gray-800 rounded-[2rem] border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-xl hover:shadow-blue-900/5 dark:hover:shadow-blue-500/5 transition-all duration-300 p-6 md:p-8 flex flex-col relative overflow-hidden"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ delay: index * 0.05, duration: 0.4 }}
-            >
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-blue-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              
-              <div className="flex justify-between items-start mb-6">
-                 <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm rounded-2xl p-3 w-16 h-16 md:w-20 md:h-20 flex items-center justify-center group-hover:shadow-md transition-shadow">
-                    <img 
-                        src={project.imageUrl} 
-                        alt={project.title} 
-                        loading="lazy"
-                        decoding="async"
-                        width="80"
-                        height="80"
-                        className={`w-full h-full object-contain ${project.id === 'webdoor' || project.id === 'easypay' ? 'dark:brightness-0 dark:invert' : ''}`}
-                    />
-                 </div>
+const hostOf = (url: string) => {
+  try {
+    return new URL(url).host.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+};
 
-                 <span className="bg-blue-50 dark:bg-blue-900/30 text-primary dark:text-blue-400 text-[10px] md:text-xs font-bold px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-blue-100 dark:border-blue-800 mt-1">
-                    {project.role}
-                 </span>
-              </div>
+/**
+ * "Selected work". Challenge / approach / result are shown only when filled
+ * in translations.ts, so a project can start as a short card. Add a project
+ * by adding an entry to work.projects in both languages (a ready-made
+ * template sits at the end of each projects array). With status: 'soon' the
+ * card shows a "coming soon" label and no link.
+ */
+const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
+  const isFounder = (role: string) => ['المؤسس', 'مؤسس مشارك', 'Founder', 'Co-Founder'].includes(role);
 
-              <div className="flex flex-col flex-grow">
-                <h3 className="text-xl md:text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3 group-hover:text-primary dark:group-hover:text-primary transition-colors">
-                    {project.title}
-                </h3>
-                
-                <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-6 text-sm md:text-base">
-                  {project.description}
-                </p>
-                
-                <div className="mt-auto pt-6 border-t border-gray-50 dark:border-gray-700 flex items-center justify-between">
-                    <div className="flex flex-wrap gap-2">
-                        {project.tags.slice(0, 3).map(tag => (
-                            <span key={tag} className="text-[10px] md:text-xs font-medium text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-700/50 px-2.5 py-1.5 rounded-lg">
-                            #{tag}
-                            </span>
-                        ))}
-                    </div>
-                    
-                    {project.link && (
-                      <a 
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-primary transition-colors px-2"
-                      >
-                          <span>{t.cta.visit}</span>
-                          <ArrowUpLeft className="w-4 h-4 rtl:rotate-90" />
-                      </a>
-                    )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Unified CTA Card */}
-        <motion.div 
-          className="bg-gray-900 rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-12 text-center relative overflow-hidden"
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-        >
-          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8">
-            <div className="text-start max-w-2xl">
-              <h2 className="text-xl md:text-3xl font-bold text-white mb-2 md:mb-3">{t.cta.title}</h2>
-              <p className="text-gray-400 text-sm md:text-lg">{t.cta.sub}</p>
-            </div>
-            
-            <button 
-              onClick={onContactClick}
-              className="whitespace-nowrap inline-flex items-center justify-center gap-2 bg-primary hover:bg-blue-600 text-white px-6 py-3 md:px-8 md:py-4 rounded-xl font-bold transition-all shadow-lg w-full md:w-auto hover:-translate-y-1"
-            >
-              <Mail className="w-5 h-5" />
-              {t.cta.button}
-            </button>
+  return (
+    <section id="work" className="py-14 md:py-28 border-t border-line dark:border-gray-800 scroll-mt-20">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-12">
+          <div className="flex flex-col gap-2.5">
+            <span className={eyebrow}>{t.title}</span>
+            <h2 className={sectionTitle}>{t.heading}</h2>
           </div>
-        </motion.div>
+          {t.subtitle && <p className="text-lg text-[#5B5F66] dark:text-gray-400 max-w-[460px]">{t.subtitle}</p>}
+        </div>
+
+        <div
+          className={
+            t.projects.length === 1
+              ? 'max-w-xl'
+              : t.projects.length === 2 || t.projects.length === 4
+                ? 'grid grid-cols-1 md:grid-cols-2 gap-5'
+                : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'
+          }
+        >
+          {t.projects.map((project, index) => {
+            const details = [
+              { label: t.challenge, text: project.challenge },
+              { label: t.approach, text: project.approach },
+              { label: t.result, text: project.result },
+            ].filter((d) => d.text);
+            const host = hostOf(project.link);
+
+            return (
+              <motion.article
+                key={project.id}
+                className={`${card} p-5 md:p-7 flex flex-col gap-3 md:gap-4 hover:shadow-[0_18px_40px_rgba(31,63,143,0.08)] transition-shadow duration-300`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ delay: index * 0.05, duration: 0.4 }}
+              >
+                <div className="flex items-center justify-between gap-3 min-h-[52px]">
+                  <div className="h-11 flex items-center">
+                    <ProjectLogo src={project.imageUrl} name={project.title.split(' (')[0]} />
+                  </div>
+                  <span
+                    className={`rounded-full px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap ${
+                      isFounder(project.role)
+                        ? 'bg-primary-soft text-primary dark:bg-blue-900/30 dark:text-blue-300'
+                        : 'bg-[#F2F1EC] text-[#3A3E45] dark:bg-gray-800 dark:text-gray-300'
+                    }`}
+                  >
+                    {project.role}
+                  </span>
+                </div>
+
+                <h3 className="text-[22px] font-bold text-ink dark:text-gray-100 mt-1">{lang === 'ar' ? project.title.split(' (')[0] : project.title}</h3>
+                <p className="text-[15px] leading-[1.85] text-[#3A3E45] dark:text-gray-300">{project.description}</p>
+
+                {project.stat && (
+                  <p className="self-start px-4 py-1.5 rounded-full bg-primary-soft dark:bg-blue-900/30 text-primary dark:text-blue-300 text-sm font-bold">{project.stat}</p>
+                )}
+
+                {details.length > 0 && (
+                  <dl className="space-y-4">
+                    {details.map((d) => (
+                      <div key={d.label}>
+                        <dt className="text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-300 mb-1">{d.label}</dt>
+                        <dd className="text-[15px] leading-relaxed text-[#3A3E45] dark:text-gray-300">{d.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
+                <ul className="flex flex-wrap gap-2">
+                  {project.tags.slice(0, 3).map((tag) => (
+                    <li key={tag} className="rounded-full bg-[#F2F1EC] dark:bg-gray-800 px-3 py-1 text-[13px] text-[#3A3E45] dark:text-gray-300">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+
+                {project.status === 'soon' && (
+                  <p className="mt-auto pt-4 border-t border-[#ECEAE4] dark:border-gray-800 flex items-center gap-2 text-[15px] font-semibold text-primary dark:text-blue-300">
+                    <span className="w-2 h-2 rounded-full bg-primary dark:bg-blue-300 animate-pulse" aria-hidden="true" />
+                    {t.soon}
+                  </p>
+                )}
+
+                {project.link && project.status !== 'soon' && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track('project_visit', { project: project.id })}
+                    className="mt-auto pt-4 border-t border-[#ECEAE4] dark:border-gray-800 flex items-center justify-between gap-3 text-[15px] font-semibold text-primary dark:text-blue-300 hover:underline underline-offset-4"
+                  >
+                    <span>{t.visit}</span>
+                    <span className="inline-flex items-center gap-1 text-sm font-medium text-[#5B5F66] dark:text-gray-400 font-outfit" dir="ltr">
+                      {host}
+                      {lang === 'ar' ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                    </span>
+                  </a>
+                )}
+              </motion.article>
+            );
+          })}
+        </div>
+
+        {t.archived.length > 0 && (
+          <div className="mt-10 md:mt-16">
+            <div className="flex items-center gap-4 mb-5">
+              <h3 className="text-sm font-semibold text-[#5B5F66] dark:text-gray-400 whitespace-nowrap">{t.archivedTitle}</h3>
+              <span className="h-px flex-1 bg-line dark:bg-gray-800" aria-hidden="true" />
+            </div>
+            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {t.archived.map((a) => (
+                <li
+                  key={a.id}
+                  className="rounded-[18px] border border-dashed border-[#D6D3CA] dark:border-gray-700 p-5 flex flex-col gap-3"
+                >
+                  {a.imageUrl && (
+                    <div className="h-8 flex items-center grayscale opacity-70">
+                      <ProjectLogo src={a.imageUrl} name={a.title.split(' (')[0]} />
+                    </div>
+                  )}
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="font-bold text-ink dark:text-gray-100">{lang === 'ar' ? a.title.split(' (')[0] : a.title}</p>
+                      <p className="text-sm text-[#5B5F66] dark:text-gray-400 mt-0.5">
+                        {a.role}
+                        {a.period ? ` · ${a.period}` : ''}
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-[#F2F1EC] dark:bg-gray-800 px-2.5 py-1 text-xs font-semibold text-[#5B5F66] dark:text-gray-400 whitespace-nowrap">
+                      {t.archivedLabel}
+                    </span>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#3A3E45] dark:text-gray-300">{a.description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

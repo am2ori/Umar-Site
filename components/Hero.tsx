@@ -1,182 +1,138 @@
-
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Linkedin } from 'lucide-react';
 import { Language } from '../types';
+import { profile } from '../profile';
+import { track } from '../analytics';
+import { btnPrimary, btnSecondary } from '../ui';
 
 interface HeroProps {
   onContactClick: () => void;
+  hasBooking: boolean;
   lang: Language;
   t: {
-    badge: string;
-    rolePrefix: string;
-    roleSuffix: string;
+    role: string;
+    headlineTop: string;
+    headlineBottom: string;
     subtext: string;
     cta: string;
-    cert1: string;
-    cert2: string;
-    nodes: string[];
+    ctaBooking: string;
+    ctaSecondary: string;
+    photoAlt: string;
+    available: string;
+    facts: { label: string; desc: string }[];
+    badgeTitle: string;
+    badgeSub: string;
   };
 }
 
-const LiveDataFlow = ({ labels, isRTL }: { labels: string[], isRTL: boolean }) => {
-  // SVG nodes layout - Fixed positions for the background visual
-  const nodes = [
-    { id: 'start', x: 50, y: 250, r: 5 },
-    { id: 'p1', x: 150, y: 150, r: 4 },
-    { id: 'p2', x: 150, y: 350, r: 4 },
-    { id: 'hub', x: 300, y: 250, r: 10 },
-    { id: 'e1', x: 450, y: 100, r: 4 },
-    { id: 'e2', x: 450, y: 250, r: 4 },
-    { id: 'e3', x: 450, y: 400, r: 4 },
-  ];
-
-  const links = [
-    { from: 'start', to: 'p1' },
-    { from: 'start', to: 'p2' },
-    { from: 'p1', to: 'hub' },
-    { from: 'p2', to: 'hub' },
-    { from: 'hub', to: 'e1' },
-    { from: 'hub', to: 'e2' },
-    { from: 'hub', to: 'e3' },
-  ];
-
-  // Specific spatial configuration for cards based on language
-  // Ordered as: 0: Project Management, 1: Business Consulting, 2: Digital Transformation, 3: AI Tools
-  const floatingLabels = isRTL ? [
-    // Arabic (RTL) Layout - Keep as is per user request
-    { text: labels[0], x: "10%", y: "15%", delay: 0, color: "bg-blue-50 dark:bg-blue-900/30 border-blue-100 dark:border-blue-800 text-primary dark:text-blue-300" },
-    { text: labels[1], x: "70%", y: "10%", delay: 0.5, color: "bg-white dark:bg-gray-800 border-gray-100 dark:border-gray-700 text-gray-600 dark:text-gray-300 shadow-sm" },
-    { text: labels[2], x: "65%", y: "80%", delay: 1, color: "bg-white dark:bg-gray-800 border-gray-100 dark:border-gray-700 text-gray-600 dark:text-gray-300 shadow-sm" },
-    { text: labels[3], x: "5%", y: "75%", delay: 1.5, color: "bg-primary text-white shadow-lg" },
-  ] : [
-    // English (LTR) Optimized Layout - Perfectly aligned Quadrants
-    { text: labels[0], x: "5%", y: "15%", delay: 0, color: "bg-blue-50 dark:bg-blue-900/30 border-blue-100 dark:border-blue-800 text-primary dark:text-blue-300" },
-    { text: labels[1], x: "65%", y: "12%", delay: 0.5, color: "bg-white dark:bg-gray-800 border-gray-100 dark:border-gray-700 text-gray-600 dark:text-gray-300 shadow-sm" },
-    { text: labels[2], x: "62%", y: "76%", delay: 1, color: "bg-white dark:bg-gray-800 border-gray-100 dark:border-gray-700 text-gray-600 dark:text-gray-300 shadow-sm" },
-    { text: labels[3], x: "8%", y: "82%", delay: 1.5, color: "bg-primary text-white shadow-lg shadow-primary/20" },
-  ];
-
-  return (
-    <div className="w-full h-full min-h-[400px] md:min-h-[500px] flex items-center justify-center relative bg-white/40 dark:bg-gray-800/40 backdrop-blur-sm rounded-[2rem] border border-blue-50 dark:border-gray-700 shadow-xl p-4 overflow-hidden transition-colors duration-300">
-      <svg viewBox="0 0 500 500" className="w-full h-full max-w-[500px] z-10 pointer-events-none">
-        <defs>
-          <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#2563EB" stopOpacity="0.1" />
-            <stop offset="100%" stopColor="#2563EB" stopOpacity="0.3" />
-          </linearGradient>
-        </defs>
-
-        {links.map((link, i) => {
-          const start = nodes.find(n => n.id === link.from)!;
-          const end = nodes.find(n => n.id === link.to)!;
-          return (
-            <g key={i}>
-              <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke="url(#lineGrad)" strokeWidth="1.5" />
-              <motion.circle 
-                r="2.5" fill="#2563EB"
-                initial={{ cx: start.x, cy: start.y, opacity: 0 }}
-                animate={{ cx: [start.x, end.x], cy: [start.y, end.y], opacity: [0, 1, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear", delay: i * 0.5 }}
-              />
-            </g>
-          );
-        })}
-
-        {nodes.map((node) => (
-          <circle key={node.id} cx={node.x} cy={node.y} r={node.r} fill={node.id === 'hub' ? '#2563EB' : 'currentColor'} className="text-white dark:text-gray-800" stroke="#2563EB" strokeWidth="2" />
-        ))}
-      </svg>
-      
-      <div className="absolute inset-0 z-20 pointer-events-none">
-        {floatingLabels.map((label, idx) => (
-           <motion.div 
-            key={idx}
-            className={`absolute px-4 py-2.5 rounded-2xl shadow-sm border text-[10px] md:text-sm font-bold transition-all duration-300 whitespace-nowrap ${label.color}`}
-            style={{ left: label.x, top: label.y }}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1, y: [0, -6, 0] }}
-            transition={{ opacity: { delay: 0.5 + idx * 0.2 }, y: { duration: 4, repeat: Infinity, ease: "easeInOut" } }}
-          >
-            {label.text}
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const Hero: React.FC<HeroProps> = ({ onContactClick, t, lang }) => {
+const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
   const isRTL = lang === 'ar';
-  
+  const hasPhoto = Boolean(profile.photoUrl);
+
+  const goToWork = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    track('see_work_click', { source: 'hero' });
+    document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <section id="hero" className="relative min-h-[90vh] flex items-center pt-24 pb-12 overflow-hidden bg-transparent">
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-12 lg:gap-24">
-          
-          <motion.div 
-            className={`flex-1 ${isRTL ? 'text-start' : 'text-start'}`}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-          >
-            <span className="inline-block px-4 py-1.5 bg-blue-50/80 dark:bg-blue-900/30 border border-blue-100 dark:border-blue-800 text-primary dark:text-blue-300 rounded-full text-xs font-bold mb-6">
-              {t.badge}
+    <section id="hero" className="relative pt-[96px] md:pt-[120px] pb-12 md:pb-24 overflow-x-clip">
+      <div
+        className={`max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 grid gap-10 lg:gap-[72px] items-center ${
+          hasPhoto ? 'lg:grid-cols-[1.25fr_1fr]' : ''
+        }`}
+      >
+        <motion.div
+          className="flex flex-col gap-5 md:gap-7"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+        >
+          <span className="inline-flex self-start items-center gap-2.5 bg-white dark:bg-gray-900 border border-line dark:border-gray-700 rounded-full px-4 py-2 text-sm text-[#3A3E45] dark:text-gray-300">
+            <span className="w-2 h-2 rounded-full bg-[#1E9E6A] shadow-[0_0_0_4px_#DDF1E7] dark:shadow-[0_0_0_4px_rgba(30,158,106,0.25)]" aria-hidden="true" />
+            {t.available}
+          </span>
+
+          <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-bold text-ink dark:text-gray-100 leading-[1.25] tracking-tight font-outfit">
+            {t.headlineTop}{' '}
+            <span className="text-primary dark:text-blue-300 underline decoration-primary-line dark:decoration-blue-900 decoration-[8px] underline-offset-[10px] [text-decoration-skip-ink:none]">
+              {t.headlineBottom}
             </span>
-            
-            <h1 className={`text-3xl md:text-5xl lg:text-6xl font-extrabold text-gray-800 dark:text-gray-100 mb-6 leading-tight font-outfit tracking-tight flex flex-col gap-2 md:gap-4`}>
-              <span>{t.rolePrefix}</span>
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-blue-400 to-indigo-600 animate-gradient-x pb-2">{t.roleSuffix}</span>
-            </h1>
-            
-            <p className="text-base md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl mb-8 font-medium font-inter">
-              {t.subtext}
-            </p>
+          </h1>
 
-            <div className={`flex flex-row gap-4 md:gap-6 items-center mb-8 border-primary/20 ${isRTL ? 'border-r-4 pr-4' : 'border-l-4 pl-4'}`}>
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-white dark:bg-gray-800 rounded shadow-sm border border-gray-100 dark:border-gray-700 p-1">
-                     <img 
-                        src="https://drive.google.com/thumbnail?id=1bYOAafE1XRAvx93La2Xg-OFcqHkDAII0&sz=w100" 
-                        alt="EMBA" 
-                        width="32" height="32"
-                        className="w-full h-full object-contain dark:brightness-0 dark:invert" 
-                     />
-                </div>
-                <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">{t.cert1}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-white dark:bg-gray-800 rounded shadow-sm border border-gray-100 dark:border-gray-700 p-1">
-                     <img 
-                        src="https://drive.google.com/thumbnail?id=1joa-u67FNTN_vgIjcCsbTvo48-LnKvRy&sz=w100" 
-                        alt="PMP" 
-                        width="32" height="32"
-                        className="w-full h-full object-contain" 
-                     />
-                </div>
-                <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">{t.cert2}</span>
-              </div>
-            </div>
+          <p className="text-lg md:text-xl text-[#3A3E45] dark:text-gray-300 leading-[1.85] max-w-[560px]">
+            <span className="font-semibold text-ink dark:text-gray-100">{t.role}.</span> {t.subtext}
+          </p>
 
-            <button 
-              onClick={onContactClick}
-              className="flex items-center justify-center gap-2 bg-primary text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-xl hover:bg-blue-700 transition-all w-full md:w-auto"
-            >
-              <span>{t.cta}</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <button onClick={onContactClick} className={`${btnPrimary} !px-7 !py-3.5 md:!px-8 md:!py-4`}>
+              <span>{hasBooking ? t.ctaBooking : t.cta}</span>
               {isRTL ? <ArrowLeft className="w-5 h-5" /> : <ArrowRight className="w-5 h-5" />}
             </button>
-          </motion.div>
+            <a href="#work" onClick={goToWork} className={`${btnSecondary} !py-3.5 md:!py-4`}>
+              {t.ctaSecondary}
+            </a>
+            <a
+              href={profile.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('linkedin_click', { source: 'hero' })}
+              className="hidden sm:flex items-center justify-center w-[54px] h-[54px] rounded-full bg-white dark:bg-gray-900 border border-line dark:border-gray-700 text-[#3A3E45] dark:text-gray-300 hover:text-[#0A66C2] hover:border-[#0A66C2] transition-colors"
+              aria-label="LinkedIn"
+            >
+              <Linkedin className="w-5 h-5" />
+            </a>
+          </div>
 
-          <motion.div 
-            className="flex-1 w-full max-w-lg h-[350px] md:h-[450px]"
+          <ul className="flex flex-wrap gap-x-5 gap-y-2.5 sm:grid sm:grid-cols-3 sm:gap-5 pt-5 md:pt-6 border-t border-line dark:border-gray-800">
+            {t.facts.map((f) => (
+              <li key={f.label} className="flex items-start gap-2.5">
+                <Check className="w-5 h-5 mt-0.5 flex-shrink-0 text-primary dark:text-blue-300" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold text-[15px] text-ink dark:text-gray-100">{f.label}</p>
+                  {f.desc && <p className="text-[13px] text-[#5B5F66] dark:text-gray-400">{f.desc}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+
+        {hasPhoto && (
+          <motion.div
+            className="relative w-full max-w-[420px] lg:max-w-none mx-auto mb-8 lg:mb-0"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
+            transition={{ duration: 0.9, delay: 0.2 }}
           >
-            <LiveDataFlow labels={t.nodes} isRTL={isRTL} />
-          </motion.div>
+            {/* Decoration: dot grid bottom-start, outline frame top-end */}
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-7 -start-7 w-32 h-32 sm:w-44 sm:h-44 rounded-3xl text-primary-line dark:text-blue-900"
+              style={{ backgroundImage: 'radial-gradient(currentColor 1.5px, transparent 1.5px)', backgroundSize: '18px 18px' }}
+            />
+            <div aria-hidden="true" className="absolute -top-4 -end-4 w-28 h-28 rounded-3xl border-2 border-primary dark:border-blue-400" />
 
-        </div>
+            <img
+              src={profile.photoUrl}
+              alt={t.photoAlt}
+              width={1000}
+              height={1250}
+              fetchPriority="high"
+              className="relative block w-full aspect-[5/4] lg:aspect-[4/5] object-cover object-top rounded-3xl bg-[#E4E2DC] dark:bg-gray-800"
+            />
+
+            <div className="absolute -bottom-8 lg:bottom-6 start-3 sm:-start-9 flex items-center gap-4 bg-white dark:bg-gray-900 rounded-[18px] px-5 py-4 shadow-[0_16px_40px_rgba(22,24,29,0.12)] dark:shadow-black/40 border border-transparent dark:border-gray-800">
+              <img src="/images/logos/pmp.png" alt="" width={44} height={44} className="w-11 h-11 object-contain" />
+              <img src="/images/logos/emba.png" alt="" width={64} height={36} className="w-16 h-9 object-contain dark:brightness-0 dark:invert" />
+              <div className="text-[13px] leading-relaxed text-[#3A3E45] dark:text-gray-300">
+                <b className="text-ink dark:text-gray-100">{t.badgeTitle}</b>
+                <br />
+                {t.badgeSub}
+              </div>
+            </div>
+          </motion.div>
+        )}
       </div>
     </section>
   );
