@@ -13,6 +13,8 @@ interface CaseStudy {
   tags: string[];
   imageUrl: string;
   link: string;
+  /** 'soon' shows a "coming soon" label instead of the visit link. Omit once launched. */
+  status?: string;
   stat: string;
   challenge: string;
   approach: string;
@@ -29,6 +31,7 @@ interface PortfolioProps {
     approach: string;
     result: string;
     visit: string;
+    soon: string;
     projects: CaseStudy[];
   };
 }
@@ -62,10 +65,12 @@ const hostOf = (url: string) => {
 /**
  * "Selected work". Challenge / approach / result are shown only when filled
  * in translations.ts, so a project can start as a short card. Add a project
- * by adding an entry to work.projects in both languages.
+ * by adding an entry to work.projects in both languages (a ready-made
+ * template sits at the end of each projects array). With status: 'soon' the
+ * card shows a "coming soon" label and no link.
  */
 const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
-  const isFounder = (role: string) => role === 'المؤسس' || role === 'Founder';
+  const isFounder = (role: string) => ['المؤسس', 'مؤسس مشارك', 'Founder', 'Co-Founder'].includes(role);
 
   return (
     <section id="work" className="py-20 md:py-28 border-t border-line dark:border-gray-800 scroll-mt-20">
@@ -82,7 +87,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
           className={
             t.projects.length === 1
               ? 'max-w-xl'
-              : t.projects.length === 2
+              : t.projects.length === 2 || t.projects.length === 4
                 ? 'grid grid-cols-1 md:grid-cols-2 gap-5'
                 : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'
           }
@@ -145,7 +150,14 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
                   ))}
                 </ul>
 
-                {project.link && (
+                {project.status === 'soon' && (
+                  <p className="mt-auto pt-4 border-t border-[#ECEAE4] dark:border-gray-800 flex items-center gap-2 text-[15px] font-semibold text-primary dark:text-blue-300">
+                    <span className="w-2 h-2 rounded-full bg-primary dark:bg-blue-300 animate-pulse" aria-hidden="true" />
+                    {t.soon}
+                  </p>
+                )}
+
+                {project.link && project.status !== 'soon' && (
                   <a
                     href={project.link}
                     target="_blank"

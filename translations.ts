@@ -63,6 +63,7 @@ export const translations = {
       approach: 'ما قمت به',
       result: 'النتيجة',
       visit: 'زيارة الموقع',
+      soon: 'قريباً',
       projects: [
         {
           id: 'easypay',
@@ -103,6 +104,36 @@ export const translations = {
           approach: '',
           result: '',
         },
+        {
+          id: 'webdoor',
+          title: 'ويب دور (Webdoor)',
+          role: 'مؤسس مشارك',
+          description: 'منصة تمكّن أي شخص من إنشاء موقعه الإلكتروني دون خبير تقني.',
+          tags: ['SaaS', 'إدارة منتجات', 'أبحاث المستخدمين'],
+          imageUrl: '/images/logos/webdoor.png',
+          link: '',
+          stat: '',
+          challenge: '',
+          approach: 'قدت تطوير المنتج من الفكرة إلى النسخة الأولى، مع أبحاث المستخدمين والتطوير بمنهجية Agile.',
+          result: '',
+        },
+        // ── منتج جديد (يُضاف عند الإطلاق) ──────────────────────────────
+        // الصق القالب هنا، وكرّره في النسخة الإنجليزية. ضع الشعار في public/images/logos/.
+        // قبل الإطلاق يمكن إظهاره بـ status: 'soon' (يعرض "قريباً" بلا رابط)، ثم تُحذف status ويُوضع الرابط.
+        // {
+        //   id: 'new-product',
+        //   title: 'الاسم (English)',
+        //   role: 'المؤسس',
+        //   description: 'سطر واحد.',
+        //   tags: ['وسم 1', 'وسم 2'],
+        //   imageUrl: '/images/logos/new-product.png',
+        //   link: 'https://',
+        //   status: 'soon',
+        //   stat: '',
+        //   challenge: '',
+        //   approach: '',
+        //   result: '',
+        // },
       ],
     },
     services: {
@@ -246,6 +277,7 @@ export const translations = {
       approach: 'What I did',
       result: 'Result',
       visit: 'Visit site',
+      soon: 'Coming soon',
       projects: [
         {
           id: 'easypay',
@@ -286,6 +318,36 @@ export const translations = {
           approach: '',
           result: '',
         },
+        {
+          id: 'webdoor',
+          title: 'Webdoor',
+          role: 'Co-Founder',
+          description: 'A platform that lets anyone build their own website without a technical expert.',
+          tags: ['SaaS', 'Product', 'User research'],
+          imageUrl: '/images/logos/webdoor.png',
+          link: '',
+          stat: '',
+          challenge: '',
+          approach: 'I led product development from idea to first release, with user research and Agile delivery.',
+          result: '',
+        },
+        // ── New product (add at launch) ────────────────────────────────
+        // Paste the template here and repeat it in the Arabic block. Put the logo in public/images/logos/.
+        // Before launch it can show with status: 'soon' ("Coming soon", no link); at launch remove status and set the link.
+        // {
+        //   id: 'new-product',
+        //   title: 'Name',
+        //   role: 'Founder',
+        //   description: 'One line.',
+        //   tags: ['Tag 1', 'Tag 2'],
+        //   imageUrl: '/images/logos/new-product.png',
+        //   link: 'https://',
+        //   status: 'soon',
+        //   stat: '',
+        //   challenge: '',
+        //   approach: '',
+        //   result: '',
+        // },
       ],
     },
     services: {
