@@ -30,7 +30,7 @@ export const translations = {
         { label: 'تطوير الأعمال', desc: '' },
       ],
       badgeTitle: 'PMP® · EMBA',
-      badgeSub: 'شهادة مهنية وأكاديمية',
+      badgeSub: '',
     },
     clients: {
       title: 'جهات عملت معها',
@@ -236,7 +236,7 @@ export const translations = {
         { label: 'Business development', desc: '' },
       ],
       badgeTitle: 'PMP® · EMBA',
-      badgeSub: 'Professional & academic',
+      badgeSub: '',
     },
     clients: {
       title: 'Organisations I have worked with',

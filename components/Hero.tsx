@@ -127,8 +127,12 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
               <img src="/images/logos/emba.png" alt="" width={64} height={36} className="w-16 h-9 object-contain dark:brightness-0 dark:invert" />
               <div className="text-[13px] leading-relaxed text-[#3A3E45] dark:text-gray-300">
                 <b className="text-ink dark:text-gray-100">{t.badgeTitle}</b>
-                <br />
-                {t.badgeSub}
+                {t.badgeSub && (
+                  <>
+                    <br />
+                    {t.badgeSub}
+                  </>
+                )}
               </div>
             </div>
           </motion.div>
