@@ -31,7 +31,15 @@ export const profile = {
   /** Public credential verification link (e.g. the PMP badge on Credly). */
   pmpVerifyUrl: '',
 
-  /** Logos of organisations you worked with or for. Files go in /public/logos. */
-  clientLogos: [] as { name: string; logoUrl: string }[],
+  /** Logos of organisations you worked with or for, shown in a strip under the hero.
+   *  Files go in /public/images/clients. `scale` evens out logos of different shapes (1 = default height). */
+  clientLogos: [
+    { name: { ar: 'وزارة الحج والعمرة', en: 'Ministry of Hajj and Umrah' }, logoUrl: '/images/clients/moh.png', scale: 1 },
+    { name: { ar: 'جامعة أم القرى', en: 'Umm Al-Qura University' }, logoUrl: '/images/clients/uqu.svg', scale: 1.5 },
+    { name: { ar: 'إيزي باي', en: 'EasyPay' }, logoUrl: '/images/logos/easypay.webp', scale: 0.8 },
+    { name: { ar: 'المدينة الأولى', en: 'First City' }, logoUrl: '/images/clients/firstcity.png', scale: 1 },
+    { name: { ar: 'اليمامة', en: 'Al Yamama' }, logoUrl: '/images/clients/yamama.png', scale: 1.25 },
+    { name: { ar: 'الكلية التقنية بمكة', en: 'College of Technology, Makkah' }, logoUrl: '/images/clients/tvtc.png', scale: 1 },
+  ] as { name: { ar: string; en: string }; logoUrl: string; scale?: number }[],
 };
 

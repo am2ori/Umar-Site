@@ -108,7 +108,7 @@ function App() {
           />
           <main>
             <Hero onContactClick={() => primaryAction('hero')} hasBooking={hasBooking} t={t.hero} lang={lang} />
-            <ClientLogos t={t.clients} />
+            <ClientLogos t={t.clients} lang={lang} />
             <About t={t.about} />
             <ServicesSection
               t={t.services}
