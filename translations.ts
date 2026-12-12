@@ -27,7 +27,6 @@ export const translations = {
       available: 'متاح لمشاريع جديدة',
       facts: [
         { label: 'مؤسس منتجات رقمية', desc: '' },
-        { label: 'مشاريع الحج والمشاعر المقدسة', desc: '' },
         { label: 'تطوير الأعمال', desc: '' },
       ],
       badgeTitle: 'PMP® · EMBA',
@@ -234,7 +233,6 @@ export const translations = {
       available: 'Available for new projects',
       facts: [
         { label: 'Founder of digital products', desc: '' },
-        { label: 'Hajj & Holy Sites projects', desc: '' },
         { label: 'Business development', desc: '' },
       ],
       badgeTitle: 'PMP® · EMBA',
