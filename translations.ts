@@ -45,8 +45,8 @@ export const translations = {
       ],
       credentialsTitle: 'المؤهلات والخبرة',
       credentials: [
-        { title: 'محترف إدارة المشاريع (PMP®‎)', sub: 'معهد إدارة المشاريع (PMI)' },
         { title: 'ماجستير إدارة أعمال تنفيذي (EMBA)', sub: 'Quantic School of Business & Technology · 2026' },
+        { title: 'محترف إدارة المشاريع (PMP®‎)', sub: 'معهد إدارة المشاريع (PMI)' },
         { title: 'مؤسس منتجات رقمية', sub: '' },
       ],
       verify: 'تحقق من الشهادة',
@@ -66,7 +66,7 @@ export const translations = {
       archivedLabel: 'متوقف',
       // لإضافة مشروع متوقف: انسخ سطراً من هنا، وكرّره في النسخة الإنجليزية. الشعار اختياري (public/images/logos/).
       archived: [
-        { id: 'webdoor', title: 'ويب دور (Webdoor)', role: 'مؤسس مشارك', description: 'منصة تمكّن أي شخص من إنشاء موقعه الإلكتروني دون الحاجة إلى خبير تقني.', period: '2021 – 2026', imageUrl: '/images/logos/webdoor.png' },
+        { id: 'webdoor', title: 'ويب دور (Webdoor)', role: 'شريك مؤسس', description: 'منصة تمكّن أي شخص من إنشاء موقعه الإلكتروني دون الحاجة إلى خبير تقني.', approach: 'قدت المنتج من الفكرة إلى النسخة الأولى (MVP)، ووضعت الرؤية والنطاق وتجربة المستخدم.', period: '2021 – 2026', imageUrl: '/images/logos/webdoor.png' },
       ],
       projects: [
         {
@@ -250,8 +250,8 @@ export const translations = {
       ],
       credentialsTitle: 'Credentials & Experience',
       credentials: [
-        { title: 'Project Management Professional (PMP®)', sub: 'Project Management Institute (PMI)' },
         { title: 'Executive MBA (EMBA)', sub: 'Quantic School of Business & Technology · 2026' },
+        { title: 'Project Management Professional (PMP®)', sub: 'Project Management Institute (PMI)' },
         { title: 'Founder of digital products', sub: '' },
       ],
       verify: 'Verify credential',
@@ -271,7 +271,7 @@ export const translations = {
       archivedLabel: 'Discontinued',
       // To add a discontinued project: copy a line from here and repeat it in the Arabic block. The logo is optional (public/images/logos/).
       archived: [
-        { id: 'webdoor', title: 'Webdoor', role: 'Co-Founder', description: 'A platform that lets anyone build a website without a technical expert.', period: '2021 – 2026', imageUrl: '/images/logos/webdoor.png' },
+        { id: 'webdoor', title: 'Webdoor', role: 'Co-Founder', description: 'A platform that lets anyone build a website without a technical expert.', approach: 'I led the product from concept to the first release (MVP), and set the vision, scope and UX.', period: '2021 – 2026', imageUrl: '/images/logos/webdoor.png' },
       ],
       projects: [
         {

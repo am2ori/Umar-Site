@@ -27,6 +27,7 @@ interface ArchivedProject {
   title: string;
   role: string;
   description: string;
+  approach?: string;
   period?: string;
   imageUrl?: string;
 }
@@ -83,7 +84,7 @@ const hostOf = (url: string) => {
  * card shows a "coming soon" label and no link.
  */
 const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
-  const isFounder = (role: string) => ['المؤسس', 'مؤسس مشارك', 'Founder', 'Co-Founder'].includes(role);
+  const isFounder = (role: string) => ['المؤسس', 'شريك مؤسس', 'Founder', 'Co-Founder'].includes(role);
 
   return (
     <section id="work" className="py-14 md:py-28 border-t border-line dark:border-gray-800 scroll-mt-20">
@@ -220,6 +221,12 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
                     </span>
                   </div>
                   <p className="text-sm leading-relaxed text-[#3A3E45] dark:text-gray-300">{a.description}</p>
+                  {a.approach && (
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-300 mb-1">{t.approach}</p>
+                      <p className="text-sm leading-relaxed text-[#3A3E45] dark:text-gray-300">{a.approach}</p>
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>

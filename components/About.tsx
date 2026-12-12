@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Linkedin, FileDown, BadgeCheck } from 'lucide-react';
 import { profile } from '../profile';
+import AppLink from './AppLink';
 import { track } from '../analytics';
 import { btnSecondary, card, eyebrow, sectionTitle } from '../ui';
 
@@ -71,16 +72,15 @@ const About: React.FC<AboutProps> = ({ t }) => {
             </ul>
 
             <div className="flex flex-wrap gap-3 pt-6 border-t border-[#ECEAE4] dark:border-gray-800">
-              <a
+              <AppLink
                 href={profile.contact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
+                androidPackage="com.linkedin.android"
                 onClick={() => track('linkedin_click', { source: 'about' })}
                 className={linkClass}
               >
                 <Linkedin className="w-4 h-4" />
                 {t.linkedin}
-              </a>
+              </AppLink>
               {profile.cvUrl && (
                 <a href={profile.cvUrl} download onClick={() => track('cv_download')} className={linkClass}>
                   <FileDown className="w-4 h-4" />
