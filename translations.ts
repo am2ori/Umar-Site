@@ -15,20 +15,20 @@ export const translations = {
       toggleLang: 'Switch to English',
     },
     hero: {
-      role: 'مدير منتجات ومشاريع تقنية · تسليم معزّز بالذكاء الاصطناعي',
+      role: 'مدير منتجات ومشاريع تقنية، وأعمل بأدوات الذكاء الاصطناعي',
       headlineTop: 'أقود مشاريعك التقنية',
       headlineBottom: 'من الفكرة إلى الإطلاق',
       subtext:
-        'أربط هدف عملك بالتنفيذ التقني بمنهجية Agile، حتى يصل منتجك إلى السوق في وقته.',
+        'أربط هدف عملك بالتنفيذ التقني، حتى يصل منتجك إلى السوق في موعده.',
       cta: 'ناقش مشروعك',
       ctaBooking: 'احجز مكالمة تعارف',
       ctaSecondary: 'شاهد أعمالي',
       photoAlt: 'صورة عمر طاهر علي',
       available: 'متاح لمشاريع جديدة',
       facts: [
-        { label: 'مدير منتج · إيزي باي', desc: '' },
         { label: 'مؤسس منتجات رقمية', desc: '' },
-        { label: 'Agile · Scrum · SAFe', desc: '' },
+        { label: 'مشاريع الحج والمشاعر المقدسة', desc: '' },
+        { label: 'تطوير الأعمال', desc: '' },
       ],
       badgeTitle: 'PMP® · EMBA',
       badgeSub: 'شهادة مهنية وأكاديمية',
@@ -41,14 +41,14 @@ export const translations = {
       title: 'أسدّ الفجوة بين',
       subtitle: 'لغة الأعمال ولغة التقنية',
       body: [
-        'أغلب المشاريع التقنية لا تتعثر بسبب الكود، بل بسبب غياب الفهم التجاري.',
-        'مساري من الشبكات والتصميم إلى الإدارة والمنتجات يجعلني أتحدث لغة الطرفين.',
+        'كثير من المشاريع التقنية يتعثر لأن أحداً لم يربط الجانب التجاري بالتقني من البداية.',
+        'بدأت بالشبكات والتصميم، ثم انتقلت إلى إدارة المشاريع والمنتجات، فصرت أفهم لغة الطرفين.',
       ],
       credentialsTitle: 'المؤهلات والخبرة',
       credentials: [
-        { title: 'محترف إدارة مشاريع (PMP®)', sub: 'معهد إدارة المشاريع (PMI)' },
+        { title: 'محترف إدارة المشاريع (PMP®‎)', sub: 'معهد إدارة المشاريع (PMI)' },
         { title: 'ماجستير إدارة أعمال تنفيذي (EMBA)', sub: 'Quantic School of Business & Technology · 2026' },
-        { title: 'مشاريع إدارة الحشود في الحج', sub: 'جدول التفويج لوزارة الحج والعمرة (المدينة الأولى)، المشاعر المقدسة، قطار المشاعر' },
+        { title: 'مشاريع إدارة الحشود في الحج', sub: 'جدول التفويج لوزارة الحج والعمرة (المدينة الأولى)، ومشاريع المشاعر المقدسة وقطار المشاعر' },
         { title: 'مؤسس منتجات رقمية', sub: '' },
       ],
       verify: 'تحقق من الشهادة',
@@ -68,33 +68,33 @@ export const translations = {
       archivedLabel: 'متوقف',
       // لإضافة مشروع متوقف: انسخ سطراً من هنا، وكرّره في النسخة الإنجليزية. الشعار اختياري (public/images/logos/).
       archived: [
-        { id: 'webdoor', title: 'ويب دور (Webdoor)', role: 'مؤسس مشارك', description: 'منصة تمكّن أي شخص من إنشاء موقعه الإلكتروني دون خبير تقني.', period: '2021 – 2026', imageUrl: '/images/logos/webdoor.png' },
+        { id: 'webdoor', title: 'ويب دور (Webdoor)', role: 'مؤسس مشارك', description: 'منصة تمكّن أي شخص من إنشاء موقعه الإلكتروني دون الحاجة إلى خبير تقني.', period: '2021 – 2025', imageUrl: '/images/logos/webdoor.png' },
       ],
       projects: [
         {
           id: 'easypay',
           title: 'إيزي باي (EasyPay)',
           role: 'مدير منتج',
-          description: 'نظام كاشير سحابي يربط المبيعات بمزودي المدفوعات، ويؤتمت الطلب الذاتي ومحطات الوقود.',
+          description: 'نظام كاشير سحابي يربط المبيعات بمزوّدي الدفع، ويدعم الطلب الذاتي ومحطات الوقود.',
           tags: ['نقاط البيع', 'المدفوعات', 'SaaS'],
           imageUrl: '/images/logos/easypay.webp',
           link: 'https://easypay.sa',
           stat: '',
           challenge: '',
-          approach: 'أولويات المنتج، وتسليم Scrum، وتطوير الأعمال، وتمثيل الشركة في المعارض والمؤتمرات.',
+          approach: 'حدّدت أولويات المنتج، وأدرت التسليم، وطوّرت الأعمال، ومثّلت الشركة في المعارض والمؤتمرات.',
           result: '',
         },
         {
           id: 'hattlink',
           title: 'هات لينك (Hatt Link)',
           role: 'المؤسس',
-          description: 'بطاقة عمل رقمية بباركود QR دون تطبيق، وتكتب نبذتك بالذكاء الاصطناعي.',
+          description: 'بطاقة عمل رقمية برمز QR تعمل دون تطبيق، وتكتب لك نبذتك بالذكاء الاصطناعي.',
           tags: ['بطاقات رقمية', 'ذكاء اصطناعي', 'SaaS'],
           imageUrl: '/images/logos/hattlink.png',
           link: 'https://hattl.cc',
           stat: '',
           challenge: '',
-          approach: 'الرؤية وخارطة الطريق وتجربة المستخدم والتسليم.',
+          approach: 'وضعت الرؤية وخارطة الطريق، وأشرفت على تجربة المستخدم والتسليم.',
           result: '',
         },
         {
@@ -107,7 +107,7 @@ export const translations = {
           link: 'https://medad.blog/',
           stat: '',
           challenge: '',
-          approach: 'الرؤية وخارطة الطريق وتجربة الكتابة والتسليم.',
+          approach: 'وضعت الرؤية وخارطة الطريق، وأشرفت على تجربة الكتابة والتسليم.',
           result: '',
         },
         // ── منتج جديد (يُضاف عند الإطلاق) ──────────────────────────────
@@ -163,13 +163,13 @@ export const translations = {
     },
     methodology: {
       title: 'منهجيتي',
-      heading: 'أربع مراحل واضحة',
+      heading: 'كيف يسير العمل معي',
       subtitle: '',
       steps: [
-        { title: 'التحليل والوضوح', desc: 'ورشة تنتهي بوثيقة نطاق وقائمة مخاطر.', step: '01' },
+        { title: 'التحليل وتحديد النطاق', desc: 'ورشة تنتهي بوثيقة نطاق وقائمة مخاطر.', step: '01' },
         { title: 'التخطيط المرن', desc: 'خارطة طريق بمراحل قصيرة وتواريخ تسليم.', step: '02' },
-        { title: 'تنفيذ معزّز بالذكاء الاصطناعي', desc: 'سبرنتات قصيرة وتقارير أسبوعية، مع أدوات ذكاء اصطناعي.', step: '03' },
-        { title: 'الإطلاق والتحسين', desc: 'إطلاق منظّم، وتسليم، ومتابعة بعد الإطلاق.', step: '04' },
+        { title: 'التنفيذ بالذكاء الاصطناعي', desc: 'سبرنتات قصيرة وتقارير أسبوعية، وأدوات ذكاء اصطناعي تسرّع العمل.', step: '03' },
+        { title: 'الإطلاق والتحسين', desc: 'إطلاق منظّم وتسليم كامل، ومتابعة بعد الإطلاق.', step: '04' },
       ],
     },
     testimonials: {
@@ -198,7 +198,7 @@ export const translations = {
       copy: 'نسخ البريد',
       send: 'إرسال بريد',
       close: 'إغلاق',
-      tagline: 'لنحوّل فكرتك إلى واقع',
+      tagline: 'يسعدني أن أسمع عن مشروعك',
     },
     whatsapp: {
       tooltip: 'تواصل معي عبر واتساب',
@@ -226,16 +226,16 @@ export const translations = {
       headlineTop: 'I lead your tech projects',
       headlineBottom: 'from idea to launch',
       subtext:
-        'I connect your business goal to technical execution using Agile, Scrum and SAFe, so your product reaches the market on time.',
+        'I connect your business goal to technical execution, so your product reaches the market on time.',
       cta: 'Discuss your project',
       ctaBooking: 'Book an Intro Call',
       ctaSecondary: 'See My Work',
       photoAlt: 'Portrait of Umar Ali',
       available: 'Available for new projects',
       facts: [
-        { label: 'Product Manager · EasyPay', desc: '' },
         { label: 'Founder of digital products', desc: '' },
-        { label: 'Agile · Scrum · SAFe', desc: '' },
+        { label: 'Hajj & Holy Sites projects', desc: '' },
+        { label: 'Business development', desc: '' },
       ],
       badgeTitle: 'PMP® · EMBA',
       badgeSub: 'Professional & academic',
@@ -248,8 +248,8 @@ export const translations = {
       title: 'Bridging the gap between',
       subtitle: 'business and technology',
       body: [
-        "Most tech projects don't fail because of the code. They fail for lack of business context.",
-        'My path from networking and design to management and products means I speak the language of both sides.',
+        "Many tech projects stall because nobody tied the business side to the technical side from the start.",
+        'I started in networking and design, then moved into project and product management, so I understand both sides.',
       ],
       credentialsTitle: 'Credentials & Experience',
       credentials: [
@@ -275,7 +275,7 @@ export const translations = {
       archivedLabel: 'Discontinued',
       // To add a discontinued project: copy a line from here and repeat it in the Arabic block. The logo is optional (public/images/logos/).
       archived: [
-        { id: 'webdoor', title: 'Webdoor', role: 'Co-Founder', description: 'A platform that lets anyone build a website without a technical expert.', period: '2021 – 2026', imageUrl: '/images/logos/webdoor.png' },
+        { id: 'webdoor', title: 'Webdoor', role: 'Co-Founder', description: 'A platform that lets anyone build a website without a technical expert.', period: '2021 – 2025', imageUrl: '/images/logos/webdoor.png' },
       ],
       projects: [
         {
@@ -288,7 +288,7 @@ export const translations = {
           link: 'https://easypay.sa',
           stat: '',
           challenge: '',
-          approach: 'Product priorities, Scrum delivery, business development, and representing the company at exhibitions and conferences.',
+          approach: 'I set product priorities, ran delivery, grew the business, and represented the company at exhibitions and conferences.',
           result: '',
         },
         {
@@ -301,7 +301,7 @@ export const translations = {
           link: 'https://hattl.cc',
           stat: '',
           challenge: '',
-          approach: 'Vision, roadmap, UX and delivery.',
+          approach: 'I set the vision and roadmap, and oversaw UX and delivery.',
           result: '',
         },
         {
@@ -314,7 +314,7 @@ export const translations = {
           link: 'https://medad.blog/',
           stat: '',
           challenge: '',
-          approach: 'Vision, roadmap, writing experience and delivery.',
+          approach: 'I set the vision and roadmap, and oversaw the writing experience and delivery.',
           result: '',
         },
         // ── New product (add at launch) ────────────────────────────────
@@ -370,7 +370,7 @@ export const translations = {
     },
     methodology: {
       title: 'Approach',
-      heading: 'Four clear stages',
+      heading: 'How the work runs',
       subtitle: '',
       steps: [
         { title: 'Analysis & Clarity', desc: 'A workshop ending with a scope document and risk list.', step: '01' },
@@ -405,7 +405,7 @@ export const translations = {
       copy: 'Copy email',
       send: 'Send email',
       close: 'Close',
-      tagline: "Let's turn your vision into reality",
+      tagline: "I'd love to hear about your project",
     },
     whatsapp: {
       tooltip: 'Message me on WhatsApp',

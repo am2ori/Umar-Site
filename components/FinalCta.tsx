@@ -49,7 +49,7 @@ const FinalCta: React.FC<FinalCtaProps> = ({ t, hasBooking, whatsappMessage, onC
                 onClick={onContactClick}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-primary px-8 py-4 text-[17px] font-bold hover:bg-primary-soft transition-colors whitespace-nowrap"
               >
-                <CalendarCheck className="w-5 h-5" aria-hidden="true" />
+                <CalendarCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
                 {hasBooking ? t.buttonBooking : t.button}
               </button>
               <a
@@ -59,7 +59,7 @@ const FinalCta: React.FC<FinalCtaProps> = ({ t, hasBooking, whatsappMessage, onC
                 onClick={() => track('whatsapp_click', { source: 'final_cta' })}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 text-white px-8 py-4 text-[17px] font-semibold hover:bg-white/10 transition-colors whitespace-nowrap"
               >
-                <MessageCircle className="w-5 h-5" aria-hidden="true" />
+                <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
                 {t.whatsapp}
               </a>
               <a
