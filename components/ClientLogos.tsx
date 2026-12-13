@@ -10,6 +10,7 @@ interface ClientLogosProps {
 /**
  * Logo strip of organisations worked with. Hidden until profile.clientLogos has entries.
  * Phones: one slow, looping row (pauses on touch, plain scrolling when the OS asks for less motion).
+ * It drifts left to right in Arabic and right to left in English.
  * Tablet and up: a centred grid.
  */
 const ClientLogos: React.FC<ClientLogosProps> = ({ t, lang }) => {
@@ -28,7 +29,11 @@ const ClientLogos: React.FC<ClientLogosProps> = ({ t, lang }) => {
           dir="ltr"
           className="md:hidden -mx-5 sm:-mx-8 overflow-hidden motion-reduce:overflow-x-auto [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]"
         >
-          <div className="flex w-max animate-marquee motion-reduce:animate-none active:[animation-play-state:paused]">
+          <div
+            className={`flex w-max animate-marquee motion-reduce:animate-none active:[animation-play-state:paused] ${
+              lang === 'ar' ? '[animation-direction:reverse]' : ''
+            }`}
+          >
             {[0, 1].map((copy) => (
               <ul key={copy} className="flex shrink-0" aria-hidden={copy === 1 ? true : undefined}>
                 {profile.clientLogos.map((c) => (
