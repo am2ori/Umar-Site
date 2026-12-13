@@ -15,7 +15,7 @@ export const translations = {
       toggleLang: 'Switch to English',
     },
     hero: {
-      role: 'مدير منتجات ومشاريع تقنية، وأعمل بأدوات الذكاء الاصطناعي',
+      role: 'مدير منتجات ومشاريع تقنية، أوظّف الذكاء الاصطناعي في التنفيذ وأمكّن الفرق من استخدامه',
       headlineTop: 'أقود مشاريعك التقنية',
       headlineBottom: 'من الفكرة إلى الإطلاق',
       subtext:
@@ -222,7 +222,7 @@ export const translations = {
       toggleLang: 'التبديل إلى العربية',
     },
     hero: {
-      role: 'Technical Product & Project Manager · AI-enabled delivery',
+      role: 'Technical Product & Project Manager, using AI in delivery and helping teams adopt it',
       headlineTop: 'I lead your tech projects',
       headlineBottom: 'from idea to launch',
       subtext:
