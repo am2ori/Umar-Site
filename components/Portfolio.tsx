@@ -16,6 +16,8 @@ interface CaseStudy {
   /** 'soon' shows a "coming soon" label instead of the visit link. Omit once launched. */
   status?: string;
   stat: string;
+  /** Why the project was started, in the founder's own words. */
+  why?: string;
   challenge: string;
   approach: string;
   result: string;
@@ -38,6 +40,7 @@ interface PortfolioProps {
     title: string;
     heading: string;
     subtitle: string;
+    why?: string;
     challenge: string;
     approach: string;
     result: string;
@@ -108,6 +111,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
         >
           {t.projects.map((project, index) => {
             const details = [
+              { label: t.why ?? '', text: project.why ?? '' },
               { label: t.challenge, text: project.challenge },
               { label: t.approach, text: project.approach },
               { label: t.result, text: project.result },
