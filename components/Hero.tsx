@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check, Linkedin } from 'lucide-react';
 import { Language } from '../types';
 import { profile } from '../profile';
+import AppLink from './AppLink';
 import { track } from '../analytics';
 import { btnPrimary, btnSecondary } from '../ui';
 
@@ -73,16 +74,15 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
             <a href="#work" onClick={goToWork} className={`${btnSecondary} !py-3.5 md:!py-4`}>
               {t.ctaSecondary}
             </a>
-            <a
+            <AppLink
               href={profile.contact.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
+              androidPackage="com.linkedin.android"
               onClick={() => track('linkedin_click', { source: 'hero' })}
               className="hidden sm:flex items-center justify-center w-[54px] h-[54px] rounded-full bg-white dark:bg-gray-900 border border-line dark:border-gray-700 text-[#3A3E45] dark:text-gray-300 hover:text-[#0A66C2] hover:border-[#0A66C2] transition-colors"
               aria-label="LinkedIn"
             >
               <Linkedin className="w-5 h-5" />
-            </a>
+            </AppLink>
           </div>
 
           <ul className="flex flex-wrap gap-x-5 gap-y-2.5 sm:grid sm:grid-cols-3 sm:gap-5 pt-5 md:pt-6 border-t border-line dark:border-gray-800">
@@ -127,8 +127,12 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
               <img src="/images/logos/emba.png" alt="" width={64} height={36} className="w-16 h-9 object-contain dark:brightness-0 dark:invert" />
               <div className="text-[13px] leading-relaxed text-[#3A3E45] dark:text-gray-300">
                 <b className="text-ink dark:text-gray-100">{t.badgeTitle}</b>
-                <br />
-                {t.badgeSub}
+                {t.badgeSub && (
+                  <>
+                    <br />
+                    {t.badgeSub}
+                  </>
+                )}
               </div>
             </div>
           </motion.div>

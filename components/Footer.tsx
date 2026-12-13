@@ -3,6 +3,7 @@ import { Linkedin, Mail } from 'lucide-react';
 import { SocialLink } from '../types';
 import { profile } from '../profile';
 import { track } from '../analytics';
+import AppLink from './AppLink';
 
 // Custom X (Twitter) Icon Component
 const XIcon = ({ className }: { className?: string }) => (
@@ -29,7 +30,7 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 );
 
 const socialLinks: SocialLink[] = [
-  { platform: 'LinkedIn', url: profile.contact.linkedin, icon: <Linkedin className="w-5 h-5" /> },
+  { platform: 'LinkedIn', url: profile.contact.linkedin, icon: <Linkedin className="w-5 h-5" />, androidPackage: 'com.linkedin.android' },
   { platform: 'Email', url: `mailto:${profile.contact.email}`, icon: <Mail className="w-5 h-5" /> },
   { platform: 'X', url: profile.contact.x, icon: <XIcon className="w-[18px] h-[18px]" /> },
   { platform: 'WhatsApp', url: `https://wa.me/${profile.contact.whatsapp}`, icon: <WhatsAppIcon className="w-[18px] h-[18px]" /> },
@@ -51,17 +52,16 @@ const Footer: React.FC<FooterProps> = ({ t }) => {
 
         <div className="flex gap-2 items-center">
           {socialLinks.map((link) => (
-            <a
+            <AppLink
               key={link.platform}
               href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              androidPackage={link.androidPackage}
               onClick={() => track('social_click', { platform: link.platform, source: 'footer' })}
               className="flex items-center justify-center w-10 h-10 rounded-full text-[#3A3E45] dark:text-gray-400 hover:text-primary dark:hover:text-blue-300 hover:bg-primary-soft dark:hover:bg-gray-800 transition-colors"
               aria-label={link.platform}
             >
               {link.icon}
-            </a>
+            </AppLink>
           ))}
         </div>
       </div>

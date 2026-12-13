@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Mail, Check, Copy, ExternalLink, CalendarCheck, Linkedin } from 'lucide-react';
 import { profile } from '../profile';
 import { track } from '../analytics';
+import AppLink from './AppLink';
 
 // Custom WhatsApp Icon
 const WhatsAppIcon = ({ className }: { className?: string }) => (
@@ -186,16 +187,15 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
             </div>
 
             <div className="px-6 md:px-8 -mt-2 mb-4">
-              <a
+              <AppLink
                 href={linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
+                androidPackage="com.linkedin.android"
                 onClick={() => track('linkedin_click', { source: 'contact_modal' })}
                 className="flex items-center justify-center gap-2 p-3 rounded-2xl text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#0A66C2] border border-gray-100 dark:border-gray-700 transition-colors"
               >
                 <Linkedin className="w-4 h-4" />
                 LinkedIn
-              </a>
+              </AppLink>
             </div>
 
             <div className="px-8 pb-8 text-center">
