@@ -25,8 +25,8 @@ export const translations = {
       photoAlt: 'صورة عمر طاهر علي',
       available: 'متاح لمشاريع جديدة',
       facts: [
-        { label: 'قدت منتجات من الفكرة إلى الإطلاق', desc: '' },
-        { label: 'أطلقت منتجاتي الخاصة', desc: '' },
+        { label: 'أسّست وأطلقت عدة منتجات رقمية', desc: '' },
+        { label: 'عملت مع جهات في أكثر من قطاع', desc: '' },
       ],
       badgeTitle: 'PMP® · EMBA',
       badgeSub: '',
@@ -232,8 +232,8 @@ export const translations = {
       photoAlt: 'Portrait of Umar Ali',
       available: 'Available for new projects',
       facts: [
-        { label: 'Led products from idea to launch', desc: '' },
-        { label: 'Launched my own products', desc: '' },
+        { label: 'Founded and launched several digital products', desc: '' },
+        { label: 'Worked with organisations across several sectors', desc: '' },
       ],
       badgeTitle: 'PMP® · EMBA',
       badgeSub: '',
