@@ -33,7 +33,7 @@ export const translations = {
       badgeSub: '',
     },
     clients: {
-      title: 'جهات عملت معها',
+      title: 'جهات ومشاريع عملت عليها',
     },
     about: {
       badge: 'نبذة',
@@ -238,7 +238,7 @@ export const translations = {
       badgeSub: '',
     },
     clients: {
-      title: 'Organisations I have worked with',
+      title: 'Organisations and projects I have worked on',
     },
     about: {
       badge: 'About',
