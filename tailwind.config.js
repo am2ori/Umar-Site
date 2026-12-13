@@ -13,6 +13,12 @@ export default {
         ink: '#16181D',
         line: '#E2E0DA',
       },
+      keyframes: {
+        marquee: { to: { transform: 'translateX(-50%)' } },
+      },
+      animation: {
+        marquee: 'marquee 38s linear infinite',
+      },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
         arabic: ['"IBM Plex Sans Arabic"', 'sans-serif'],

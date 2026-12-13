@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ClipboardList, Layers, Cpu, ArrowUpLeft, ArrowUpRight } from 'lucide-react';
+import { ClipboardList, Layers, Cpu, ArrowUpLeft, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { Language } from '../types';
 import { eyebrow, sectionTitle } from '../ui';
 
@@ -20,6 +20,8 @@ interface ServicesSectionProps {
 
 const ServicesSection: React.FC<ServicesSectionProps> = ({ t, lang, onContactClick }) => {
   const icons = [ClipboardList, Layers, Cpu];
+  // Phones: one card's deliverables open at a time (the first by default). From md up they are always shown.
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
   // The middle card is the highlighted one.
   const featuredIndex = 0;
 
@@ -38,6 +40,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({ t, lang, onContactCli
           {t.items.map((service, index) => {
             const Icon = icons[index] ?? ClipboardList;
             const featured = index === featuredIndex;
+            const open = openIndex === index;
             return (
               <motion.article
                 key={index}
@@ -75,8 +78,17 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({ t, lang, onContactCli
                 )}
 
                 <div className={`pt-4 border-t ${featured ? 'border-[#3A58A8]' : 'border-[#ECEAE4] dark:border-gray-800'}`}>
-                  <p className={`text-xs font-bold mb-3 ${featured ? 'text-primary-line' : 'text-[#5B5F66] dark:text-gray-400'}`}>{t.deliverablesLabel}</p>
-                  <ul className={`flex flex-col gap-2.5 text-[15px] ${featured ? 'text-[#DDE3F2]' : 'text-[#3A3E45] dark:text-gray-300'}`}>
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    onClick={() => setOpenIndex(open ? null : index)}
+                    className={`md:hidden w-full flex items-center justify-between text-sm font-bold ${featured ? 'text-primary-line' : 'text-[#5B5F66] dark:text-gray-400'}`}
+                  >
+                    {t.deliverablesLabel}
+                    <ChevronDown className={`w-4 h-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  </button>
+                  <p className={`hidden md:block text-xs font-bold mb-3 ${featured ? 'text-primary-line' : 'text-[#5B5F66] dark:text-gray-400'}`}>{t.deliverablesLabel}</p>
+                  <ul className={`${open ? 'flex' : 'hidden'} md:flex flex-col gap-2.5 mt-3 md:mt-0 text-[15px] ${featured ? 'text-[#DDE3F2]' : 'text-[#3A3E45] dark:text-gray-300'}`}>
                     {service.deliverables.map((d) => (
                       <li key={d} className="flex items-center gap-2.5">
                         <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${featured ? 'bg-white' : 'bg-primary dark:bg-blue-300'}`} aria-hidden="true" />

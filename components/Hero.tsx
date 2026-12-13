@@ -56,7 +56,8 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
           </h1>
 
           <p className="text-lg md:text-xl text-[#3A3E45] dark:text-gray-300 leading-[1.85] max-w-[560px]">
-            <span className="font-semibold text-ink dark:text-gray-100">{t.role}.</span> {t.subtext}
+            <span className="block md:inline font-semibold text-ink dark:text-gray-100 mb-1.5 md:mb-0">{t.role}.</span>{' '}
+            <span className="block md:inline text-[#5B5F66] md:text-inherit dark:text-gray-400 dark:md:text-inherit">{t.subtext}</span>
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -80,7 +81,7 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
               <li key={f.label} className="flex items-start gap-2.5">
                 <Check className="w-5 h-5 mt-0.5 flex-shrink-0 text-primary dark:text-blue-300" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-[15px] text-ink dark:text-gray-100">{f.label}</p>
+                  <p className="font-semibold text-[15px] text-ink dark:text-gray-100 text-balance">{f.label}</p>
                   {f.desc && <p className="text-[13px] text-[#5B5F66] dark:text-gray-400">{f.desc}</p>}
                 </div>
               </li>

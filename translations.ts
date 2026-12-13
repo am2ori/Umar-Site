@@ -25,8 +25,8 @@ export const translations = {
       photoAlt: 'صورة عمر طاهر علي',
       available: 'متاح لمشاريع جديدة',
       facts: [
-        { label: 'قدت منتجات من الفكرة إلى الإطلاق', desc: '' },
-        { label: 'أطلقت منتجاتي الخاصة', desc: '' },
+        { label: 'أسّست وأطلقت عدة منتجات رقمية', desc: '' },
+        { label: 'عملت مع جهات في أكثر من قطاع', desc: '' },
       ],
       badgeTitle: 'PMP® · EMBA',
       badgeSub: '',
@@ -36,11 +36,11 @@ export const translations = {
     },
     about: {
       badge: 'نبذة',
-      title: 'أسدّ الفجوة بين',
+      title: 'أربط بين',
       subtitle: 'الأعمال والتقنية',
       body: [
-        'كثير من المشاريع التقنية يتعثر لأن أحداً لم يربط الجانب التجاري بالتقني من البداية.',
-        'بدأت بالشبكات والتصميم، ثم انتقلت إلى إدارة المشاريع والمنتجات، وبنيت منتجات مع فرق متعددة، فصرت أفهم لغة الطرفين.',
+        'أقود الفريق التقني من الفكرة إلى الإطلاق، وأتأكد أن ما يُبنى هو ما يحتاجه العمل فعلاً.',
+        'عملت في إدارة المشاريع والمنتجات، وأسّست منتجاتي بنفسي، فأعرف المشروع من جهة صاحب العمل ومن جهة الفريق.',
       ],
       credentialsTitle: 'المؤهلات والخبرة',
       credentials: [
@@ -142,7 +142,7 @@ export const translations = {
           title: 'قيادة المنتجات والمشاريع التقنية',
           desc: 'أقود مشروعك التقني من الفكرة إلى الإطلاق، وأتولى قيادة الفريق التقني.',
           audience: '',
-          deliverables: ['خطة بمراحل وتواريخ تسليم', 'متابعة أسبوعية لسير العمل', 'تقارير عن التقدم والمخاطر'],
+          deliverables: ['خطة بمراحل وتواريخ تسليم', 'متابعة دورية لسير العمل', 'تقارير عن التقدم والمخاطر'],
           whatsappMessage: 'السلام عليكم، أود الاستفسار عن خدمة "قيادة المنتجات والمشاريع التقنية".',
         },
         {
@@ -168,7 +168,7 @@ export const translations = {
       steps: [
         { title: 'نفهم المشروع', desc: 'نجلس معاً، ونخرج بنطاق واضح وأولويات مرتبة.', step: '01' },
         { title: 'التخطيط المرن', desc: 'خطة بمراحل قصيرة وتواريخ تسليم واضحة.', step: '02' },
-        { title: 'ننفّذ', desc: 'دفعات قصيرة وتقرير أسبوعي، ونستعين بالذكاء الاصطناعي لتسريع العمل.', step: '03' },
+        { title: 'ننفّذ', desc: 'دفعات قصيرة وتقرير دوري، ونستعين بالذكاء الاصطناعي لتسريع العمل.', step: '03' },
         { title: 'نطلق ونتابع', desc: 'إطلاق منظّم، ومتابعة معك بعد الإطلاق.', step: '04' },
       ],
     },
@@ -232,8 +232,8 @@ export const translations = {
       photoAlt: 'Portrait of Umar Ali',
       available: 'Available for new projects',
       facts: [
-        { label: 'Led products from idea to launch', desc: '' },
-        { label: 'Launched my own products', desc: '' },
+        { label: 'Founded and launched several digital products', desc: '' },
+        { label: 'Worked with organisations across several sectors', desc: '' },
       ],
       badgeTitle: 'PMP® · EMBA',
       badgeSub: '',
@@ -243,11 +243,11 @@ export const translations = {
     },
     about: {
       badge: 'About',
-      title: 'Bridging the gap between',
+      title: 'I connect',
       subtitle: 'business and technology',
       body: [
-        "Many tech projects stall because nobody tied the business side to the technical side from the start.",
-        'I started in networking and design, then moved into project and product management, and built products with several teams, so I understand both sides.',
+        'I lead the technical team from idea to launch, and make sure what gets built is what the business actually needs.',
+        "I have worked in project and product management and founded my own products, so I know a project from both the owner's side and the team's side.",
       ],
       credentialsTitle: 'Credentials & Experience',
       credentials: [
@@ -349,7 +349,7 @@ export const translations = {
           title: 'Product & Technical Project Leadership',
           desc: 'I lead your technical project from idea to launch, and take charge of leading the technical team.',
           audience: '',
-          deliverables: ['A phased plan with delivery dates', 'Weekly follow-up on how the work is going', 'Progress and risk reports'],
+          deliverables: ['A phased plan with delivery dates', 'Regular follow-up on how the work is going', 'Progress and risk reports'],
           whatsappMessage: 'Hello, I would like to ask about "Product & Technical Project Leadership".',
         },
         {
@@ -375,7 +375,7 @@ export const translations = {
       steps: [
         { title: 'We understand the project', desc: 'We sit down together and leave with a clear scope and ordered priorities.', step: '01' },
         { title: 'Flexible planning', desc: 'A plan in short phases with clear delivery dates.', step: '02' },
-        { title: 'We build', desc: 'Short cycles and a weekly report, using AI to speed up the work.', step: '03' },
+        { title: 'We build', desc: 'Short cycles and regular reports, using AI to speed up the work.', step: '03' },
         { title: 'We launch and follow up', desc: 'A structured launch, and follow-up with you afterwards.', step: '04' },
       ],
     },

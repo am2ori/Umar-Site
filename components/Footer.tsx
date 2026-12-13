@@ -45,7 +45,7 @@ interface FooterProps {
 const Footer: React.FC<FooterProps> = ({ t }) => {
   return (
     <footer id="contact" className="border-t border-line dark:border-gray-800">
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 py-8 flex flex-col sm:flex-row justify-between items-center gap-5">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 pb-24 sm:py-8 flex flex-col sm:flex-row justify-between items-center gap-5">
         <p className="text-sm text-[#5B5F66] dark:text-gray-400">
           © {new Date().getFullYear()} {t.rights}
         </p>

@@ -26,7 +26,7 @@ const About: React.FC<AboutProps> = ({ t }) => {
   return (
     <section id="about" className="py-14 md:py-28 border-t border-line dark:border-gray-800 scroll-mt-20">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -41,9 +41,17 @@ const About: React.FC<AboutProps> = ({ t }) => {
                 <span className="text-[#5B5F66] dark:text-gray-400">{t.subtitle}</span>
               </h2>
             </div>
-            <div className="space-y-4 text-lg text-[#3A3E45] dark:text-gray-300 leading-[1.9]">
-              {t.body.map((p, i) => (
-                <p key={i}>{p}</p>
+            <div className="flex flex-col gap-5">
+              {t.body[0] && (
+                <p className="text-xl md:text-2xl font-semibold text-ink dark:text-gray-100 leading-[1.7] text-balance">{t.body[0]}</p>
+              )}
+              {t.body.slice(1).map((p, i) => (
+                <p
+                  key={i}
+                  className="text-base md:text-lg text-[#5B5F66] dark:text-gray-400 leading-[1.9] border-s-2 border-primary-line dark:border-gray-700 ps-4 md:ps-5"
+                >
+                  {p}
+                </p>
               ))}
             </div>
           </motion.div>
