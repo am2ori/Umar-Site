@@ -5,7 +5,7 @@ import { Language } from '../types';
 import { profile } from '../profile';
 import AppLink from './AppLink';
 import { track } from '../analytics';
-import { btnPrimary, btnSecondary } from '../ui';
+import { btnPrimary } from '../ui';
 
 interface HeroProps {
   onContactClick: () => void;
@@ -18,7 +18,6 @@ interface HeroProps {
     subtext: string;
     cta: string;
     ctaBooking: string;
-    ctaSecondary: string;
     photoAlt: string;
     available: string;
     facts: { label: string; desc: string }[];
@@ -30,12 +29,6 @@ interface HeroProps {
 const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
   const isRTL = lang === 'ar';
   const hasPhoto = Boolean(profile.photoUrl);
-
-  const goToWork = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    track('see_work_click', { source: 'hero' });
-    document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <section id="hero" className="relative pt-[96px] md:pt-[120px] pb-12 md:pb-24 overflow-x-clip">
@@ -71,9 +64,6 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
               <span>{hasBooking ? t.ctaBooking : t.cta}</span>
               {isRTL ? <ArrowLeft className="w-5 h-5" /> : <ArrowRight className="w-5 h-5" />}
             </button>
-            <a href="#work" onClick={goToWork} className={`${btnSecondary} !py-3.5 md:!py-4`}>
-              {t.ctaSecondary}
-            </a>
             <AppLink
               href={profile.contact.linkedin}
               androidPackage="com.linkedin.android"
