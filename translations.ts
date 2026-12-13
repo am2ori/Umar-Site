@@ -39,8 +39,8 @@ export const translations = {
       title: 'أربط بين',
       subtitle: 'الأعمال والتقنية',
       body: [
-        'كثير من المشاريع التقنية يتعثر لأن أحداً لم يربط الجانب التجاري بالتقني من البداية.',
-        'بدأت بالشبكات والتصميم، ثم انتقلت إلى إدارة المشاريع والمنتجات، وبنيت منتجات مع فرق متعددة، فصرت أفهم لغة الطرفين.',
+        'أقود الفريق التقني من الفكرة إلى الإطلاق، وأتأكد أن ما يُبنى هو ما يحتاجه العمل فعلاً.',
+        'عملت في إدارة المشاريع والمنتجات، وأسّست منتجاتي بنفسي، فأعرف المشروع من جهة صاحب العمل ومن جهة الفريق.',
       ],
       credentialsTitle: 'المؤهلات والخبرة',
       credentials: [
@@ -246,8 +246,8 @@ export const translations = {
       title: 'I connect',
       subtitle: 'business and technology',
       body: [
-        "Many tech projects stall because nobody tied the business side to the technical side from the start.",
-        'I started in networking and design, then moved into project and product management, and built products with several teams, so I understand both sides.',
+        'I lead the technical team from idea to launch, and make sure what gets built is what the business actually needs.',
+        "I have worked in project and product management and founded my own products, so I know a project from both the owner's side and the team's side.",
       ],
       credentialsTitle: 'Credentials & Experience',
       credentials: [
