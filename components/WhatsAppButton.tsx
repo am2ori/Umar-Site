@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { profile } from '../profile';
+import { track } from '../analytics';
 
 const WhatsAppIcon = ({ className }: { className?: string }) => (
   <svg 
@@ -12,31 +14,30 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const WhatsAppButton: React.FC = () => {
-  const phoneNumber = '966552038349';
-  const message = encodeURIComponent('السلام عليكم ورحمة الله، لدي استفسار بخصوص خدماتك المعروضة في موقعك الإلكتروني');
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+interface WhatsAppButtonProps {
+  t: { tooltip: string; message: string };
+}
+
+const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ t }) => {
+  const whatsappUrl = `https://wa.me/${profile.contact.whatsapp}?text=${encodeURIComponent(t.message)}`;
 
   return (
     <motion.a
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => track('whatsapp_click', { source: 'floating_button' })}
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
-      className="fixed bottom-6 left-6 z-[100] bg-green-500 text-white p-4 rounded-full shadow-2xl flex items-center justify-center group"
-      aria-label="Contact on WhatsApp"
+      className="fixed bottom-6 left-6 z-[90] bg-green-500 text-white p-4 rounded-full shadow-2xl flex items-center justify-center group"
+      aria-label={t.tooltip}
     >
-      {/* Pulse Effect */}
-      <span className="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-20"></span>
-      
+      <span className="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-20 motion-reduce:hidden"></span>
       <WhatsAppIcon className="w-7 h-7" />
-      
-      {/* Tooltip on hover */}
-      <span className="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-[10px] md:text-xs py-1.5 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-        تواصل معي عبر واتساب
+      <span className="absolute bottom-full mb-3 left-0 bg-gray-900 text-white text-xs py-1.5 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+        {t.tooltip}
       </span>
     </motion.a>
   );

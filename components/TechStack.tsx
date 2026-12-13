@@ -10,29 +10,24 @@ interface Tool {
 
 const tools: Tool[] = [
   // Productivity & PM
-  { name: 'Jira', iconUrl: 'https://cdn.simpleicons.org/jira/0052CC' },
-  { name: 'Trello', iconUrl: 'https://cdn.simpleicons.org/trello/0079BF' },
-  { name: 'Slack', iconUrl: 'https://api.iconify.design/logos:slack-icon.svg' },
-  { name: 'Microsoft 365', iconUrl: 'https://api.iconify.design/logos:microsoft-icon.svg' },
-  { name: 'Google Workspace', iconUrl: 'https://api.iconify.design/logos:google-workspace.svg', hideLabel: true },
-  { name: 'Miro', iconUrl: 'https://cdn.simpleicons.org/miro/050038' },
+  { name: 'Jira', iconUrl: '/images/tools/jira.svg' },
+  { name: 'Trello', iconUrl: '/images/tools/trello.svg' },
+  { name: 'Slack', iconUrl: '/images/tools/slack-icon.svg' },
+  { name: 'Microsoft 365', iconUrl: '/images/tools/microsoft-icon.svg' },
+  { name: 'Google Workspace', iconUrl: '/images/tools/google-workspace.svg', hideLabel: true },
+  { name: 'Miro', iconUrl: '/images/tools/miro.svg' },
   
-  // Design
-  { name: 'Figma', iconUrl: 'https://cdn.simpleicons.org/figma/F24E1E' },
-  { name: 'Photoshop', iconUrl: 'https://api.iconify.design/logos:adobe-photoshop.svg' },
-  { name: 'Illustrator', iconUrl: 'https://api.iconify.design/logos:adobe-illustrator.svg' },
-  { name: 'InDesign', iconUrl: 'https://api.iconify.design/logos:adobe-indesign.svg' },
+  // Product & design review
+  { name: 'Figma', iconUrl: '/images/tools/figma.svg' },
 
   // AI Platforms (Sequential)
-  { name: 'ChatGPT', iconUrl: 'https://api.iconify.design/logos:openai-icon.svg' },
-  { name: 'Claude', iconUrl: 'https://cdn.simpleicons.org/claude/D97757' },
-  { name: 'Perplexity', iconUrl: 'https://cdn.simpleicons.org/perplexity/20B2AA' },
-  { name: 'Google AI Studio', iconUrl: 'https://cdn.simpleicons.org/googlegemini' },
+  { name: 'ChatGPT', iconUrl: '/images/tools/openai-icon.svg' },
+  { name: 'Claude', iconUrl: '/images/tools/claude.svg' },
+  { name: 'Perplexity', iconUrl: '/images/tools/perplexity.svg' },
+  { name: 'Google AI Studio', iconUrl: '/images/tools/googlegemini.svg' },
   
-  // Automation & Dev
-  { name: 'n8n', iconUrl: 'https://cdn.simpleicons.org/n8n/EA4B71' },
-  { name: 'Firebase', iconUrl: 'https://cdn.simpleicons.org/firebase/FFCA28' },
-  { name: 'GitHub', iconUrl: 'https://cdn.simpleicons.org/github/181717' },
+  // Automation
+  { name: 'n8n', iconUrl: '/images/tools/n8n.svg' },
 ];
 
 interface TechStackProps {
@@ -43,13 +38,13 @@ interface TechStackProps {
 
 const TechStack: React.FC<TechStackProps> = ({ t }) => {
   return (
-    <section className="py-12 md:py-16 bg-transparent border-b border-gray-100 relative z-10">
-      <div className="max-w-7xl mx-auto px-4 mb-8 md:mb-10 text-center">
-        <h2 className="text-base md:text-lg text-gray-500 font-medium tracking-wide font-outfit">{t.title}</h2>
+    <section className="py-14 md:py-16 border-t border-line dark:border-gray-800">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 mb-8 md:mb-10">
+        <h2 className="text-sm font-semibold text-[#5B5F66] dark:text-gray-400">{t.title}</h2>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-6 md:gap-x-12">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-6 md:gap-x-12">
           {tools.map((tool, idx) => (
             <motion.div 
               key={idx}
@@ -61,15 +56,15 @@ const TechStack: React.FC<TechStackProps> = ({ t }) => {
             >
               <img 
                 src={tool.iconUrl} 
-                alt={tool.name} 
+                alt={tool.hideLabel ? tool.name : ""} 
                 width="32"
                 height="32"
                 loading="lazy"
                 decoding="async"
-                className="h-6 md:h-8 w-auto object-contain transition-transform group-hover:scale-110" 
+                className="h-6 md:h-8 w-auto object-contain transition-transform group-hover:scale-110 dark:brightness-0 dark:invert" 
               />
               {!tool.hideLabel && (
-                <span className="text-sm md:text-base font-semibold text-gray-700 whitespace-nowrap font-inter">
+                <span className="text-sm md:text-base font-semibold text-[#3A3E45] dark:text-gray-300 whitespace-nowrap font-inter">
                   {tool.name}
                 </span>
               )}

@@ -1,20 +1,41 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# umarali.cc
 
-# Run and deploy your AI Studio app
+Personal website of Umar Ali — Technical Product & Project Manager.
+Bilingual (Arabic / English), built with React, Vite, Tailwind CSS and Framer Motion,
+hosted on Firebase Hosting.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/dc00e1b5-c947-40fc-9578-dbbb6c7d3018
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build in dist/
+npm run preview    # serve the production build
+```
 
-## Run Locally
+## Where to edit content
 
-**Prerequisites:**  Node.js
+| What | File |
+|---|---|
+| Contact details, booking link, photo, CV, client logos | `profile.ts` |
+| All page text in Arabic and English (services, case studies, testimonials...) | `translations.ts` |
+| Share preview (title, description, image) and structured data | `index.html` |
+| Share image (1200×630) | `public/og-image.png` |
 
+Optional sections (client logos, testimonials, case-study details,
+booking button, CV download) stay hidden until their data is filled in, so the
+site never shows placeholder text.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Analytics
+
+Conversion clicks are sent to Firebase / Google Analytics as events:
+`contact_open`, `booking_click`, `whatsapp_click`, `email_click`, `email_copy`,
+`linkedin_click`, `cv_download`, `project_visit`,
+`see_work_click`, `social_click`, `language_switch`.
+
+## Deploy
+
+```bash
+npm run build
+firebase deploy --only hosting
+```

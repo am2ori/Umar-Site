@@ -5,6 +5,7 @@ import { Language } from '../types';
 
 interface NavbarProps {
   onContactClick: () => void;
+  hasBooking: boolean;
   lang: Language;
   toggleLang: () => void;
   isDarkMode: boolean;
@@ -12,14 +13,20 @@ interface NavbarProps {
   t: {
     items: { label: string; href: string }[];
     cta: string;
+    ctaBooking: string;
     name: string;
+    menu: string;
+    toggleTheme: string;
+    toggleLang: string;
   };
 }
 
-const Navbar: React.FC<NavbarProps> = ({ onContactClick, lang, toggleLang, isDarkMode, toggleTheme, t }) => {
-  const [isOpen, setIsOpen] = useState(false);
+const iconButton =
+  'flex items-center justify-center h-10 min-w-[2.5rem] rounded-full border border-line dark:border-gray-700 bg-white/70 dark:bg-gray-900/70 text-[#3A3E45] dark:text-gray-300 hover:border-primary hover:text-primary dark:hover:text-blue-300 dark:hover:border-blue-400 transition-colors';
 
-  const toggleMenu = () => setIsOpen(!isOpen);
+const Navbar: React.FC<NavbarProps> = ({ onContactClick, hasBooking, lang, toggleLang, isDarkMode, toggleTheme, t }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const ctaLabel = hasBooking ? t.ctaBooking : t.cta;
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -31,112 +38,95 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, lang, toggleLang, isDar
   };
 
   return (
-    <nav className="fixed top-4 left-0 right-0 z-50 transition-all duration-300 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="bg-white/60 dark:bg-gray-900/60 backdrop-blur-xl border border-white/80 dark:border-gray-700/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] hover:shadow-[0_8px_30px_rgba(37,99,235,0.08)] transition-shadow duration-500 rounded-full px-6 py-3 md:py-4 flex items-center justify-between">
-        {/* Logo Name & Lang Switcher Wrapper */}
-        <div className="flex items-center gap-4 md:gap-6">
-          <a 
-            href="#hero" 
-            onClick={(e) => scrollToSection(e, '#hero')}
-            className="text-xl md:text-2xl font-bold text-gray-800 dark:text-gray-100 hover:text-primary dark:hover:text-primary transition-colors duration-300 tracking-tight font-outfit"
-          >
-            {t.name}
-          </a>
+    <header className="fixed top-0 inset-x-0 z-50 bg-paper/85 dark:bg-gray-950/85 backdrop-blur-lg border-b border-line/70 dark:border-gray-800">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
+        <a
+          href="#hero"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setIsOpen(false);
+          }}
+          className="text-xl font-bold text-ink dark:text-gray-100 hover:text-primary dark:hover:text-blue-300 transition-colors font-outfit tracking-tight whitespace-nowrap"
+        >
+          {t.name}
+        </a>
 
-          <div className="flex items-center gap-2">
-            {/* Theme Switcher */}
-            <button
-              onClick={toggleTheme}
-              className="flex items-center justify-center w-9 h-9 rounded-full border border-gray-200 dark:border-gray-700 hover:border-primary/50 dark:hover:border-primary/50 bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-all duration-300"
-              aria-label="Toggle Dark Mode"
-            >
-              {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-
-            {/* Language Switcher (Desktop/Mobile) */}
-            <button
-              onClick={toggleLang}
-              className="flex items-center gap-2 px-3 py-1.5 h-9 rounded-full border border-gray-200 dark:border-gray-700 hover:border-primary/50 dark:hover:border-primary/50 bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-all duration-300 group"
-            >
-              <Globe className="w-4 h-4 group-hover:rotate-12 transition-transform" />
-              {/* Apply Arabic font specifically for the Arabic letter when in English mode */}
-              <span className={lang === 'en' ? 'font-arabic text-lg leading-none pt-0.5' : ''}>
-                {lang === 'ar' ? 'EN' : 'ع'}
-              </span>
-            </button>
-          </div>
-        </div>
-
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-x-8">
+        <nav className="hidden lg:flex items-center gap-9" aria-label={t.menu}>
           {t.items.map((item) => (
             <a
               key={item.label}
               href={item.href}
               onClick={(e) => scrollToSection(e, item.href)}
-              className="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary relative group text-sm font-semibold transition-colors"
+              className="text-[15px] text-[#3A3E45] dark:text-gray-300 hover:text-primary dark:hover:text-blue-300 transition-colors"
             >
               {item.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
             </a>
           ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <button onClick={toggleTheme} className={iconButton} aria-label={t.toggleTheme} title={t.toggleTheme}>
+            {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <button onClick={toggleLang} aria-label={t.toggleLang} title={t.toggleLang} className={`${iconButton} gap-1.5 px-3 text-sm font-semibold`}>
+            <Globe className="w-4 h-4" />
+            <span className={lang === 'en' ? 'font-arabic text-base leading-none' : ''}>{lang === 'ar' ? 'EN' : 'ع'}</span>
+          </button>
+
           <button
             onClick={onContactClick}
-            className="bg-primary text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-blue-700 transition-all shadow-md shadow-blue-500/20 transform hover:-translate-y-0.5"
+            className="hidden lg:inline-flex items-center rounded-full border border-ink dark:border-gray-500 text-ink dark:text-gray-100 px-5 h-10 text-[15px] font-semibold hover:bg-primary hover:border-primary hover:text-white dark:hover:bg-blue-600 dark:hover:border-blue-600 transition-colors whitespace-nowrap"
           >
-            {t.cta}
+            {ctaLabel}
           </button>
-        </div>
 
-        {/* Mobile menu button */}
-        <div className="flex md:hidden">
           <button
-            onClick={toggleMenu}
-            className="inline-flex items-center justify-center p-2 rounded-full text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none transition-colors"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
+            className={`${iconButton} lg:hidden`}
           >
-            <span className="sr-only">Menu</span>
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            <span className="sr-only">{t.menu}</span>
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden absolute top-full left-4 right-4 mt-2 bg-white/90 dark:bg-gray-900/95 backdrop-blur-lg border border-gray-200/50 dark:border-gray-700/50 rounded-2xl shadow-xl overflow-hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="lg:hidden border-t border-line/70 dark:border-gray-800 bg-paper dark:bg-gray-950"
           >
-            <div className="px-4 py-6 space-y-2">
+            <div className="px-5 sm:px-8 py-4 flex flex-col">
               {t.items.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
                   onClick={(e) => scrollToSection(e, item.href)}
-                  className="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:bg-gray-50 dark:hover:bg-gray-800 block px-4 py-3 rounded-xl text-base font-medium transition-colors"
+                  className="py-3.5 text-base font-medium text-ink dark:text-gray-100 border-b border-line/60 dark:border-gray-800 hover:text-primary dark:hover:text-blue-300 transition-colors"
                 >
                   {item.label}
                 </a>
               ))}
-              <div className="pt-4 px-2">
-                <button
-                  onClick={() => {
-                    setIsOpen(false);
-                    onContactClick();
-                  }}
-                  className="block w-full text-center bg-primary text-white px-5 py-3.5 rounded-xl text-base font-medium hover:bg-blue-700 shadow-md transition-colors"
-                >
-                  {t.cta}
-                </button>
-              </div>
+              <button
+                onClick={() => {
+                  setIsOpen(false);
+                  onContactClick();
+                }}
+                className="mt-4 rounded-full bg-primary dark:bg-blue-600 text-white py-3.5 text-base font-semibold hover:bg-primary-dark transition-colors"
+              >
+                {ctaLabel}
+              </button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </header>
   );
 };
 

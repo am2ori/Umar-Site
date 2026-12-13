@@ -37,4 +37,6 @@ export interface SocialLink {
   platform: string;
   url: string;
   icon: React.ReactNode;
+  /** Android package, when the site has an app that should open instead of the web page. */
+  androidPackage?: string;
 }
