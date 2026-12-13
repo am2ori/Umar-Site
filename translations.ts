@@ -36,7 +36,7 @@ export const translations = {
     },
     about: {
       badge: 'نبذة',
-      title: 'أسدّ الفجوة بين',
+      title: 'أربط بين',
       subtitle: 'الأعمال والتقنية',
       body: [
         'كثير من المشاريع التقنية يتعثر لأن أحداً لم يربط الجانب التجاري بالتقني من البداية.',
@@ -243,7 +243,7 @@ export const translations = {
     },
     about: {
       badge: 'About',
-      title: 'Bridging the gap between',
+      title: 'I connect',
       subtitle: 'business and technology',
       body: [
         "Many tech projects stall because nobody tied the business side to the technical side from the start.",
