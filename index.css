@@ -13,6 +13,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* No single word alone on a line */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p, li, dd {
+  text-wrap: pretty;
+}
+
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;

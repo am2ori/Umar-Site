@@ -87,6 +87,14 @@ const hostOf = (url: string) => {
  * card shows a "coming soon" label and no link.
  */
 const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
+  // Phones: the project cards sit in one swipeable row; the dots follow the scroll position.
+  const [active, setActive] = useState(0);
+  const onScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const max = el.scrollWidth - el.clientWidth;
+    if (max <= 0) return;
+    setActive(Math.round((Math.abs(el.scrollLeft) / max) * (t.projects.length - 1)));
+  };
   const isFounder = (role: string) => ['المؤسس', 'شريك مؤسس', 'Founder', 'Co-Founder'].includes(role);
 
   return (
@@ -101,13 +109,14 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
         </div>
 
         <div
-          className={
+          onScroll={onScroll}
+          className={`flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none scroll-px-5 sm:scroll-px-8 md:scroll-px-0 gap-4 md:gap-5 -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 pb-2 md:pb-0 scrollbar-hide ${
             t.projects.length === 1
-              ? 'max-w-xl'
+              ? 'md:max-w-xl'
               : t.projects.length === 2 || t.projects.length === 4
-                ? 'grid grid-cols-1 md:grid-cols-2 gap-5'
-                : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'
-          }
+                ? 'md:grid-cols-2'
+                : 'md:grid-cols-2 lg:grid-cols-3'
+          }`}
         >
           {t.projects.map((project, index) => {
             const details = [
@@ -121,7 +130,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
             return (
               <motion.article
                 key={project.id}
-                className={`${card} p-5 md:p-7 flex flex-col gap-3 md:gap-4 hover:shadow-[0_18px_40px_rgba(31,63,143,0.08)] transition-shadow duration-300`}
+                className={`${card} p-5 md:p-7 flex flex-col gap-3 md:gap-4 snap-start shrink-0 w-[86%] sm:w-[60%] md:w-auto hover:shadow-[0_18px_40px_rgba(31,63,143,0.08)] transition-shadow duration-300`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
@@ -194,6 +203,17 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
             );
           })}
         </div>
+
+        {t.projects.length > 1 && (
+          <div className="md:hidden flex justify-center gap-1.5 mt-4" aria-hidden="true">
+            {t.projects.map((p, i) => (
+              <span
+                key={p.id}
+                className={`h-1.5 rounded-full transition-all ${i === active ? 'w-5 bg-primary dark:bg-blue-300' : 'w-1.5 bg-[#CFCDC5] dark:bg-gray-700'}`}
+              />
+            ))}
+          </div>
+        )}
 
         {t.archived.length > 0 && (
           <div className="mt-10 md:mt-16">

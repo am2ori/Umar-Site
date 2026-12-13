@@ -25,17 +25,17 @@ const Methodology: React.FC<MethodologyProps> = ({ t }) => {
           {t.subtitle && <p className="text-lg text-[#5B5F66] dark:text-gray-400 max-w-[440px]">{t.subtitle}</p>}
         </div>
 
-        <ol className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 md:gap-x-8 gap-y-8 md:gap-y-10">
+        <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-5 md:gap-x-8 gap-y-0 md:gap-y-10">
           {t.steps.map((step, index) => (
             <motion.li
               key={index}
-              className="flex flex-col gap-3"
+              className="flex gap-4 md:flex-col md:gap-3"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
             >
-              <div className="flex items-center">
+              <div className="flex flex-col items-center md:flex-row">
                 <span
                   className={`w-[34px] h-[34px] rounded-full flex items-center justify-center flex-shrink-0 font-outfit text-sm font-semibold ${
                     index === 0
@@ -46,14 +46,22 @@ const Methodology: React.FC<MethodologyProps> = ({ t }) => {
                   {Number(step.step)}
                 </span>
                 {index < t.steps.length - 1 && (
-                  <span
-                    className={`hidden lg:block flex-1 h-0.5 ${index === 0 ? 'bg-primary dark:bg-blue-600' : 'bg-[#D7DCE8] dark:bg-gray-800'}`}
-                    aria-hidden="true"
-                  />
+                  <>
+                    <span
+                      className={`md:hidden flex-1 w-0.5 mt-1.5 ${index === 0 ? 'bg-primary dark:bg-blue-600' : 'bg-[#D7DCE8] dark:bg-gray-800'}`}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className={`hidden lg:block flex-1 h-0.5 ${index === 0 ? 'bg-primary dark:bg-blue-600' : 'bg-[#D7DCE8] dark:bg-gray-800'}`}
+                      aria-hidden="true"
+                    />
+                  </>
                 )}
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-ink dark:text-gray-100 mt-1">{step.title}</h3>
-              <p className="text-sm md:text-[15px] leading-[1.8] text-[#3A3E45] dark:text-gray-300">{step.desc}</p>
+              <div className="flex flex-col gap-1.5 pb-7 md:pb-0 md:gap-3">
+                <h3 className="text-lg md:text-xl font-bold text-ink dark:text-gray-100 md:mt-1">{step.title}</h3>
+                <p className="text-[15px] leading-[1.8] text-[#3A3E45] dark:text-gray-300">{step.desc}</p>
+              </div>
             </motion.li>
           ))}
         </ol>
