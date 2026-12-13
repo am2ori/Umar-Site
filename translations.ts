@@ -26,7 +26,7 @@ export const translations = {
       photoAlt: 'صورة عمر طاهر علي',
       available: 'متاح لمشاريع جديدة',
       facts: [
-        { label: 'أسّست وأطلقت عدة منتجات رقمية', desc: '' },
+        { label: 'بنيت وأطلقت منتجات رقمية من الصفر', desc: '' },
         { label: 'تطوير الأعمال', desc: '' },
       ],
       badgeTitle: 'PMP® · EMBA',
@@ -38,10 +38,10 @@ export const translations = {
     about: {
       badge: 'نبذة',
       title: 'أسدّ الفجوة بين',
-      subtitle: 'التقنية والبيزنيس',
+      subtitle: 'الأعمال والتقنية',
       body: [
         'كثير من المشاريع التقنية يتعثر لأن أحداً لم يربط الجانب التجاري بالتقني من البداية.',
-        'بدأت بالشبكات والتصميم، ثم انتقلت إلى إدارة المشاريع والمنتجات. وأسّست منتجاتي بنفسي، فأعرف الإطلاق من جهة صاحب المنتج.',
+        'بدأت بالشبكات والتصميم، ثم انتقلت إلى إدارة المشاريع والمنتجات، وبنيت منتجات مع فرق متعددة، فصرت أفهم لغة الطرفين.',
       ],
       credentialsTitle: 'المؤهلات والخبرة',
       credentials: [
@@ -92,8 +92,8 @@ export const translations = {
           link: 'https://hattl.cc',
           stat: '',
           challenge: '',
-          why: 'بدأ من حاجتي لبطاقة رقمية في محفظتي، تسهّل التعارف في المؤتمرات واللقاءات والمجتمعات.',
-          approach: '',
+          why: 'أردت طريقة سهلة لتبادل وسائل التواصل في المؤتمرات واللقاءات، فبدأت ببطاقة رقمية في محفظتي.',
+          approach: 'وضعت الرؤية وخارطة الطريق، وأشرفت على تجربة المستخدم والتسليم.',
           result: '',
         },
         {
@@ -106,7 +106,7 @@ export const translations = {
           link: 'https://medad.blog/',
           stat: '',
           challenge: '',
-          why: 'صديق يحب الكتابة وليست لديه خلفية تقنية. المنصات المتاحة إما صعبة، أو لا تدعم العربية كما يجب.',
+          why: 'صديق يحب الكتابة وليست لديه خلفية تقنية. أغلب المنصات صعبة الاستخدام أو غير جميلة، فبدأت مِداد منصة عربية من أول يوم.',
           approach: '',
           result: '',
         },
@@ -141,9 +141,9 @@ export const translations = {
       items: [
         {
           title: 'قيادة المنتجات والمشاريع التقنية',
-          desc: 'أقود الفريق التقني من الفكرة إلى الإطلاق.',
+          desc: 'أقود مشروعك التقني من الفكرة إلى الإطلاق، وأتولى قيادة الفريق التقني.',
           audience: '',
-          deliverables: ['خطة بمراحل وتواريخ تسليم', 'متابعة أسبوعية مع الفريق', 'تقارير عن التقدم والمخاطر'],
+          deliverables: ['خطة بمراحل وتواريخ تسليم', 'متابعة أسبوعية لسير العمل', 'تقارير عن التقدم والمخاطر'],
           whatsappMessage: 'السلام عليكم، أود الاستفسار عن خدمة "قيادة المنتجات والمشاريع التقنية".',
         },
         {
@@ -167,8 +167,8 @@ export const translations = {
       heading: 'كيف يسير العمل معي',
       subtitle: '',
       steps: [
-        { title: 'نفهم المشروع', desc: 'نجلس معاً، ونخرج بنطاق واضح وقائمة بالمخاطر.', step: '01' },
-        { title: 'نخطط', desc: 'خطة بمراحل قصيرة وتواريخ تسليم.', step: '02' },
+        { title: 'نفهم المشروع', desc: 'نجلس معاً، ونخرج بنطاق واضح وأولويات مرتبة.', step: '01' },
+        { title: 'التخطيط المرن', desc: 'خطة بمراحل قصيرة وتواريخ تسليم واضحة.', step: '02' },
         { title: 'ننفّذ', desc: 'دفعات قصيرة وتقرير أسبوعي، ونستعين بالذكاء الاصطناعي لتسريع العمل.', step: '03' },
         { title: 'نطلق ونتابع', desc: 'إطلاق منظّم، ومتابعة معك بعد الإطلاق.', step: '04' },
       ],
@@ -179,7 +179,7 @@ export const translations = {
     },
     finalCta: {
       title: 'عندك فكرة أو مشروع تقني؟',
-      sub: 'سواء كانت فكرة تريد إطلاقها أو مشروعاً تعثّر، ابدأ بمحادثة قصيرة.',
+      sub: 'سواء كانت فكرة تريد إطلاقها أو مشروعاً تعثّر، خلّينا نبدأ بمحادثة قصيرة.',
       button: 'ناقش مشروعك',
       buttonBooking: 'احجز مكالمة تعارف',
       whatsapp: 'راسلني على واتساب',
@@ -234,7 +234,7 @@ export const translations = {
       photoAlt: 'Portrait of Umar Ali',
       available: 'Available for new projects',
       facts: [
-        { label: 'Founded and launched several digital products', desc: '' },
+        { label: 'Built and launched digital products from scratch', desc: '' },
         { label: 'Business development', desc: '' },
       ],
       badgeTitle: 'PMP® · EMBA',
@@ -246,10 +246,10 @@ export const translations = {
     about: {
       badge: 'About',
       title: 'Bridging the gap between',
-      subtitle: 'technology and business',
+      subtitle: 'business and technology',
       body: [
         "Many tech projects stall because nobody tied the business side to the technical side from the start.",
-        'I started in networking and design, then moved into project and product management. I founded my own products, so I know a launch from the owner\'s side.',
+        'I started in networking and design, then moved into project and product management, and built products with several teams, so I understand both sides.',
       ],
       credentialsTitle: 'Credentials & Experience',
       credentials: [
@@ -300,8 +300,8 @@ export const translations = {
           link: 'https://hattl.cc',
           stat: '',
           challenge: '',
-          why: 'It began with my own need for a digital card in my wallet, to make connecting easier at conferences and meetups.',
-          approach: '',
+          why: 'I wanted an easy way to exchange contact details at conferences and meetups, so it began with a digital card in my wallet.',
+          approach: 'I set the vision and roadmap, and oversaw UX and delivery.',
           result: '',
         },
         {
@@ -314,7 +314,7 @@ export const translations = {
           link: 'https://medad.blog/',
           stat: '',
           challenge: '',
-          why: 'A friend loves writing but has no technical background. The platforms available were either hard to use or did not support Arabic properly.',
+          why: 'A friend loves writing but has no technical background. Most platforms are hard to use or not much to look at, so Medad was built Arabic-first from day one.',
           approach: '',
           result: '',
         },
@@ -349,9 +349,9 @@ export const translations = {
       items: [
         {
           title: 'Product & Technical Project Leadership',
-          desc: 'I lead the technical team from idea to launch.',
+          desc: 'I lead your technical project from idea to launch, and take charge of leading the technical team.',
           audience: '',
-          deliverables: ['A phased plan with delivery dates', 'Weekly follow-up with the team', 'Progress and risk reports'],
+          deliverables: ['A phased plan with delivery dates', 'Weekly follow-up on how the work is going', 'Progress and risk reports'],
           whatsappMessage: 'Hello, I would like to ask about "Product & Technical Project Leadership".',
         },
         {
@@ -375,8 +375,8 @@ export const translations = {
       heading: 'How the work runs',
       subtitle: '',
       steps: [
-        { title: 'We understand the project', desc: 'We sit down together and leave with a clear scope and a list of risks.', step: '01' },
-        { title: 'We plan', desc: 'A plan in short phases with delivery dates.', step: '02' },
+        { title: 'We understand the project', desc: 'We sit down together and leave with a clear scope and ordered priorities.', step: '01' },
+        { title: 'Flexible planning', desc: 'A plan in short phases with clear delivery dates.', step: '02' },
         { title: 'We build', desc: 'Short cycles and a weekly report, using AI to speed up the work.', step: '03' },
         { title: 'We launch and follow up', desc: 'A structured launch, and follow-up with you afterwards.', step: '04' },
       ],
@@ -387,7 +387,7 @@ export const translations = {
     },
     finalCta: {
       title: 'Have an idea or a tech project?',
-      sub: "Whether it is an idea to launch or a project that has stalled, start with a short conversation.",
+      sub: "Whether it is an idea to launch or a project that has stalled, let's start with a short conversation.",
       button: 'Discuss your project',
       buttonBooking: 'Book an Intro Call',
       whatsapp: 'Message me on WhatsApp',
