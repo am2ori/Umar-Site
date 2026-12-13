@@ -142,7 +142,7 @@ export const translations = {
           title: 'قيادة المنتجات والمشاريع التقنية',
           desc: 'أقود مشروعك التقني من الفكرة إلى الإطلاق، وأتولى قيادة الفريق التقني.',
           audience: '',
-          deliverables: ['خطة بمراحل وتواريخ تسليم', 'متابعة أسبوعية لسير العمل', 'تقارير عن التقدم والمخاطر'],
+          deliverables: ['خطة بمراحل وتواريخ تسليم', 'متابعة دورية لسير العمل', 'تقارير عن التقدم والمخاطر'],
           whatsappMessage: 'السلام عليكم، أود الاستفسار عن خدمة "قيادة المنتجات والمشاريع التقنية".',
         },
         {
@@ -168,7 +168,7 @@ export const translations = {
       steps: [
         { title: 'نفهم المشروع', desc: 'نجلس معاً، ونخرج بنطاق واضح وأولويات مرتبة.', step: '01' },
         { title: 'التخطيط المرن', desc: 'خطة بمراحل قصيرة وتواريخ تسليم واضحة.', step: '02' },
-        { title: 'ننفّذ', desc: 'دفعات قصيرة وتقرير أسبوعي، ونستعين بالذكاء الاصطناعي لتسريع العمل.', step: '03' },
+        { title: 'ننفّذ', desc: 'دفعات قصيرة وتقرير دوري، ونستعين بالذكاء الاصطناعي لتسريع العمل.', step: '03' },
         { title: 'نطلق ونتابع', desc: 'إطلاق منظّم، ومتابعة معك بعد الإطلاق.', step: '04' },
       ],
     },
@@ -349,7 +349,7 @@ export const translations = {
           title: 'Product & Technical Project Leadership',
           desc: 'I lead your technical project from idea to launch, and take charge of leading the technical team.',
           audience: '',
-          deliverables: ['A phased plan with delivery dates', 'Weekly follow-up on how the work is going', 'Progress and risk reports'],
+          deliverables: ['A phased plan with delivery dates', 'Regular follow-up on how the work is going', 'Progress and risk reports'],
           whatsappMessage: 'Hello, I would like to ask about "Product & Technical Project Leadership".',
         },
         {
@@ -375,7 +375,7 @@ export const translations = {
       steps: [
         { title: 'We understand the project', desc: 'We sit down together and leave with a clear scope and ordered priorities.', step: '01' },
         { title: 'Flexible planning', desc: 'A plan in short phases with clear delivery dates.', step: '02' },
-        { title: 'We build', desc: 'Short cycles and a weekly report, using AI to speed up the work.', step: '03' },
+        { title: 'We build', desc: 'Short cycles and regular reports, using AI to speed up the work.', step: '03' },
         { title: 'We launch and follow up', desc: 'A structured launch, and follow-up with you afterwards.', step: '04' },
       ],
     },
