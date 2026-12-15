@@ -34,7 +34,7 @@ const BackToTop: React.FC<{ label: string }> = ({ label }) => {
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
           transition={{ duration: 0.3 }}
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-50 p-3 bg-white dark:bg-gray-800 text-primary dark:text-blue-400 rounded-full shadow-lg border border-gray-100 dark:border-gray-700 hover:bg-primary dark:hover:bg-primary hover:text-white dark:hover:text-white hover:shadow-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 p-2.5 sm:p-3 bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm text-primary dark:text-blue-400 rounded-full shadow-lg border border-gray-200/80 dark:border-gray-700 hover:bg-primary dark:hover:bg-primary hover:text-white dark:hover:text-white hover:shadow-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-gray-900"
           aria-label={label}
           title={label}
         >

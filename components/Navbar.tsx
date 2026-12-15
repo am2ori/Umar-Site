@@ -95,35 +95,46 @@ const Navbar: React.FC<NavbarProps> = ({ onContactClick, hasBooking, lang, toggl
 
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            className="lg:hidden border-t border-line/70 dark:border-gray-800 bg-paper dark:bg-gray-950"
-          >
-            <div className="px-5 sm:px-8 py-4 flex flex-col">
-              {t.items.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={(e) => scrollToSection(e, item.href)}
-                  className="py-3.5 text-base font-medium text-ink dark:text-gray-100 border-b border-line/60 dark:border-gray-800 hover:text-primary dark:hover:text-blue-300 transition-colors"
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setIsOpen(false)}
+              className="fixed inset-0 top-[72px] bg-black/25 dark:bg-black/50 backdrop-blur-[2px] lg:hidden"
+              aria-hidden="true"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18 }}
+              className="relative lg:hidden border-t border-b border-line dark:border-gray-800 bg-paper dark:bg-gray-950 shadow-xl shadow-black/10 dark:shadow-black/40"
+            >
+              <div className="px-5 sm:px-8 py-4 flex flex-col">
+                {t.items.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={(e) => scrollToSection(e, item.href)}
+                    className="py-3.5 text-base font-medium text-ink dark:text-gray-100 border-b border-line/60 dark:border-gray-800 hover:text-primary dark:hover:text-blue-300 transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+                <button
+                  onClick={() => {
+                    setIsOpen(false);
+                    onContactClick();
+                  }}
+                  className="mt-4 rounded-full bg-primary dark:bg-blue-600 text-white py-3.5 text-base font-semibold hover:bg-primary-dark transition-colors"
                 >
-                  {item.label}
-                </a>
-              ))}
-              <button
-                onClick={() => {
-                  setIsOpen(false);
-                  onContactClick();
-                }}
-                className="mt-4 rounded-full bg-primary dark:bg-blue-600 text-white py-3.5 text-base font-semibold hover:bg-primary-dark transition-colors"
-              >
-                {ctaLabel}
-              </button>
-            </div>
-          </motion.div>
+                  {ctaLabel}
+                </button>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

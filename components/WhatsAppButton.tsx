@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { profile } from '../profile';
 import { track } from '../analytics';
 
@@ -20,26 +20,44 @@ interface WhatsAppButtonProps {
 
 const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ t }) => {
   const whatsappUrl = `https://wa.me/${profile.contact.whatsapp}?text=${encodeURIComponent(t.message)}`;
+  const [hiddenAtFooter, setHiddenAtFooter] = useState(false);
+
+  // Hide the floating button when the footer is visible so it doesn't crowd the footer or duplicate the Final CTA WhatsApp button.
+  useEffect(() => {
+    const footer = document.getElementById('contact');
+    if (!footer || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setHiddenAtFooter(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.a
-      href={whatsappUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => track('whatsapp_click', { source: 'floating_button' })}
-      initial={{ scale: 0, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
-      className="fixed bottom-6 left-6 z-[90] bg-green-500 text-white p-4 rounded-full shadow-2xl flex items-center justify-center group"
-      aria-label={t.tooltip}
-    >
-      <span className="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-20 motion-reduce:hidden"></span>
-      <WhatsAppIcon className="w-7 h-7" />
-      <span className="absolute bottom-full mb-3 left-0 bg-gray-900 text-white text-xs py-1.5 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-        {t.tooltip}
-      </span>
-    </motion.a>
+    <AnimatePresence>
+      {!hiddenAtFooter && (
+        <motion.a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track('whatsapp_click', { source: 'floating_button' })}
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.8, opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.94 }}
+          className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[90] bg-green-500 hover:bg-green-600 text-white p-3 sm:p-3.5 rounded-full shadow-lg shadow-green-500/25 ring-4 ring-green-500/15 flex items-center justify-center group transition-colors"
+          aria-label={t.tooltip}
+        >
+          <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7" />
+          <span className="absolute bottom-full mb-3 left-0 bg-gray-900 text-white text-xs py-1.5 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            {t.tooltip}
+          </span>
+        </motion.a>
+      )}
+    </AnimatePresence>
   );
 };
 

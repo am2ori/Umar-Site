@@ -105,7 +105,7 @@ export const translations = {
           link: 'https://medad.blog/',
           stat: '',
           challenge: '',
-          why: 'صديق يحب الكتابة وليست لديه خلفية تقنية. أغلب المنصات صعبة الاستخدام أو غير جميلة، فبدأت مِداد منصة عربية من أول يوم.',
+          why: 'صديق يحب الكتابة وليست لديه خلفية تقنية. أغلب المنصات صعبة الاستخدام أو غير جميلة، فبدأت مِداد لتكون منصة عربية من أول يوم.',
           approach: 'وضعت الرؤية وخارطة الطريق، وأشرفت على تجربة الكتابة والتسليم.',
           result: '',
         },
@@ -140,7 +140,7 @@ export const translations = {
       items: [
         {
           title: 'قيادة المنتجات والمشاريع التقنية',
-          desc: 'أقود مشروعك التقني من الفكرة إلى الإطلاق، وأتولى قيادة الفريق التقني.',
+          desc: 'أقود مشروعك التقني من الفكرة إلى الإطلاق، وأتولى إدارة الفريق وتوجيهه.',
           audience: '',
           deliverables: ['خطة بمراحل وتواريخ تسليم', 'متابعة دورية لسير العمل', 'تقارير عن التقدم والمخاطر'],
           whatsappMessage: 'السلام عليكم، أود الاستفسار عن خدمة "قيادة المنتجات والمشاريع التقنية".',
@@ -167,8 +167,8 @@ export const translations = {
       subtitle: '',
       steps: [
         { title: 'نفهم المشروع', desc: 'نجلس معاً، ونخرج بنطاق واضح وأولويات مرتبة.', step: '01' },
-        { title: 'التخطيط المرن', desc: 'خطة بمراحل قصيرة وتواريخ تسليم واضحة.', step: '02' },
-        { title: 'ننفّذ', desc: 'دفعات قصيرة وتقرير دوري، ونستعين بالذكاء الاصطناعي لتسريع العمل.', step: '03' },
+        { title: 'نخطّط بمرونة', desc: 'خطة بمراحل قصيرة وتواريخ تسليم واضحة.', step: '02' },
+        { title: 'ننفّذ ونسلّم', desc: 'دفعات قصيرة وتقرير دوري، ونستعين بالذكاء الاصطناعي لتسريع العمل.', step: '03' },
         { title: 'نطلق ونتابع', desc: 'إطلاق منظّم، ومتابعة معك بعد الإطلاق.', step: '04' },
       ],
     },
@@ -195,6 +195,7 @@ export const translations = {
       available: 'متاح لمشاريع جديدة',
       booking: 'احجز موعداً',
       bookingDesc: 'مكالمة تعارف قصيرة',
+      emailLabel: 'البريد الإلكتروني',
       copy: 'نسخ البريد',
       send: 'إرسال بريد',
       close: 'إغلاق',
@@ -233,13 +234,13 @@ export const translations = {
       available: 'Available for new projects',
       facts: [
         { label: 'Founded and launched several digital products', desc: '' },
-        { label: 'Worked with organisations across several sectors', desc: '' },
+        { label: 'Worked with organizations across several sectors', desc: '' },
       ],
       badgeTitle: 'PMP® · EMBA',
       badgeSub: '',
     },
     clients: {
-      title: 'Organisations and projects I have worked on',
+      title: 'Organizations and projects I have worked on',
     },
     about: {
       badge: 'About',
@@ -279,7 +280,7 @@ export const translations = {
           id: 'easypay',
           title: 'EasyPay',
           role: 'Product Manager',
-          description: 'A cloud cashier system that connects sales to payment providers and automates self-ordering and fuel stations.',
+          description: 'A cloud cashier system that connects sales to payment providers and supports self-ordering and fuel stations.',
           tags: ['Point of sale', 'Payments', 'SaaS'],
           imageUrl: '/images/logos/easypay.webp',
           link: 'https://easypay.sa',
@@ -347,7 +348,7 @@ export const translations = {
       items: [
         {
           title: 'Product & Technical Project Leadership',
-          desc: 'I lead your technical project from idea to launch, and take charge of leading the technical team.',
+          desc: 'I lead your technical project from idea to launch and guide the engineering team.',
           audience: '',
           deliverables: ['A phased plan with delivery dates', 'Regular follow-up on how the work is going', 'Progress and risk reports'],
           whatsappMessage: 'Hello, I would like to ask about "Product & Technical Project Leadership".',
@@ -374,8 +375,8 @@ export const translations = {
       subtitle: '',
       steps: [
         { title: 'We understand the project', desc: 'We sit down together and leave with a clear scope and ordered priorities.', step: '01' },
-        { title: 'Flexible planning', desc: 'A plan in short phases with clear delivery dates.', step: '02' },
-        { title: 'We build', desc: 'Short cycles and regular reports, using AI to speed up the work.', step: '03' },
+        { title: 'We plan flexibly', desc: 'A plan in short phases with clear delivery dates.', step: '02' },
+        { title: 'We build and deliver', desc: 'Short cycles and regular reports, using AI to speed up the work.', step: '03' },
         { title: 'We launch and follow up', desc: 'A structured launch, and follow-up with you afterwards.', step: '04' },
       ],
     },
@@ -402,6 +403,7 @@ export const translations = {
       available: 'Open to new projects',
       booking: 'Book a meeting',
       bookingDesc: 'A short intro call',
+      emailLabel: 'Email',
       copy: 'Copy email',
       send: 'Send email',
       close: 'Close',

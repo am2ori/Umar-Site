@@ -27,7 +27,11 @@ const ClientLogos: React.FC<ClientLogosProps> = ({ t, lang }) => {
         {/* Phones: marquee. dir="ltr" keeps the loop maths simple in both languages. */}
         <div
           dir="ltr"
-          className="md:hidden -mx-5 sm:-mx-8 overflow-hidden motion-reduce:overflow-x-auto [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]"
+          style={{
+            maskImage: 'linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)',
+          }}
+          className="md:hidden -mx-5 sm:-mx-8 overflow-hidden motion-reduce:overflow-x-auto"
         >
           <div
             className={`flex w-max animate-marquee motion-reduce:animate-none active:[animation-play-state:paused] ${

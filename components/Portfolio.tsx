@@ -221,38 +221,68 @@ const Portfolio: React.FC<PortfolioProps> = ({ t, lang }) => {
               <h3 className="text-sm font-semibold text-[#5B5F66] dark:text-gray-400 whitespace-nowrap">{t.archivedTitle}</h3>
               <span className="h-px flex-1 bg-line dark:bg-gray-800" aria-hidden="true" />
             </div>
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {t.archived.map((a) => (
-                <li
-                  key={a.id}
-                  className="rounded-[18px] border border-dashed border-[#D6D3CA] dark:border-gray-700 p-5 flex flex-col gap-3"
-                >
-                  {a.imageUrl && (
-                    <div className="h-8 flex items-center grayscale opacity-70">
-                      <ProjectLogo src={a.imageUrl} name={a.title.split(' (')[0]} />
+            <ul
+              className={
+                t.archived.length === 1
+                  ? 'grid grid-cols-1'
+                  : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'
+              }
+            >
+              {t.archived.map((a) => {
+                const isSingle = t.archived.length === 1;
+                return (
+                  <li
+                    key={a.id}
+                    className={`rounded-[20px] border border-line dark:border-gray-800 bg-white/65 dark:bg-gray-900/50 p-5 md:p-7 ${
+                      isSingle
+                        ? 'flex flex-col md:flex-row md:items-center gap-5 md:gap-8'
+                        : 'flex flex-col gap-3.5'
+                    }`}
+                  >
+                    <div
+                      className={`flex flex-col gap-3 ${
+                        isSingle
+                          ? 'md:w-[270px] shrink-0 md:border-e md:border-line/80 dark:md:border-gray-800 md:pe-8'
+                          : ''
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        {a.imageUrl ? (
+                          <div className="h-8 flex items-center grayscale opacity-75">
+                            <ProjectLogo src={a.imageUrl} name={a.title.split(' (')[0]} />
+                          </div>
+                        ) : (
+                          <span />
+                        )}
+                        <span className="rounded-full bg-[#F2F1EC] dark:bg-gray-800 px-3 py-1 text-xs font-semibold text-[#5B5F66] dark:text-gray-400 whitespace-nowrap">
+                          {t.archivedLabel}
+                        </span>
+                      </div>
+                      <div>
+                        <p className="text-lg font-bold text-ink dark:text-gray-100">
+                          {lang === 'ar' ? a.title.split(' (')[0] : a.title}
+                        </p>
+                        <p className="text-sm text-[#5B5F66] dark:text-gray-400 mt-0.5">
+                          {a.role}
+                          {a.period ? ` · ${a.period}` : ''}
+                        </p>
+                      </div>
                     </div>
-                  )}
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-bold text-ink dark:text-gray-100">{lang === 'ar' ? a.title.split(' (')[0] : a.title}</p>
-                      <p className="text-sm text-[#5B5F66] dark:text-gray-400 mt-0.5">
-                        {a.role}
-                        {a.period ? ` · ${a.period}` : ''}
-                      </p>
+
+                    <div className="flex flex-col gap-3 flex-1">
+                      <p className="text-[15px] leading-[1.8] text-[#3A3E45] dark:text-gray-300">{a.description}</p>
+                      {a.approach && (
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-300 mb-1">
+                            {t.approach}
+                          </p>
+                          <p className="text-[15px] leading-[1.75] text-[#3A3E45] dark:text-gray-300">{a.approach}</p>
+                        </div>
+                      )}
                     </div>
-                    <span className="rounded-full bg-[#F2F1EC] dark:bg-gray-800 px-2.5 py-1 text-xs font-semibold text-[#5B5F66] dark:text-gray-400 whitespace-nowrap">
-                      {t.archivedLabel}
-                    </span>
-                  </div>
-                  <p className="text-sm leading-relaxed text-[#3A3E45] dark:text-gray-300">{a.description}</p>
-                  {a.approach && (
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-300 mb-1">{t.approach}</p>
-                      <p className="text-sm leading-relaxed text-[#3A3E45] dark:text-gray-300">{a.approach}</p>
-                    </div>
-                  )}
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         )}

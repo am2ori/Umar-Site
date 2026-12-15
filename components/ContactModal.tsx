@@ -22,6 +22,7 @@ interface ContactModalProps {
     available: string;
     booking: string;
     bookingDesc: string;
+    emailLabel: string;
     copy: string;
     send: string;
     close: string;
@@ -78,7 +79,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
               <button
                 onClick={onClose}
                 aria-label={t.close}
-                className="absolute top-6 end-6 p-2 rounded-full bg-white/80 dark:bg-gray-800/80 border border-gray-100 dark:border-gray-700 text-gray-400 hover:text-primary transition-all shadow-sm z-10"
+                className="absolute top-6 end-6 p-2 rounded-full bg-white/80 dark:bg-gray-800/80 border border-gray-100 dark:border-gray-700 text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-blue-300 transition-all shadow-sm z-20"
               >
                 <X size={20} />
               </button>
@@ -87,7 +88,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
                 <motion.div 
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 border border-green-100 text-green-600 text-[10px] font-bold uppercase tracking-wider mb-4"
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 dark:bg-green-950/60 border border-green-100 dark:border-green-800/60 text-green-700 dark:text-green-400 text-[10px] font-bold uppercase tracking-wider mb-4"
                 >
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
@@ -136,38 +137,38 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
                 onClick={() => track('whatsapp_click', { source: 'contact_modal' })}
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="group flex items-center justify-between p-5 rounded-3xl bg-green-500 text-white shadow-lg shadow-green-500/20 transition-all border border-green-400"
+                className="group flex items-center justify-between gap-3 p-4 sm:p-5 rounded-3xl bg-green-500 text-white shadow-lg shadow-green-500/20 transition-all border border-green-400"
               >
-                <div className="flex items-center gap-4">
-                  <div className="bg-white/20 p-3 rounded-2xl backdrop-blur-sm group-hover:bg-white group-hover:text-green-600 transition-colors">
-                    <WhatsAppIcon className="w-8 h-8" />
+                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                  <div className="bg-white/20 p-2.5 sm:p-3 rounded-2xl shrink-0 backdrop-blur-sm group-hover:bg-white group-hover:text-green-600 transition-colors">
+                    <WhatsAppIcon className="w-6 h-6 sm:w-8 sm:h-8" />
                   </div>
-                  <div className="text-start">
-                    <p className="font-bold text-xl leading-none mb-1">WhatsApp</p>
-                    <p className="text-sm font-medium opacity-80" dir="ltr">{whatsappDisplay}</p>
+                  <div className="text-start min-w-0">
+                    <p className="font-bold text-lg sm:text-xl leading-snug mb-0.5">WhatsApp</p>
+                    <p className="text-sm font-medium opacity-90" dir="ltr">{whatsappDisplay}</p>
                   </div>
                 </div>
-                <div className="bg-white/20 p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all">
+                <div className="bg-white/20 p-2 rounded-full shrink-0 opacity-0 group-hover:opacity-100 transition-all">
                   <ExternalLink size={18} />
                 </div>
               </motion.a>
 
               {/* Email Card */}
-              <div className="group relative flex items-center justify-between gap-2 p-4 md:p-5 rounded-3xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-700 hover:border-primary/30 dark:hover:border-primary/30 transition-all hover:shadow-xl hover:shadow-blue-500/5">
-                <div className="flex items-center gap-3 md:gap-4 min-w-0">
-                  <div className="bg-blue-50 dark:bg-blue-900/30 p-3 rounded-2xl text-primary dark:text-blue-400 group-hover:bg-primary group-hover:text-white transition-colors">
-                    <Mail className="w-8 h-8" />
+              <div className="group relative flex items-center justify-between gap-3 p-4 sm:p-5 rounded-3xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-700 hover:border-primary/30 dark:hover:border-primary/30 transition-all hover:shadow-xl hover:shadow-blue-500/5">
+                <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                  <div className="bg-blue-50 dark:bg-blue-900/30 p-2.5 sm:p-3 rounded-2xl shrink-0 text-primary dark:text-blue-400 group-hover:bg-primary group-hover:text-white transition-colors">
+                    <Mail className="w-6 h-6 sm:w-8 sm:h-8" />
                   </div>
-                  <div className="text-start">
-                    <p className="font-bold text-xl leading-none mb-1 text-gray-800 dark:text-gray-100">Email</p>
-                    <p className="text-sm font-medium text-gray-500 dark:text-gray-400 truncate max-w-[150px] md:max-w-none">{email}</p>
+                  <div className="text-start min-w-0 flex-1">
+                    <p className="font-bold text-base sm:text-xl leading-snug mb-0.5 text-gray-800 dark:text-gray-100 whitespace-nowrap">{t.emailLabel}</p>
+                    <p className="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 truncate" dir="ltr">{email}</p>
                   </div>
                 </div>
                 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <button 
                     onClick={copyEmail}
-                    className="p-3 rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary hover:border-primary/50 transition-all shadow-sm"
+                    className="p-2.5 sm:p-3 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-blue-300 hover:border-primary/50 transition-all shadow-sm"
                     title={t.copy}
                     aria-label={t.copy}
                   >
@@ -176,7 +177,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
                   <a 
                     href={`mailto:${email}`}
                     onClick={() => track('email_click', { source: 'contact_modal' })}
-                    className="p-3 rounded-xl bg-primary text-white hover:bg-blue-700 transition-all shadow-md shadow-blue-500/10"
+                    className="p-2.5 sm:p-3 rounded-xl bg-primary text-white hover:bg-blue-700 transition-all shadow-md shadow-blue-500/10"
                     title={t.send}
                     aria-label={t.send}
                   >
@@ -191,7 +192,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
                 href={linkedin}
                 androidPackage="com.linkedin.android"
                 onClick={() => track('linkedin_click', { source: 'contact_modal' })}
-                className="flex items-center justify-center gap-2 p-3 rounded-2xl text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-[#0A66C2] border border-gray-100 dark:border-gray-700 transition-colors"
+                className="flex items-center justify-center gap-2 p-3 rounded-2xl text-sm font-semibold text-gray-700 dark:text-gray-200 hover:text-[#0A66C2] dark:hover:text-blue-300 border border-gray-200 dark:border-gray-700 hover:border-[#0A66C2]/40 dark:hover:border-blue-400/50 hover:bg-blue-50/40 dark:hover:bg-blue-950/30 transition-colors"
               >
                 <Linkedin className="w-4 h-4" />
                 LinkedIn
@@ -199,7 +200,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, t, customM
             </div>
 
             <div className="px-8 pb-8 text-center">
-              <p className="text-xs text-gray-400 font-medium tracking-wide">{t.tagline}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 font-medium tracking-wide">{t.tagline}</p>
             </div>
           </motion.div>
         </div>

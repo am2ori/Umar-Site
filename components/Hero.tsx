@@ -48,9 +48,13 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
             {t.available}
           </span>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-bold text-ink dark:text-gray-100 leading-[1.25] tracking-tight font-outfit">
+          <h1 className={`text-4xl sm:text-5xl lg:text-[58px] font-bold text-ink dark:text-gray-100 tracking-tight font-outfit ${isRTL ? 'leading-[1.35]' : 'leading-[1.22]'}`}>
             {t.headlineTop}{' '}
-            <span className="text-primary dark:text-blue-300 underline decoration-primary-line dark:decoration-blue-900 decoration-[8px] underline-offset-[10px] [text-decoration-skip-ink:none]">
+            <span
+              className={`text-primary dark:text-blue-300 underline decoration-primary-line dark:decoration-blue-800/80 decoration-[6px] [text-decoration-skip-ink:none] ${
+                isRTL ? 'underline-offset-[16px]' : 'underline-offset-[10px]'
+              }`}
+            >
               {t.headlineBottom}
             </span>
           </h1>
@@ -76,7 +80,11 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
             </AppLink>
           </div>
 
-          <ul className="flex flex-wrap gap-x-5 gap-y-2.5 sm:grid sm:grid-cols-3 sm:gap-5 pt-5 md:pt-6 border-t border-line dark:border-gray-800">
+          <ul
+            className={`flex flex-wrap gap-x-5 gap-y-2.5 sm:grid sm:gap-6 pt-5 md:pt-6 border-t border-line dark:border-gray-800 ${
+              t.facts.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'
+            }`}
+          >
             {t.facts.map((f) => (
               <li key={f.label} className="flex items-start gap-2.5">
                 <Check className="w-5 h-5 mt-0.5 flex-shrink-0 text-primary dark:text-blue-300" aria-hidden="true" />
@@ -113,9 +121,15 @@ const Hero: React.FC<HeroProps> = ({ onContactClick, hasBooking, t, lang }) => {
               className="relative block w-full aspect-[5/4] lg:aspect-[4/5] object-cover object-top rounded-3xl bg-[#E4E2DC] dark:bg-gray-800"
             />
 
-            <div className="absolute -bottom-8 lg:bottom-6 start-3 sm:-start-9 flex items-center gap-4 bg-white dark:bg-gray-900 rounded-[18px] px-5 py-4 shadow-[0_16px_40px_rgba(22,24,29,0.12)] dark:shadow-black/40 border border-transparent dark:border-gray-800">
-              <img src="/images/logos/pmp.png" alt="" width={44} height={44} className="w-11 h-11 object-contain" />
-              <img src="/images/logos/emba.png" alt="" width={64} height={36} className="w-16 h-9 object-contain dark:brightness-0 dark:invert" />
+            <div className="absolute -bottom-6 lg:bottom-6 start-3 sm:-start-9 flex items-center gap-3.5 sm:gap-4 bg-white dark:bg-gray-900 rounded-[18px] px-4 py-3 sm:px-5 sm:py-4 shadow-[0_16px_40px_rgba(22,24,29,0.12)] dark:shadow-black/40 border border-transparent dark:border-gray-800">
+              <img
+                src="/images/logos/pmp.png"
+                alt=""
+                width={44}
+                height={44}
+                className="w-10 h-10 sm:w-11 sm:h-11 object-contain rounded-full bg-white p-0.5 dark:ring-2 dark:ring-white/15 dark:brightness-95"
+              />
+              <img src="/images/logos/emba.png" alt="" width={64} height={36} className="w-14 sm:w-16 h-8 sm:h-9 object-contain dark:brightness-0 dark:invert" />
               <div className="text-[13px] leading-relaxed text-[#3A3E45] dark:text-gray-300">
                 <b className="text-ink dark:text-gray-100">{t.badgeTitle}</b>
                 {t.badgeSub && (

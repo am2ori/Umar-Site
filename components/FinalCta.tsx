@@ -44,7 +44,7 @@ const FinalCta: React.FC<FinalCtaProps> = ({ t, hasBooking, whatsappMessage, onC
               <p className="text-[17px] leading-[1.8] text-[#DDE3F2]">{t.sub}</p>
             </div>
 
-            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch lg:items-center gap-3">
+            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch gap-3 lg:min-w-[260px]">
               <button
                 onClick={onContactClick}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-primary px-8 py-4 text-[17px] font-bold hover:bg-primary-soft transition-colors whitespace-nowrap"
@@ -64,7 +64,7 @@ const FinalCta: React.FC<FinalCtaProps> = ({ t, hasBooking, whatsappMessage, onC
               </a>
               <a
                 href={`mailto:${profile.contact.email}`}
-                className="hidden lg:block text-sm text-[#DDE3F2] hover:text-white font-outfit transition-colors"
+                className="hidden lg:block text-center text-sm text-[#DDE3F2] hover:text-white font-outfit transition-colors"
               >
                 {profile.contact.email}
               </a>
